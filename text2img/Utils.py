@@ -1,9 +1,8 @@
+import torch
 from torch import nn
 from torch.nn import functional as F
-from text2img.DataClasses import *
-
-import pickle
-import lz4.frame as lz4
+import spacy
+spacy_en = spacy.load('en')
 
 
 def initDevice():
@@ -43,19 +42,3 @@ def sent2indices(device, sentence, field):
     sentence = [field.vocab.stoi[i] for i in sentence]
 
     return torch.LongTensor(sentence).unsqueeze(0).to(device)
-
-
-def get_data_for_train(idx, text_path, img_path, batch_size, en_vocab):
-    with lz4.open(text_path + '/textset{}.lz4'.format(idx), "rb") as f:
-        textset = TextEmbVec(pickle.load(f), en_vocab)
-    print('textset done')
-
-    with lz4.open(img_path + '/imgset{}.lz4'.format(idx), "rb") as f:
-        imgset = pickle.load(f)
-    print('imgset done')
-
-    comb_set = ImgsWithText(textset, imgset)
-    data_loader = data.DataLoader(comb_set, batch_size=batch_size, shuffle=True)
-    print('loader done')
-
-    return textset, imgset, data_loader

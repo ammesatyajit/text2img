@@ -3,6 +3,9 @@ from torch.utils import data
 from torchvision import transforms
 from text2img.Utils import tokenize_en
 
+import pickle
+import lz4.frame as lz4
+
 import spacy
 spacy_en = spacy.load('en')
 
@@ -94,3 +97,19 @@ class ImgsWithText(data.Dataset):
 
     def __len__(self):
         return len(self.textset)
+
+
+def get_data_for_train(idx, text_path, img_path, batch_size, en_vocab):
+    with lz4.open(text_path + '/textset{}.lz4'.format(idx), "rb") as f:
+        textset = TextEmbVec(pickle.load(f), en_vocab)
+    print('textset done')
+
+    with lz4.open(img_path + '/imgset{}.lz4'.format(idx), "rb") as f:
+        imgset = pickle.load(f)
+    print('imgset done')
+
+    comb_set = ImgsWithText(textset, imgset)
+    data_loader = data.DataLoader(comb_set, batch_size=batch_size, shuffle=True)
+    print('loader done')
+
+    return textset, imgset, data_loader
