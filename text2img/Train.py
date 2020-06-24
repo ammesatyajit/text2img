@@ -2,8 +2,8 @@
 import argparse
 from torch import optim
 from VQVAE import VQVAE
-from PictureSpeak.Utils import *
-from PictureSpeak.PictureSpeak import *
+from text2img.Utils import *
+from text2img.PictureSpeak import *
 
 device = 'cpu'
 
@@ -58,7 +58,7 @@ def train(device, hidden, output, vqvae_path, vocab_path, saved_ckpt, text_path,
     en_vocab = torch.load(vocab_path)
     vocab_size = len(en_vocab.itos)
 
-    # Instantiate PictureSpeak
+    # Instantiate text2img
     model = PictureSpeakEncoderOnly(vocab_size, hidden, output).to(device)
     if saved_ckpt:
         model.load_state_dict(torch.load(saved_ckpt))
