@@ -162,7 +162,6 @@ class VQ_VAE(nn.Module):
 
         return dec, diff
 
-    @staticmethod
     def encode(self, input):
         enc_b = self.enc_b(input)
         enc_t = self.enc_t(enc_b)
