@@ -1,7 +1,6 @@
-import torch
 from torch import nn
 from torch.nn import functional as F
-from DataClasses import *
+from PictureSpeak.DataClasses import *
 
 import pickle
 import lz4.frame as lz4

@@ -2,9 +2,8 @@
 import argparse
 from torch import optim
 from torchvision.utils import save_image
-from PictureSpeak import *
 from VQVAE import VQVAE
-from Utils import *
+from PictureSpeak.Utils import *
 
 device = 'cpu'
 
