@@ -3,6 +3,7 @@ import argparse
 from torchvision.utils import save_image
 from text2img.Utils import *
 from text2img.PictureSpeak import *
+from text2img.VQVAE import VQ_VAE
 
 
 def inference(device, hidden, output, model_path, vocab_path, vqvae_path, sentence, dec_path):
