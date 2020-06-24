@@ -1,11 +1,8 @@
 #!/bin/env python3
 import argparse
 from torch import optim
-from text2img.VQVAE import VQ_VAE
 from text2img.Utils import *
 from text2img.PictureSpeak import *
-
-device = 'cpu'
 
 
 def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_list):
@@ -102,7 +99,7 @@ if __name__ == "__main__":
     parser.add_argument('save_path', type=str, help='Path to file that weights will be saved in')
 
     args = parser.parse_args()
-    initDevice(device)
+    device = initDevice()
     train(device, args.hidden, args.output, args.vqvae_path,
           args.vocab_path, args.saved_ckpt, args.text_path, args.img_path,
           args.num_epochs, args.num_iter, args.batch_size, args.save_every, args.save_path)

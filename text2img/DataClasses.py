@@ -6,7 +6,7 @@ from text2img.Utils import tokenize_en
 import spacy
 spacy_en = spacy.load('en')
 
-from text2img import VQVAE
+from text2img.VQVAE import VQ_VAE
 
 transform = transforms.Compose([
     transforms.Resize(size=(128,128)),
@@ -78,7 +78,7 @@ class ImageFileset(data.Dataset):
         return len(self.imlist)
 
     def encode(self, x):
-        return VQVAE.encode(x.cuda().unsqueeze(0))[0].detach().to('cpu')
+        return VQ_VAE.encode(x.cuda().unsqueeze(0))[0].detach().to('cpu')
 
 
 class ImgsWithText(data.Dataset):

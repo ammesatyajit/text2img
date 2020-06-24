@@ -1,11 +1,8 @@
 #!/bin/env python3
 import argparse
 from torchvision.utils import save_image
-from text2img.VQVAE import VQ_VAE
 from text2img.Utils import *
 from text2img.PictureSpeak import *
-
-device = 'cpu'
 
 
 def inference(device, hidden, output, model_path, vocab_path, vqvae_path, sentence, dec_path):
@@ -44,6 +41,6 @@ if __name__ == "__main__":
     parser.add_argument('dec_path', type=str, help='Decoded image path')
 
     args = parser.parse_args()
-    initDevice(device)
+    device = initDevice()
     # Some other filler code
     inference(device, args.hidden, args.output, args.save_path, args.vocab_path, args.vqvae_path, args.sentence, args.dec_path)

@@ -6,9 +6,11 @@ import pickle
 import lz4.frame as lz4
 
 
-def initDevice(device):
+def initDevice():
     if torch.cuda.is_available():
-        device = 'cuda'
+        return 'cuda'
+    else:
+        return 'cpu'
 
 
 def init_weights(m):
