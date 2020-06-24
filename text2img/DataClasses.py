@@ -19,7 +19,6 @@ transform = transforms.Compose([
 
 class TextEmb(data.Dataset):
     def __init__(self, flist):
-        super(TextEmb, self).__init__()
         self.textlist = flist
 
     def __getitem__(self, index):
@@ -31,9 +30,9 @@ class TextEmb(data.Dataset):
 
 class TextEmbVec(data.Dataset):
     def __init__(self, flist, en_vocab):
-        super(TextEmbVec, self).__init__()
         self.textlist = []
         self.mxlen = 0
+        self.en_vocab = en_vocab
         for x in flist:
             tokens = tokenize_en(x)
             len_sent = len(tokens)
@@ -44,7 +43,7 @@ class TextEmbVec(data.Dataset):
             len_sent = len(tokens)
             padding = [en_vocab.pad_token] * (self.mxlen - len_sent)
             tokens = ['<sos>', *tokens, '<eos>', *padding]
-            tokens = torch.LongTensor([en_vocab.vocab.stoi[tok] for tok in tokens])
+            tokens = torch.LongTensor([self.en_vocab.vocab.stoi[tok] for tok in tokens])
             self.textlist.append(tokens)
         print(self.mxlen)
 
@@ -86,7 +85,6 @@ class ImageFileset(data.Dataset):
 
 class ImgsWithText(data.Dataset):
     def __init__(self, textset, imgset):
-        super(ImgsWithText, self).__init__()
         self.textset = textset
         self.imgset = imgset
         if len(self.imgset) != len(self.textset):
