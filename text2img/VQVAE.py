@@ -130,7 +130,8 @@ class Quantize(nn.Module):
     def embed_code(self, embed_id):
         return F.embedding(embed_id, self.embed.transpose(0, 1))
 
-class VQVAE(nn.Module):
+
+class VQ_VAE(nn.Module):
     def __init__(self, in_channel=3, channel=128, n_res_block=2, n_res_channel=32, embed_dim=64, n_embed=512, decay=0.99):
         super().__init__()
 

@@ -1,7 +1,7 @@
 #!/bin/env python3
 import argparse
 from torchvision.utils import save_image
-from text2img.VQVAE import VQVAE
+from text2img.VQVAE import VQ_VAE
 from text2img.Utils import *
 from text2img.PictureSpeak import *
 
@@ -10,7 +10,7 @@ device = 'cpu'
 
 def inference(device, hidden, output, model_path, vocab_path, vqvae_path, sentence, dec_path):
     # VQVAE initialization
-    img_model = VQVAE()
+    img_model = VQ_VAE()
     img_model.load_state_dict(torch.load(vqvae_path))
     img_model = img_model.to(device)
     img_model.eval()

@@ -1,7 +1,7 @@
 #!/bin/env python3
 import argparse
 from torch import optim
-from text2img.VQVAE import VQVAE
+from text2img.VQVAE import VQ_VAE
 from text2img.Utils import *
 from text2img.PictureSpeak import *
 
@@ -49,7 +49,7 @@ def train(device, hidden, output, vqvae_path, vocab_path, saved_ckpt, text_path,
         print('Model will never save since num_epochs is less than save_every. Consider changing these values appropriately.')
 
     # VQVAE initialization
-    img_model = VQVAE()
+    img_model = VQ_VAE()
     img_model.load_state_dict(torch.load(vqvae_path))
     img_model = img_model.to(device)
     img_model.eval()
