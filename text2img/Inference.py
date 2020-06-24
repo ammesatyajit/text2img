@@ -16,7 +16,7 @@ def inference(device, hidden, output, model_path, vocab_path, vqvae_path, senten
     img_model.eval()
 
     en_vocab = torch.load(vocab_path)
-    vocab_size = len(en_vocab.itos)
+    vocab_size = len(en_vocab.vocab.itos)
 
     model = PictureSpeakEncoderOnly(vocab_size, hidden, output).to(device)
     if model_path:

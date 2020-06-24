@@ -56,7 +56,7 @@ def train(device, hidden, output, vqvae_path, vocab_path, saved_ckpt, text_path,
 
     # Get the vocab object
     en_vocab = torch.load(vocab_path)
-    vocab_size = len(en_vocab.itos)
+    vocab_size = len(en_vocab.vocab.itos)
 
     # Instantiate text2img
     model = PictureSpeakEncoderOnly(vocab_size, hidden, output).to(device)
