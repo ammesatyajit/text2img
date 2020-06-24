@@ -1,6 +1,7 @@
 import torch
 from torch.utils import data
 from torchvision import transforms
+from text2img.Utils import tokenize_en
 
 import spacy
 spacy_en = spacy.load('en')
