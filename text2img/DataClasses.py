@@ -19,6 +19,7 @@ transform = transforms.Compose([
 
 class TextEmb(data.Dataset):
     def __init__(self, flist):
+        super(TextEmb, self).__init__()
         self.textlist = flist
 
     def __getitem__(self, index):
