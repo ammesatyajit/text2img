@@ -54,8 +54,8 @@ class PictureSpeakEncoderOnly(nn.Module):
         return src
     
     def _postProcess(self, out):
-        out = out.transpose(0, 1)
-        out = self.fc_out(out).mean(0)
+        out = self.fc_out(out)
+        out = out.mean(0)
 
         return out
 
