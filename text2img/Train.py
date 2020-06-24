@@ -7,18 +7,6 @@ from text2img.VQVAE import VQ_VAE
 from text2img.DataClasses import *
 
 
-class TextEmb(data.Dataset):
-    def __init__(self, flist):
-        super(TextEmb, self).__init__()
-        self.textlist = flist
-
-    def __getitem__(self, index):
-        return self.textlist[index]
-
-    def __len__(self):
-        return len(self.textlist)
-
-
 def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_list):
     model.train()
     total_loss = 0
