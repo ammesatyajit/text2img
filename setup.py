@@ -4,7 +4,7 @@ with open("README.md", "r") as fh:
     long_description = fh.read()
 
 setuptools.setup(
-    name="text2img-ammesatyajit", # Replace with your own username
+    name="text2img", # Replace with your own username
     version="0.0.1",
     author="Satyajit Kumar",
     author_email="ammesatyajit@gmail.com",
