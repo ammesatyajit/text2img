@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="data classes bug fixes">
+    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-      <change beforePath="$PROJECT_DIR$/text2img/DataClasses.py" afterPath="$PROJECT_DIR$/text2img/DataClasses.py" />
+      <change beforePath="$PROJECT_DIR$/text2img/Train.py" afterPath="$PROJECT_DIR$/text2img/Train.py" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="TRACKING_ENABLED" value="true" />
@@ -26,23 +26,22 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="Train.py" pinned="false" current-in-tab="false">
+      <file leaf-file-name="Train.py" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/text2img/Train.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="450">
-              <caret line="57" column="22" lean-forward="true" selection-start-line="57" selection-start-column="22" selection-end-line="57" selection-end-column="22" />
+            <state relative-caret-position="75">
+              <caret line="5" column="33" lean-forward="true" selection-start-line="5" selection-start-column="33" selection-end-line="5" selection-end-column="33" />
               <folding>
-                <element signature="e#19#34#0" expanded="true" />
-                <element signature="e#303#1087#0" expanded="false" />
+                <element signature="e#286#1070#0" expanded="false" />
               </folding>
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="DataClasses.py" pinned="false" current-in-tab="true">
+      <file leaf-file-name="DataClasses.py" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/text2img/DataClasses.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="255">
+            <state relative-caret-position="-872">
               <caret line="17" column="2" lean-forward="true" selection-start-line="17" selection-start-column="2" selection-end-line="17" selection-end-column="2" />
               <folding>
                 <element signature="e#0#12#0" expanded="true" />
@@ -126,8 +125,8 @@
         <option value="$PROJECT_DIR$/text2img/PictureSpeak.py" />
         <option value="$PROJECT_DIR$/text2img/Utils.py" />
         <option value="$PROJECT_DIR$/text2img/Inference.py" />
-        <option value="$PROJECT_DIR$/text2img/Train.py" />
         <option value="$PROJECT_DIR$/text2img/DataClasses.py" />
+        <option value="$PROJECT_DIR$/text2img/Train.py" />
       </list>
     </option>
   </component>
@@ -369,7 +368,14 @@
       <option name="project" value="LOCAL" />
       <updated>1593025977233</updated>
     </task>
-    <option name="localTasksCounter" value="20" />
+    <task id="LOCAL-00020" summary="data classes bug fixes">
+      <created>1593026273567</created>
+      <option name="number" value="00020" />
+      <option name="presentableId" value="LOCAL-00020" />
+      <option name="project" value="LOCAL" />
+      <updated>1593026273567</updated>
+    </task>
+    <option name="localTasksCounter" value="21" />
     <servers />
   </component>
   <component name="TodoView">
@@ -469,16 +475,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/text2img/Inference.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="105">
-          <caret line="7" column="0" lean-forward="false" selection-start-line="7" selection-start-column="0" selection-end-line="7" selection-end-column="0" />
-          <folding>
-            <element signature="e#19#34#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/text2img/Utils.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="75">
@@ -505,23 +501,32 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/text2img/Train.py">
+    <entry file="file://$PROJECT_DIR$/text2img/DataClasses.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="450">
-          <caret line="57" column="22" lean-forward="true" selection-start-line="57" selection-start-column="22" selection-end-line="57" selection-end-column="22" />
+        <state relative-caret-position="-872">
+          <caret line="17" column="2" lean-forward="true" selection-start-line="17" selection-start-column="2" selection-end-line="17" selection-end-column="2" />
           <folding>
-            <element signature="e#19#34#0" expanded="true" />
-            <element signature="e#303#1087#0" expanded="false" />
+            <element signature="e#0#12#0" expanded="true" />
           </folding>
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/text2img/DataClasses.py">
+    <entry file="file://$PROJECT_DIR$/text2img/Inference.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="255">
-          <caret line="17" column="2" lean-forward="true" selection-start-line="17" selection-start-column="2" selection-end-line="17" selection-end-column="2" />
+        <state relative-caret-position="105">
+          <caret line="7" column="0" lean-forward="false" selection-start-line="7" selection-start-column="0" selection-end-line="7" selection-end-column="0" />
           <folding>
-            <element signature="e#0#12#0" expanded="true" />
+            <element signature="e#19#34#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/text2img/Train.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="75">
+          <caret line="5" column="33" lean-forward="true" selection-start-line="5" selection-start-column="33" selection-end-line="5" selection-end-column="33" />
+          <folding>
+            <element signature="e#286#1070#0" expanded="false" />
           </folding>
         </state>
       </provider>

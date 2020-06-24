@@ -4,7 +4,7 @@ from torch import optim
 from text2img.Utils import *
 from text2img.PictureSpeak import *
 from text2img.VQVAE import VQ_VAE
-from text2img.DataClasses import get_data_for_train
+from text2img.DataClasses import *
 
 
 def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_list):
