@@ -1,0 +1,11 @@
+setup.py
+text2img/DataClasses.py
+text2img/Inference.py
+text2img/PictureSpeak.py
+text2img/Train.py
+text2img/Utils.py
+text2img/__init__.py
+text2img_ammesatyajit.egg-info/PKG-INFO
+text2img_ammesatyajit.egg-info/SOURCES.txt
+text2img_ammesatyajit.egg-info/dependency_links.txt
+text2img_ammesatyajit.egg-info/top_level.txt

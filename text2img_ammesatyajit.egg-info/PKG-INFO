@@ -1,0 +1,16 @@
+Metadata-Version: 1.2
+Name: text2img-ammesatyajit
+Version: 0.0.1
+Summary: A small example package
+Home-page: https://github.com/ammesatyajit/text2img
+Author: Satyajit Kumar
+Author-email: ammesatyajit@gmail.com
+License: UNKNOWN
+Description: # text2img
+        working on converting text to image using vqvae and transformers
+        
+Platform: UNKNOWN
+Classifier: Programming Language :: Python :: 3
+Classifier: unlicensed
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.6
