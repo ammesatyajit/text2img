@@ -39,7 +39,7 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
     print("Epoch {} Avg Loss: {}".format(epoch, avg))
 
 
-def train(device, vocab_size, hidden, output, vqvae_path, vocab_path, saved_ckpt, text_path, img_path, num_epochs,
+def train(device, hidden, output, vqvae_path, vocab_path, saved_ckpt, text_path, img_path, num_epochs,
           num_iter, batch_size, save_every, save_path):
     losses = []
     if num_iter > 13:
@@ -57,6 +57,7 @@ def train(device, vocab_size, hidden, output, vqvae_path, vocab_path, saved_ckpt
 
     # Get the vocab object
     en_vocab = torch.load(vocab_path)
+    vocab_size = len(en_vocab.itos)
 
     # Instantiate PictureSpeak
     model = PictureSpeakEncoderOnly(vocab_size, hidden, output).to(device)
@@ -86,7 +87,7 @@ def train(device, vocab_size, hidden, output, vqvae_path, vocab_path, saved_ckpt
         print("\nEpoch {}/{}\n########################################\n\n".format(i, num_epochs))
 
 
-def inference(device, vocab_size, hidden, output, model_path, vocab_path, vqvae_path, sentence, dec_path):
+def inference(device, hidden, output, model_path, vocab_path, vqvae_path, sentence, dec_path):
     # VQVAE initialization
     img_model = VQVAE()
     img_model.load_state_dict(torch.load(vqvae_path))
@@ -94,6 +95,7 @@ def inference(device, vocab_size, hidden, output, model_path, vocab_path, vqvae_
     img_model.eval()
 
     en_vocab = torch.load(vocab_path)
+    vocab_size = len(en_vocab.itos)
 
     model = PictureSpeakEncoderOnly(vocab_size, hidden, output).to(device)
     if model_path:
@@ -112,13 +114,13 @@ def inference(device, vocab_size, hidden, output, model_path, vocab_path, vqvae_
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Picture Speak Arguments")
-    parser.add_argument('vocab_size', type=int, help='Number of words in the vocabulary')
     parser.add_argument('hidden', type=int, default=4096, help='Number of hidden dimensions')
     parser.add_argument('output', type=int, default=16384, help='Number of output dimensions')
     parser.add_argument('vqvae_path', type=str, help='Path to VQVAE checkpoint')
     parser.add_argument('batch_size', type=int, help='Batch size during training')
     parser.add_argument('text_path', type=str, help='Path to folder with all the compressed pickled sentences')
     parser.add_argument('img_path', type=str, help='Path to folder with all the compressed pickled image vectors')
+    parser.add_argument('vocab_path', type=str, help='Path to vocab file')
     parser.add_argument('saved_ckpt', type=str, default=None, help='Path to file with saved model weights (optional)')
     parser.add_argument('num_epochs', type=int, help='Number of epochs to run the model for.')
     parser.add_argument('num_iter', type=int, help='Number of pickle files to go through during training (max 13)')
@@ -130,9 +132,9 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
     initDevice()
-    train(device, args.vocab, args.hidden, args.output, args.vqvae_path,
+    train(device, args.hidden, args.output, args.vqvae_path,
           args.vocab_path, args.saved_ckpt, args.text_path, args.img_path,
           args.num_epochs, args.num_iter, args.batch_size, args.save_every, args.save_path)
 
     # Some other filler code
-    inference(device, args.vocab, args.hidden, args.output, args.save_path, args.vocab_path, args.vqvae_path, args.sentence, args.dec_path)
+    inference(device, args.hidden, args.output, args.save_path, args.vocab_path, args.vqvae_path, args.sentence, args.dec_path)
