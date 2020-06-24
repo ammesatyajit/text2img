@@ -28,7 +28,7 @@ class PictureSpeakEncoderOnly(nn.Module):
         self.encoding = nn.Embedding(vocab_size, hid_dim)
         self.pos_encoder = PositionalEncoding(hid_dim)
 
-        self.encoder_layer = nn.TransformerEncoderLayer(h/id_dim, enc_head)
+        self.encoder_layer = nn.TransformerEncoderLayer(hid_dim, enc_head)
         self.encoder = nn.TransformerEncoder(self.encoder_layer, num_layers)
 
         self.fc_out = nn.Linear(hid_dim, out_dim)
