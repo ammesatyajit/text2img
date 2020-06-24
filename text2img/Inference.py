@@ -1,7 +1,7 @@
 #!/bin/env python3
 import argparse
 from torchvision.utils import save_image
-from VQVAE import VQVAE
+from text2img.VQVAE import VQVAE
 from text2img.Utils import *
 from text2img.PictureSpeak import *
 

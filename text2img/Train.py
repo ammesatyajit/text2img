@@ -1,7 +1,7 @@
 #!/bin/env python3
 import argparse
 from torch import optim
-from VQVAE import VQVAE
+from text2img.VQVAE import VQVAE
 from text2img.Utils import *
 from text2img.PictureSpeak import *
 

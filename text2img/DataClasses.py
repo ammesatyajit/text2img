@@ -5,7 +5,7 @@ from torchvision import transforms
 import spacy
 spacy_en = spacy.load('en')
 
-import VQVAE
+from text2img import VQVAE
 
 transform = transforms.Compose([
     transforms.Resize(size=(128,128)),
