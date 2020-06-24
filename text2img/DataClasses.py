@@ -99,7 +99,8 @@ class ImgsWithText(data.Dataset):
 
 def get_data_for_train(idx, text_path, img_path, batch_size, en_vocab):
     with lz4.open(text_path + '/textset{}.lz4'.format(idx), "rb") as f:
-        textset = TextEmbVec(pickle.load(f), en_vocab)
+        textset = pickle.load(f)
+    textset = TextEmbVec(textset, en_vocab)
     print('textset done')
 
     with lz4.open(img_path + '/imgset{}.lz4'.format(idx), "rb") as f:
