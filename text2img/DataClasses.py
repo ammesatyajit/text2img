@@ -81,7 +81,7 @@ class ImageFileset(data.Dataset):
         return len(self.imlist)
 
 
-class ImageEncodedClass(data.dataset):
+class ImageEncodedClass(data.Dataset):
     def __init__(self, flist, vqvae_path):
         self.emb_list = flist
         self.img_model = VQ_VAE()
