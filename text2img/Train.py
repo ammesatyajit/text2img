@@ -102,7 +102,7 @@ if __name__ == "__main__":
     parser.add_argument('save_path', type=str, help='Path to file that weights will be saved in')
 
     args = parser.parse_args()
-    initDevice()
+    initDevice(device)
     train(device, args.hidden, args.output, args.vqvae_path,
           args.vocab_path, args.saved_ckpt, args.text_path, args.img_path,
           args.num_epochs, args.num_iter, args.batch_size, args.save_every, args.save_path)

@@ -44,6 +44,6 @@ if __name__ == "__main__":
     parser.add_argument('dec_path', type=str, help='Decoded image path')
 
     args = parser.parse_args()
-    initDevice()
+    initDevice(device)
     # Some other filler code
     inference(device, args.hidden, args.output, args.save_path, args.vocab_path, args.vqvae_path, args.sentence, args.dec_path)

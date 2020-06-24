@@ -6,7 +6,7 @@ import pickle
 import lz4.frame as lz4
 
 
-def initDevice():
+def initDevice(device):
     if torch.cuda.is_available():
         device = 'cuda'
 
