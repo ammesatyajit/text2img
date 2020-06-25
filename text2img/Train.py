@@ -83,11 +83,10 @@ def train(device, hidden, output, vqvae_path, vocab_path, saved_ckpt, text_path,
         if i % save_every == 0 and i != 0:
             torch.save(model.state_dict(), save_path)
             print('saved weights!')
+            plt.plot(losses)
+            plt.show()
+            plt.close()
         print("\nEpoch {}/{}\n########################################\n\n".format(i, num_epochs))
-
-    plt.plot(losses)
-    plt.show()
-    plt.close()
 
 
 if __name__ == "__main__":
