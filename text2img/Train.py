@@ -16,7 +16,7 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
 
         batch_size = img.shape[0]
 
-        img = img.view(batch_size, -1)
+        img = img.view(batch_size, -1).to(device)
         batch = trim_pad(sent.to(device))
         sent_neg = trim_pad(sent_neg.to(device))
 
