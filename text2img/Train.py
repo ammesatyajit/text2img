@@ -1,5 +1,6 @@
 #!/bin/env python3
 import argparse
+import matplotlib.pyplot as plt
 from torch import optim
 from text2img.Utils import *
 from text2img.PictureSpeak import *
@@ -83,6 +84,10 @@ def train(device, hidden, output, vqvae_path, vocab_path, saved_ckpt, text_path,
             torch.save(model.state_dict(), save_path)
             print('saved weights!')
         print("\nEpoch {}/{}\n########################################\n\n".format(i, num_epochs))
+
+    plt.plot(losses)
+    plt.show()
+    plt.close()
 
 
 if __name__ == "__main__":
