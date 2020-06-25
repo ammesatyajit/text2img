@@ -39,7 +39,7 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
 
 
 def train(device, hidden, output, vqvae_path, vocab_path, saved_ckpt, text_path, img_path, num_epochs,
-          num_iter, batch_size, save_every, save_path):
+          num_iter, batch_size, lr, save_every, save_path):
     losses = []
     if num_iter > 13:
         print('Number of iterations out of range. Defaulting to maximum number of iterations, 13.')
@@ -104,9 +104,10 @@ if __name__ == "__main__":
     parser.add_argument('batch_size', type=int, help='Batch size during training')
     parser.add_argument('save_every', type=int, default=1, help='Number of epochs to save after')
     parser.add_argument('save_path', type=str, help='Path to file that weights will be saved in')
+    parser.add_argument('lr', type=float, help='learning rate')
 
     args = parser.parse_args()
     device = initDevice()
     train(device, args.hidden, args.output, args.vqvae_path,
           args.vocab_path, args.saved_ckpt, args.text_path, args.img_path,
-          args.num_epochs, args.num_iter, args.batch_size, args.save_every, args.save_path)
+          args.num_epochs, args.num_iter, args.batch_size, args.lr, args.save_every, args.save_path)
