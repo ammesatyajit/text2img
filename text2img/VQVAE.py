@@ -2,6 +2,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
+
 class ResBlock(nn.Module):
     def __init__(self, in_channel, channel):
         super().__init__()
@@ -18,6 +19,7 @@ class ResBlock(nn.Module):
         out += input
 
         return out
+
 
 class Encoder(nn.Module):
     def __init__(self, in_channel, channel, n_res_block, n_res_channel, stride):
@@ -48,6 +50,7 @@ class Encoder(nn.Module):
 
     def forward(self, input):
         return self.blocks(input)
+
 
 class Decoder(nn.Module):
     def __init__(
@@ -82,6 +85,7 @@ class Decoder(nn.Module):
 
     def forward(self, input):
         return self.blocks(input)
+
 
 class Quantize(nn.Module):
     def __init__(self, dim, n_embed, decay=0.99, eps=1e-5):
@@ -179,9 +183,12 @@ class VQ_VAE(nn.Module):
         diff_b = diff_b.unsqueeze(0)
         return quant_t, quant_b, diff_t + diff_b, id_t, id_b
 
-    def decode(self, quant_t, quant_b):
+    def decode(self, quant_t, quant_b=None):
         upsample_t = self.upsample_t(quant_t)
-        quant = torch.cat([upsample_t, upsample_t], 1)
+        if quant_b:
+            quant = torch.cat([upsample_t, quant_b], 1)
+        else:
+            quant = torch.cat([upsample_t, upsample_t], 1)
         dec = self.dec(quant)
 
         return dec

@@ -26,7 +26,7 @@ def inference(device, hidden, output, model_path, vocab_path, vqvae_path, senten
     sentence = sent2indices(device, sentence, en_vocab)
 
     out = model(sentence).view(-1, 64, 16, 16)
-    out = img_model.decode(out, None)
+    out = img_model.decode(out)
 
     save_image(out+0.2, dec_path)
 
