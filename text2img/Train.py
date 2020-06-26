@@ -75,7 +75,7 @@ def train(device, hidden, output, channel, n_res_block, n_res_channel, embed_dim
         # Iteration loop
         for j in range(num_iter):
             # Getting the Dataloader
-            _, _, dataloader = get_data_for_train(j, text_path, img_path, vqvae_path, batch_size, en_vocab)
+            _, _, dataloader = get_data_for_train(j, text_path, img_path, img_model, batch_size, en_vocab)
 
             # Training
             train_one_iter(device, model, dataloader, model_optim, i, j, losses)

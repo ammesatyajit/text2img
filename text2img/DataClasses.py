@@ -82,12 +82,9 @@ class ImageFileset(data.Dataset):
 
 
 class ImageEncodedClass(data.Dataset):
-    def __init__(self, flist, vqvae_path):
+    def __init__(self, flist, img_model):
         self.emb_list = flist
-        self.img_model = VQ_VAE()
-        self.img_model.load_state_dict(torch.load(vqvae_path))
-        self.img_model = self.img_model.cuda()
-        self.img_model.eval()
+        self.img_model = img_model
 
     def __getitem__(self, index):
         (img, neg) = self.emb_list[index]
@@ -114,7 +111,7 @@ class ImgsWithText(data.Dataset):
         return len(self.textset)
 
 
-def get_data_for_train(idx, text_path, img_path, vqvae_path, batch_size, en_vocab):
+def get_data_for_train(idx, text_path, img_path, img_model, batch_size, en_vocab):
     with lz4.open(text_path + '/textset{}.lz4'.format(idx), "rb") as f:
         textset = pickle.load(f)
     textset = TextEmbVec(textset, en_vocab)
@@ -122,7 +119,7 @@ def get_data_for_train(idx, text_path, img_path, vqvae_path, batch_size, en_voca
 
     with lz4.open(img_path + '/imgset{}.lz4'.format(idx), "rb") as f:
         imgset = pickle.load(f)
-    imgset = ImageEncodedClass(imgset, vqvae_path)
+    imgset = ImageEncodedClass(imgset, img_model)
     print('imgset done')
 
     comb_set = ImgsWithText(textset, imgset)
