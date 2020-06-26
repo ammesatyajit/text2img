@@ -1,7 +1,6 @@
 import torch
 from torch.utils import data
 from torchvision import transforms
-from text2img.Utils import tokenize_en
 
 import pickle
 import lz4.frame as lz4
@@ -10,6 +9,7 @@ import spacy
 spacy_en = spacy.load('en')
 
 from text2img.VQVAE import VQ_VAE
+from text2img.Utils import tokenize_en
 
 transform = transforms.Compose([
     transforms.Resize(size=(128,128)),
@@ -50,10 +50,11 @@ class TextEmbVec(data.Dataset):
 
     def __getitem__(self, index):
         txt = self.textlist[index]
+        rand = torch.randint(6, 20, []).item()
         try:
-            neg = self.textlist[index + 5]
+            neg = self.textlist[index + rand]
         except:
-            neg = self.textlist[index - 10]
+            neg = self.textlist[index - rand]
 
         return txt, neg
 
@@ -69,10 +70,11 @@ class ImageFileset(data.Dataset):
 
     def __getitem__(self, index):
         img = self.imlist[index]
+        rand = torch.randint(6, 20, []).item()
         try:
-            neg = self.imlist[index + 5]
+            neg = self.imlist[index + rand]
         except:
-            neg = self.imlist[index - 10]
+            neg = self.imlist[index - rand]
         if self.emb:
             return img, neg
         return img
