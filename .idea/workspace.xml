@@ -42,8 +42,8 @@
       <file leaf-file-name="TestVQVAE.py" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/text2img/TestVQVAE.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="423">
-              <caret line="34" column="38" lean-forward="true" selection-start-line="34" selection-start-column="38" selection-end-line="34" selection-end-column="38" />
+            <state relative-caret-position="438">
+              <caret line="35" column="30" lean-forward="false" selection-start-line="35" selection-start-column="30" selection-end-line="35" selection-end-column="30" />
               <folding>
                 <element signature="e#19#34#0" expanded="true" />
               </folding>
@@ -639,7 +639,14 @@
       <option name="project" value="LOCAL" />
       <updated>1593156770305</updated>
     </task>
-    <option name="localTasksCounter" value="43" />
+    <task id="LOCAL-00043" summary="VQVAE Inference file done">
+      <created>1593157230756</created>
+      <option name="number" value="00043" />
+      <option name="presentableId" value="LOCAL-00043" />
+      <option name="project" value="LOCAL" />
+      <updated>1593157230756</updated>
+    </task>
+    <option name="localTasksCounter" value="44" />
     <servers />
   </component>
   <component name="TodoView">
@@ -889,8 +896,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/text2img/TestVQVAE.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="423">
-          <caret line="34" column="38" lean-forward="true" selection-start-line="34" selection-start-column="38" selection-end-line="34" selection-end-column="38" />
+        <state relative-caret-position="438">
+          <caret line="35" column="30" lean-forward="false" selection-start-line="35" selection-start-column="30" selection-end-line="35" selection-end-column="30" />
           <folding>
             <element signature="e#19#34#0" expanded="true" />
           </folding>

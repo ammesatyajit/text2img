@@ -10,8 +10,8 @@ from text2img.VQVAE import VQ_VAE
 transform = transforms.Compose(
     [
         transforms.ToPILImage(),
-        transforms.Resize(256),
-        transforms.CenterCrop(256),
+        transforms.Resize(128),
+        transforms.CenterCrop(128),
         transforms.ToTensor(),
         transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
     ]
@@ -33,7 +33,7 @@ def inference(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, d
 
     out, diff = img_model(inp)
     save_image(out, dec_path, normalize=True, range=(-1, 1))
-    print(diff)
+    print(inp.shape, out.shape)
 
 
 if __name__ == "__main__":
