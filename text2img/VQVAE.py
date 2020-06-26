@@ -186,7 +186,7 @@ class VQ_VAE(nn.Module):
 
     def decode(self, quant_t, quant_b=None):
         upsample_t = self.upsample_t(quant_t)
-        if quant_b:
+        if quant_b is not None:
             quant = torch.cat([upsample_t, quant_b], 1)
         else:
             quant = torch.cat([upsample_t, upsample_t], 1)
