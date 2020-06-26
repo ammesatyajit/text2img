@@ -38,7 +38,8 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
     print("Epoch {} Avg Loss: {}".format(epoch, avg))
 
 
-def train(device, hidden, output, vqvae_path, vocab_path, saved_ckpt, text_path, img_path, num_epochs,
+def train(device, hidden, output, channel, n_res_block, n_res_channel, embed_dim, n_embed, decay, vqvae_path,
+          vocab_path, saved_ckpt, text_path, img_path, num_epochs,
           num_iter, batch_size, lr, save_every, save_path):
     losses = []
     if num_iter > 13:
@@ -49,7 +50,7 @@ def train(device, hidden, output, vqvae_path, vocab_path, saved_ckpt, text_path,
         print('Model will never save since num_epochs is less than save_every. Consider changing these values appropriately.')
 
     # VQVAE initialization
-    img_model = VQ_VAE()
+    img_model = VQ_VAE(3, channel, n_res_block, n_res_channel, embed_dim, n_embed, decay)
     img_model.load_state_dict(torch.load(vqvae_path))
     img_model = img_model.to(device)
     img_model.eval()
@@ -93,6 +94,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Picture Speak Arguments")
     parser.add_argument('hidden', type=int, default=4096, help='Number of hidden dimensions')
     parser.add_argument('output', type=int, default=16384, help='Number of output dimensions')
+    parser.add_argument('channel', default=128, help='Number of channels to use inside the VQVAE')
+    parser.add_argument('n_res_block', default=2, help='Number of residual blocks to use in the encoder and decoder')
+    parser.add_argument('n_res_channel', default=32, help='Number of channels in the residual blocks')
+    parser.add_argument('embed_dim', default=64, help='Embedding dimension')
+    parser.add_argument('n_embed', default=512, help='Number of embeddings to populate around each point when training')
+    parser.add_argument('decay', default=0.99, help='Decay to use in Vector Quantization')
     parser.add_argument('vqvae_path', type=str, help='Path to VQVAE checkpoint')
     parser.add_argument('text_path', type=str, help='Path to folder with all the compressed pickled sentences')
     parser.add_argument('img_path', type=str, help='Path to folder with all the compressed pickled image vectors')
@@ -107,6 +114,6 @@ if __name__ == "__main__":
 
     args = parser.parse_args()
     device = initDevice()
-    train(device, args.hidden, args.output, args.vqvae_path,
-          args.vocab_path, args.saved_ckpt, args.text_path, args.img_path,
+    train(device, args.hidden, args.output, args.channel, args.n_res_block, args.n_res_channel, args.embed_dim, args.n_embed, args.decay,
+          args.vqvae_path, args.vocab_path, args.saved_ckpt, args.text_path, args.img_path,
           args.num_epochs, args.num_iter, args.batch_size, args.lr, args.save_every, args.save_path)
