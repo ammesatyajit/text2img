@@ -50,7 +50,7 @@ def train(device, hidden, output, channel, n_res_block, n_res_channel, embed_dim
         print('Model will never save since num_epochs is less than save_every. Consider changing these values appropriately.')
 
     # VQVAE initialization
-        img_model = VQ_VAE(channel=channel, n_res_block=n_res_block, n_res_channel=n_res_channel, embed_dim=embed_dim,
+    img_model = VQ_VAE(channel=channel, n_res_block=n_res_block, n_res_channel=n_res_channel, embed_dim=embed_dim,
                            n_embed=n_embed, decay=decay).to(device)
     img_model.load_state_dict(torch.load(vqvae_path))
     img_model = img_model.to(device)
