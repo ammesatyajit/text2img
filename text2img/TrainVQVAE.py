@@ -16,7 +16,6 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, quant
         optimizer.zero_grad()
 
         img = img.to(device)
-        print(img.shape)
 
         out, quant_loss = model(img)
 
