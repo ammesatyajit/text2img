@@ -8,7 +8,7 @@ setuptools.setup(
     version="0.1.3",
     author="Satyajit Kumar",
     author_email="ammesatyajit@gmail.com",
-    description="A small example package",
+    description="Test2img, a package to convert text to images",
     long_description=long_description,
     long_description_content_type="text/markdown",
     url="https://github.com/ammesatyajit/text2img",
