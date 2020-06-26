@@ -31,6 +31,28 @@ def train_vqvae(device, channel, n_res_block, n_res_channel, embed_dim, n_embed,
         img_model.apply(init_weights)
         print('new weights.')
 
+    model_optim = optim.Adam(img_model.parameters(), lr=lr)
+
+    # Epoch loop
+    for i in range(num_epochs):
+        # Iteration loop
+        for j in range(num_iter):
+            # Getting the Dataloader
+            _, dataloader = get_data_VQVAE(j, img_path, batch_size)
+
+            # Training
+            train_one_iter(device, img_model, dataloader, model_optim, i, j, losses)
+            print('Iter {} done!'.format(j))
+
+        # Saving weights
+        if i % save_every == 0 and i != 0:
+            torch.save(img_model.state_dict(), save_path)
+            print('saved weights!')
+            plt.plot(losses)
+            plt.show()
+            plt.close()
+        print("\nEpoch {}/{}\n########################################\n\n".format(i, num_epochs))
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="VQVAE Arguments")
