@@ -18,7 +18,7 @@ transform = transforms.Compose(
 )
 
 
-def inference(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, decay, saved_ckpt, img_path, dec_path):
+def inference(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, decay, saved_ckpt, img_path, dec_path, trn_path):
     # VQVAE Init
     img_model = VQ_VAE(channel=channel, n_res_block=n_res_block, n_res_channel=n_res_channel, embed_dim=embed_dim, n_embed=n_embed, decay=decay).to(device)
     if saved_ckpt:
@@ -29,6 +29,7 @@ def inference(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, d
     img_model.eval()
 
     inp = transform(io.imread(img_path)).to(device).unsqueeze(0)
+    save_image(inp, trn_path, normalize=True, range=(-1, 1))
 
     out, diff = img_model(inp)
     save_image(out, dec_path, normalize=True, range=(-1, 1))
