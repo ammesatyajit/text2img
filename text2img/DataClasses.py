@@ -130,3 +130,13 @@ def get_data_for_train(idx, text_path, img_path, vqvae_path, batch_size, en_voca
     print('loader done')
 
     return textset, imgset, data_loader
+
+
+def get_data_VQVAE(idx, img_path, batch_size):
+    with lz4.open(img_path + '/imgset{}.lz4'.format(idx), "rb") as f:
+        imgset = pickle.load(f)
+    print('imgset done')
+
+    data_loader = data.DataLoader(imgset, batch_size=batch_size, shuffle=True)
+
+    return imgset, data_loader

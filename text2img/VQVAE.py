@@ -162,6 +162,7 @@ class VQ_VAE(nn.Module):
 
     def forward(self, input):
         quant_t, quant_b, diff, _, _ = self.encode(input)
+        print('Quant T: {}\tQuant B: {}'.format(quant_t.shape, quant_b.shape))
         dec = self.decode(quant_t, quant_b)
 
         return dec, diff

@@ -66,7 +66,7 @@ def train(device, hidden, output, vqvae_path, vocab_path, saved_ckpt, text_path,
         model.apply(init_weights)
         print('new weights.')
 
-    model_optim = optim.Adam(model.parameters(), lr=1e-5)
+    model_optim = optim.Adam(model.parameters(), lr=lr)
 
     # Epoch loop
     for i in range(num_epochs):
