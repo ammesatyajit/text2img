@@ -9,8 +9,29 @@ from text2img.VQVAE import VQ_VAE
 
 
 def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_list):
-    # train one iteration
-    pass
+    model.train()
+    total_loss = 0
+
+    for batch_idx, (img, _) in enumerate(dataloader):
+        optimizer.zero_grad()
+
+        img = img.to(device)
+        print(img.shape)
+
+        out = model(img)
+
+        loss, dp, dn = vqvae_loss(img, out)
+        loss.backward()
+        optimizer.step()
+
+        total_loss += loss.item()
+
+        if batch_idx % 20 == 0:
+            print("Epoch: {} Iter: {} Idx: {}\tLoss: {}".format(epoch, iteration, batch_idx, loss.item()))
+
+    avg = total_loss / len(dataloader)
+    loss_list.append(avg)
+    print("Epoch {} Avg Loss: {}".format(epoch, avg))
 
 
 def train_vqvae(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, decay, saved_ckpt, img_path, num_epochs, num_iter, batch_size, lr, save_every, save_path):

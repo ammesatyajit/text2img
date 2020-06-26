@@ -37,6 +37,10 @@ def loss_fn(anc, pos, neg, thresh=1):
     return loss, dp, dn
 
 
+def vqvae_loss(img, out):
+    return F.mse_loss(out, img)
+
+
 def sent2indices(device, sentence, field):
     sentence = tokenize_en(sentence)
     sentence = [field.vocab.stoi[i] for i in sentence]
