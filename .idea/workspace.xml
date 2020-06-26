@@ -3,7 +3,7 @@
   <component name="ChangeListManager">
     <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-      <change beforePath="$PROJECT_DIR$/text2img/TrainVQVAE.py" afterPath="$PROJECT_DIR$/text2img/TrainVQVAE.py" />
+      <change beforePath="$PROJECT_DIR$/setup.py" afterPath="$PROJECT_DIR$/setup.py" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="TRACKING_ENABLED" value="true" />
@@ -37,7 +37,7 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="TrainVQVAE.py" pinned="false" current-in-tab="true">
+      <file leaf-file-name="TrainVQVAE.py" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/text2img/TrainVQVAE.py">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="765">
@@ -76,7 +76,7 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="setup.py" pinned="false" current-in-tab="false">
+      <file leaf-file-name="setup.py" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/setup.py">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="105">
@@ -119,9 +119,9 @@
         <option value="$PROJECT_DIR$/text2img/Inference.py" />
         <option value="$PROJECT_DIR$/text2img/VQVAE.py" />
         <option value="$PROJECT_DIR$/text2img/Train.py" />
-        <option value="$PROJECT_DIR$/setup.py" />
         <option value="$PROJECT_DIR$/text2img/DataClasses.py" />
         <option value="$PROJECT_DIR$/text2img/TrainVQVAE.py" />
+        <option value="$PROJECT_DIR$/setup.py" />
       </list>
     </option>
   </component>
@@ -469,7 +469,14 @@
       <option name="project" value="LOCAL" />
       <updated>1593144067717</updated>
     </task>
-    <option name="localTasksCounter" value="35" />
+    <task id="LOCAL-00035" summary="train_vqvae done">
+      <created>1593146402545</created>
+      <option name="number" value="00035" />
+      <option name="presentableId" value="LOCAL-00035" />
+      <option name="project" value="LOCAL" />
+      <updated>1593146402545</updated>
+    </task>
+    <option name="localTasksCounter" value="36" />
     <servers />
   </component>
   <component name="TodoView">
@@ -532,7 +539,8 @@
     <MESSAGE value="fix VQVAE decode fn" />
     <MESSAGE value="VQVAE Train file" />
     <MESSAGE value="0.0.2 with VQVAE train" />
-    <option name="LAST_COMMIT_MESSAGE" value="0.0.2 with VQVAE train" />
+    <MESSAGE value="train_vqvae done" />
+    <option name="LAST_COMMIT_MESSAGE" value="train_vqvae done" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -661,14 +669,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/setup.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="105">
-          <caret line="7" column="18" lean-forward="false" selection-start-line="7" selection-start-column="18" selection-end-line="7" selection-end-column="18" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/text2img/VQVAE.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-9">
@@ -710,6 +710,14 @@
           <folding>
             <element signature="e#19#34#0" expanded="true" />
           </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/setup.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="105">
+          <caret line="7" column="18" lean-forward="false" selection-start-line="7" selection-start-column="18" selection-end-line="7" selection-end-column="18" />
+          <folding />
         </state>
       </provider>
     </entry>
