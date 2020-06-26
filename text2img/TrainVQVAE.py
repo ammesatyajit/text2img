@@ -8,7 +8,7 @@ from text2img.Utils import *
 from text2img.VQVAE import VQ_VAE
 
 
-def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_list):
+def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, quant_coeff, loss_list):
     model.train()
     total_loss = 0
 
@@ -18,9 +18,9 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
         img = img.to(device)
         print(img.shape)
 
-        out = model(img)
+        out, quant_loss = model(img)
 
-        loss, dp, dn = vqvae_loss(img, out)
+        loss = vqvae_loss(img, out) + quant_coeff * quant_loss
         loss.backward()
         optimizer.step()
 
@@ -34,7 +34,7 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
     print("Epoch {} Avg Loss: {}".format(epoch, avg))
 
 
-def train_vqvae(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, decay, saved_ckpt, img_path, num_epochs, num_iter, batch_size, lr, save_every, save_path):
+def train_vqvae(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, decay, quant_coeff, saved_ckpt, img_path, num_epochs, num_iter, batch_size, lr, save_every, save_path):
     losses = []
     if num_iter > 13:
         print('Number of iterations out of range. Defaulting to maximum number of iterations, 13.')
@@ -62,7 +62,7 @@ def train_vqvae(device, channel, n_res_block, n_res_channel, embed_dim, n_embed,
             _, dataloader = get_data_VQVAE(j, img_path, batch_size)
 
             # Training
-            train_one_iter(device, img_model, dataloader, model_optim, i, j, losses)
+            train_one_iter(device, img_model, dataloader, model_optim, i, j, quant_coeff, losses)
             print('Iter {} done!'.format(j))
 
         # Saving weights
@@ -91,10 +91,11 @@ if __name__ == "__main__":
     parser.add_argument('save_every', type=int, default=1, help='Number of epochs to save after')
     parser.add_argument('save_path', type=str, help='Path to file that weights will be saved in')
     parser.add_argument('lr', type=float, help='learning rate')
+    parser.add_argument('quant_coeff', default=0.25, type=float, help='quantize loss coefficient')
 
     args = parser.parse_args()
     device = initDevice()
 
-    train_vqvae(device, args.channel, args.n_res_block, args.n_res_channel, args.embed_dim, args.n_embed, args.decay,
+    train_vqvae(device, args.channel, args.n_res_block, args.n_res_channel, args.embed_dim, args.n_embed, args.decay, args.quant_coeff,
                 args.saved_ckpt, args.img_path, args.num_epochs, args.num_iter, args.batch_size, args.lr,
                 args.save_every, args.save_path)

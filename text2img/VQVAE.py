@@ -114,11 +114,9 @@ class Quantize(nn.Module):
         quantize = self.embed_code(embed_ind)
 
         if self.training:
-            self.cluster_size.data.mul_(self.decay).add_(
-                1 - self.decay, embed_onehot.sum(0)
-            )
+            self.cluster_size.data.mul_(self.decay).add_(embed_onehot.sum(0), 1 - self.decay)
             embed_sum = flatten.transpose(0, 1) @ embed_onehot
-            self.embed_avg.data.mul_(self.decay).add_(1 - self.decay, embed_sum)
+            self.embed_avg.data.mul_(self.decay).add_(embed_sum, 1 - self.decay)
             n = self.cluster_size.sum()
             cluster_size = (
                 (self.cluster_size + self.eps) / (n + self.n_embed * self.eps) * n
