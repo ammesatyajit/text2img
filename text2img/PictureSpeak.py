@@ -64,7 +64,7 @@ class PictureSpeakEncoderOnly(nn.Module):
 
 
 class PictureSpeakEncoderSandwich(nn.Module):
-    def __init__(self, vocab_size, hid_dim, out_dim, pad_idx=1, num_layers=3, enc_head=256):
+    def __init__(self, vocab_size, hid_dim, out_dim, pad_idx=1, num_layers=2, enc_head=256):
         super(PictureSpeakEncoderSandwich, self).__init__()
 
         self.pad_idx = pad_idx
