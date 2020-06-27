@@ -3,9 +3,7 @@
   <component name="ChangeListManager">
     <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-      <change beforePath="$PROJECT_DIR$/setup.py" afterPath="$PROJECT_DIR$/setup.py" />
       <change beforePath="$PROJECT_DIR$/text2img/PictureSpeak.py" afterPath="$PROJECT_DIR$/text2img/PictureSpeak.py" />
-      <change beforePath="$PROJECT_DIR$/text2img/Train.py" afterPath="$PROJECT_DIR$/text2img/Train.py" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="TRACKING_ENABLED" value="true" />
@@ -49,13 +47,14 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="PictureSpeak.py" pinned="false" current-in-tab="false">
+      <file leaf-file-name="PictureSpeak.py" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/text2img/PictureSpeak.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="1205">
-              <caret line="92" column="78" lean-forward="false" selection-start-line="92" selection-start-column="78" selection-end-line="92" selection-end-column="78" />
+            <state relative-caret-position="238">
+              <caret line="73" column="0" lean-forward="true" selection-start-line="73" selection-start-column="0" selection-end-line="73" selection-end-column="0" />
               <folding>
-                <element signature="e#3527#5392#0" expanded="false" />
+                <element signature="e#792#1972#0" expanded="false" />
+                <element signature="e#3525#5390#0" expanded="false" />
               </folding>
             </state>
           </provider>
@@ -87,11 +86,11 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="setup.py" pinned="false" current-in-tab="true">
+      <file leaf-file-name="setup.py" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/setup.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="105">
-              <caret line="7" column="18" lean-forward="false" selection-start-line="7" selection-start-column="18" selection-end-line="7" selection-end-column="18" />
+            <state relative-caret-position="315">
+              <caret line="21" column="1" lean-forward="true" selection-start-line="21" selection-start-column="1" selection-end-line="21" selection-end-column="1" />
               <folding />
             </state>
           </provider>
@@ -133,9 +132,9 @@
         <option value="$PROJECT_DIR$/text2img/TrainVQVAE.py" />
         <option value="$PROJECT_DIR$/text2img/TestVQVAE.py" />
         <option value="$PROJECT_DIR$/text2img/DataClasses.py" />
-        <option value="$PROJECT_DIR$/text2img/PictureSpeak.py" />
         <option value="$PROJECT_DIR$/text2img/Train.py" />
         <option value="$PROJECT_DIR$/setup.py" />
+        <option value="$PROJECT_DIR$/text2img/PictureSpeak.py" />
       </list>
     </option>
   </component>
@@ -244,13 +243,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
-    </task>
-    <task id="LOCAL-00003" summary="Updates to pip package.">
-      <created>1592977271920</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1592977271920</updated>
     </task>
     <task id="LOCAL-00004" summary="Rename PictureSpeak to text2img.">
       <created>1592977803622</created>
@@ -588,7 +580,14 @@
       <option name="project" value="LOCAL" />
       <updated>1593200147670</updated>
     </task>
-    <option name="localTasksCounter" value="52" />
+    <task id="LOCAL-00052" summary="PictureSpeakEncoderSandwich">
+      <created>1593300050650</created>
+      <option name="number" value="00052" />
+      <option name="presentableId" value="LOCAL-00052" />
+      <option name="project" value="LOCAL" />
+      <updated>1593300050651</updated>
+    </task>
+    <option name="localTasksCounter" value="53" />
     <servers />
   </component>
   <component name="TodoView">
@@ -627,7 +626,6 @@
     <option name="myLimit" value="2678400000" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="fix VQVAE class" />
     <MESSAGE value="en_vocab fixes" />
     <MESSAGE value="minor variable fixes" />
     <MESSAGE value="import fixes" />
@@ -652,7 +650,8 @@
     <MESSAGE value="Train with new VQVAE" />
     <MESSAGE value="Train with new VQVAE bug fixes" />
     <MESSAGE value="DataClasses update to choose random negative samples" />
-    <option name="LAST_COMMIT_MESSAGE" value="DataClasses update to choose random negative samples" />
+    <MESSAGE value="PictureSpeakEncoderSandwich" />
+    <option name="LAST_COMMIT_MESSAGE" value="PictureSpeakEncoderSandwich" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -682,7 +681,8 @@
         <state relative-caret-position="1590">
           <caret line="108" column="13" lean-forward="false" selection-start-line="108" selection-start-column="13" selection-end-line="108" selection-end-column="13" />
           <folding>
-            <element signature="e#3527#5392#0" expanded="false" />
+            <element signature="e#792#1972#0" expanded="false" />
+            <element signature="e#3525#5390#0" expanded="false" />
           </folding>
         </state>
       </provider>
@@ -860,6 +860,14 @@
         </state>
       </provider>
     </entry>
+    <entry file="file://$PROJECT_DIR$/setup.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="315">
+          <caret line="21" column="1" lean-forward="true" selection-start-line="21" selection-start-column="1" selection-end-line="21" selection-end-column="1" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
     <entry file="file://$PROJECT_DIR$/text2img/Train.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="540">
@@ -873,19 +881,12 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/text2img/PictureSpeak.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="1205">
-          <caret line="92" column="78" lean-forward="false" selection-start-line="92" selection-start-column="78" selection-end-line="92" selection-end-column="78" />
+        <state relative-caret-position="238">
+          <caret line="73" column="0" lean-forward="true" selection-start-line="73" selection-start-column="0" selection-end-line="73" selection-end-column="0" />
           <folding>
-            <element signature="e#3527#5392#0" expanded="false" />
+            <element signature="e#792#1972#0" expanded="false" />
+            <element signature="e#3525#5390#0" expanded="false" />
           </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/setup.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="105">
-          <caret line="7" column="18" lean-forward="false" selection-start-line="7" selection-start-column="18" selection-end-line="7" selection-end-column="18" />
-          <folding />
         </state>
       </provider>
     </entry>

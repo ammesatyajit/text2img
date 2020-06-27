@@ -75,7 +75,7 @@ class PictureSpeakEncoderSandwich(nn.Module):
         self.encoder_layer = nn.TransformerEncoderLayer(hid_dim, enc_head)
         self.out_layer = nn.TransformerEncoderLayer(out_dim, out_dim // 4)
         self.encoder = nn.TransformerEncoder(self.encoder_layer, num_layers)
-        self.out_encoder = nn.TransformerEncoder(self.out_encoder, 1)
+        self.out_encoder = nn.TransformerEncoder(self.out_layer, 1)
 
         self.fc_mid = nn.Linear(hid_dim, out_dim)
         self.prelu = nn.PReLU()
