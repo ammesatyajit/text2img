@@ -63,37 +63,52 @@ class PictureSpeakEncoderOnly(nn.Module):
         return (inp == self.pad_idx).transpose(0, 1)
 
 
-class MPEncoder(nn.Module):
-    def __init__(self, vocab_size, main_layer_size, out_layer_size, pad_idx=1, num_layers=6, main_head=32):
-        super(MPEncoder, self).__init__()
-
-        main_layer = nn.TransformerEncoderLayer(main_layer_size, main_head)
+class PictureSpeakEncoderSandwich(nn.Module):
+    def __init__(self, vocab_size, hid_dim, out_dim, pad_idx=1, num_layers=3, enc_head=256):
+        super(PictureSpeakEncoderSandwich, self).__init__()
 
         self.pad_idx = pad_idx
 
-        self.encoding = nn.Embedding(vocab_size, main_layer_size)
-        self.pos_encoder = PositionalEncoding(main_layer_size)
+        self.encoding = nn.Embedding(vocab_size, hid_dim)
+        self.pos_encoder = PositionalEncoding(hid_dim)
 
-        self.main_encoder = nn.TransformerEncoder(main_layer, num_layers)
-        self.fc_out = nn.Linear(main_layer_size, out_layer_size)
+        self.encoder_layer = nn.TransformerEncoderLayer(hid_dim, enc_head)
+        self.out_layer = nn.TransformerEncoderLayer(out_dim, out_dim // 4)
+        self.encoder = nn.TransformerEncoder(self.encoder_layer, num_layers)
+        self.out_encoder = nn.TransformerEncoder(self.out_encoder, 1)
 
-    def make_len_mask(self, inp):
+        self.fc_mid = nn.Linear(hid_dim, out_dim)
+        self.prelu = nn.PReLU()
+
+    def forward(self, src):
+        src = self._preProcess(src)
+        out = self._encode(src)
+        out = self._postProcess(out)
+
+        return out
+
+    def _encode(self, src):
+        enc_dec = self.encoder(src, src_key_padding_mask=self.src_mask)
+        enc_dec = self.prelu(self.fc_mid(enc_dec))
+        enc_dec = self.out_encoder(enc_dec, src_key_padding_mask=self.src_mask)
+
+        return enc_dec
+
+    def _preProcess(self, src):
+        src = src.transpose(0, 1)
+        self.src_mask = self._pad_mask(src)
+        src = self.encoding(src)
+        src = self.pos_encoder(src)
+
+        return src
+
+    def _postProcess(self, out):
+        out = out.mean(0)
+
+        return out
+
+    def _pad_mask(self, inp):
         return (inp == self.pad_idx).transpose(0, 1)
-
-    def forward(self, inp):
-        inp = inp.transpose(0, 1)
-
-        pad_mask = self.make_len_mask(inp)
-
-        inp = self.encoding(inp)
-        inp = self.pos_encoder(inp)
-
-        inp = self.main_encoder(inp, src_key_padding_mask=pad_mask)
-        inp = self.fc_out(inp)
-
-        inp = inp.mean(0)
-
-        return inp
 
 
 class PictureSpeakFullTransformer(nn.Module):

@@ -61,7 +61,7 @@ def train(device, hidden, output, channel, n_res_block, n_res_channel, embed_dim
     vocab_size = len(en_vocab.vocab.itos)
 
     # Instantiate text2img
-    model = PictureSpeakEncoderOnly(vocab_size, hidden, output).to(device)
+    model = PictureSpeakEncoderSandwich(vocab_size, hidden, output).to(device)
     if saved_ckpt:
         model.load_state_dict(torch.load(saved_ckpt))
     else:
