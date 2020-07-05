@@ -153,7 +153,7 @@ def get_data_VQVAE(idx, img_path, batch_size):
     return imgset, data_loader
 
 
-def get_img_trn_data(idx, text_path, img_path, img_model, batch_size, en_vocab):
+def get_img_trn_data(idx, text_path, img_path, batch_size, en_vocab):
     with lz4.open(text_path + '/textset{}.lz4'.format(idx), "rb") as f:
         textset = pickle.load(f)
     textset = TextEmbVec(textset, en_vocab)
