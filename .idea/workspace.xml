@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ChangeListManager">
-    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="ImageTran">
-      <change beforePath="" afterPath="$PROJECT_DIR$/text2img/ImageTransformer.py" />
+    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="">
+      <change beforePath="" afterPath="$PROJECT_DIR$/text2img/TrainImgTrn.py" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
       <change beforePath="$PROJECT_DIR$/setup.py" afterPath="$PROJECT_DIR$/setup.py" />
-      <change beforePath="$PROJECT_DIR$/text2img/Utils.py" afterPath="$PROJECT_DIR$/text2img/Utils.py" />
+      <change beforePath="$PROJECT_DIR$/text2img/DataClasses.py" afterPath="$PROJECT_DIR$/text2img/DataClasses.py" />
+      <change beforePath="$PROJECT_DIR$/text2img/ImageTransformer.py" afterPath="$PROJECT_DIR$/text2img/ImageTransformer.py" />
+      <change beforePath="$PROJECT_DIR$/text2img/Train.py" afterPath="$PROJECT_DIR$/text2img/Train.py" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="TRACKING_ENABLED" value="true" />
@@ -19,45 +21,33 @@
       <file leaf-file-name="Utils.py" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/text2img/Utils.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="441">
-              <caret line="38" column="30" lean-forward="false" selection-start-line="38" selection-start-column="30" selection-end-line="38" selection-end-column="30" />
+            <state relative-caret-position="426">
+              <caret line="50" column="0" lean-forward="true" selection-start-line="50" selection-start-column="0" selection-end-line="50" selection-end-column="0" />
               <folding />
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="TrainVQVAE.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/text2img/TrainVQVAE.py">
+      <file leaf-file-name="DataClasses.py" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/text2img/DataClasses.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="735">
-              <caret line="55" column="16" lean-forward="false" selection-start-line="55" selection-start-column="16" selection-end-line="55" selection-end-column="16" />
-              <folding />
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="Train.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/text2img/Train.py">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="540">
-              <caret line="63" column="39" lean-forward="false" selection-start-line="63" selection-start-column="39" selection-end-line="63" selection-end-column="39" />
+            <state relative-caret-position="396">
+              <caret line="158" column="24" lean-forward="false" selection-start-line="158" selection-start-column="24" selection-end-line="158" selection-end-column="24" />
               <folding>
-                <element signature="e#19#34#0" expanded="true" />
-                <element signature="e#318#1113#0" expanded="false" />
+                <element signature="e#0#12#0" expanded="true" />
               </folding>
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="PictureSpeak.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/text2img/PictureSpeak.py">
+      <file leaf-file-name="TrainImgTrn.py" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/text2img/TrainImgTrn.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="375">
-              <caret line="111" column="0" lean-forward="false" selection-start-line="111" selection-start-column="0" selection-end-line="111" selection-end-column="0" />
+            <state relative-caret-position="426">
+              <caret line="68" column="48" lean-forward="true" selection-start-line="68" selection-start-column="48" selection-end-line="68" selection-end-column="48" />
               <folding>
-                <element signature="e#0#12#0" expanded="true" />
-                <element signature="e#792#1972#0" expanded="false" />
-                <element signature="e#2025#3472#0" expanded="false" />
+                <element signature="e#19#34#0" expanded="true" />
+                <element signature="e#289#925#0" expanded="false" />
               </folding>
             </state>
           </provider>
@@ -66,8 +56,8 @@
       <file leaf-file-name="ImageTransformer.py" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/text2img/ImageTransformer.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-269">
-              <caret line="17" column="25" lean-forward="true" selection-start-line="17" selection-start-column="25" selection-end-line="17" selection-end-column="25" />
+            <state relative-caret-position="990">
+              <caret line="66" column="16" lean-forward="false" selection-start-line="66" selection-start-column="16" selection-end-line="66" selection-end-column="16" />
               <folding>
                 <element signature="e#0#12#0" expanded="true" />
               </folding>
@@ -75,37 +65,24 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="VQVAE.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/text2img/VQVAE.py">
+      <file leaf-file-name="Train.py" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/text2img/Train.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="1320">
-              <caret line="165" column="8" lean-forward="false" selection-start-line="165" selection-start-column="8" selection-end-line="165" selection-end-column="8" />
+            <state relative-caret-position="240">
+              <caret line="52" column="26" lean-forward="true" selection-start-line="52" selection-start-column="26" selection-end-line="52" selection-end-column="26" />
               <folding>
-                <element signature="e#104#495#0" expanded="false" />
-                <element signature="e#528#1480#0" expanded="false" />
-                <element signature="e#1513#2481#0" expanded="false" />
+                <element signature="e#19#34#0" expanded="true" />
+                <element signature="e#319#1114#0" expanded="false" />
               </folding>
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="DataClasses.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/text2img/DataClasses.py">
+      <file leaf-file-name="TrainVQVAE.py" pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/text2img/TrainVQVAE.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="375">
-              <caret line="25" column="35" lean-forward="true" selection-start-line="25" selection-start-column="35" selection-end-line="25" selection-end-column="35" />
-              <folding>
-                <element signature="e#0#12#0" expanded="true" />
-              </folding>
-            </state>
-          </provider>
-        </entry>
-      </file>
-      <file leaf-file-name="TestVQVAE.py" pinned="false" current-in-tab="false">
-        <entry file="file://$PROJECT_DIR$/text2img/TestVQVAE.py">
-          <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="405">
-              <caret line="33" column="21" lean-forward="true" selection-start-line="33" selection-start-column="21" selection-end-line="33" selection-end-column="21" />
+            <state relative-caret-position="0">
+              <caret line="0" column="18" lean-forward="true" selection-start-line="0" selection-start-column="18" selection-end-line="0" selection-end-column="18" />
               <folding>
                 <element signature="e#19#34#0" expanded="true" />
               </folding>
@@ -157,11 +134,12 @@
         <option value="$PROJECT_DIR$/text2img/VQVAE.py" />
         <option value="$PROJECT_DIR$/text2img/TrainVQVAE.py" />
         <option value="$PROJECT_DIR$/text2img/TestVQVAE.py" />
-        <option value="$PROJECT_DIR$/text2img/Train.py" />
         <option value="$PROJECT_DIR$/text2img/PictureSpeak.py" />
-        <option value="$PROJECT_DIR$/text2img/ImageTransformer.py" />
-        <option value="$PROJECT_DIR$/text2img/DataClasses.py" />
         <option value="$PROJECT_DIR$/text2img/Utils.py" />
+        <option value="$PROJECT_DIR$/text2img/Train.py" />
+        <option value="$PROJECT_DIR$/text2img/DataClasses.py" />
+        <option value="$PROJECT_DIR$/text2img/ImageTransformer.py" />
+        <option value="$PROJECT_DIR$/text2img/TrainImgTrn.py" />
         <option value="$PROJECT_DIR$/setup.py" />
       </list>
     </option>
@@ -271,13 +249,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
-    </task>
-    <task id="LOCAL-00006" summary="update text2img-ammesatyajit to text2img">
-      <created>1592980873207</created>
-      <option name="number" value="00006" />
-      <option name="presentableId" value="LOCAL-00006" />
-      <option name="project" value="LOCAL" />
-      <updated>1592980873208</updated>
     </task>
     <task id="LOCAL-00007" summary="move VQVAE.py to text2img">
       <created>1592981627863</created>
@@ -615,7 +586,14 @@
       <option name="project" value="LOCAL" />
       <updated>1593300555727</updated>
     </task>
-    <option name="localTasksCounter" value="55" />
+    <task id="LOCAL-00055" summary="ImageTransformer class along with a few helper functions in Utils.py">
+      <created>1593988411839</created>
+      <option name="number" value="00055" />
+      <option name="presentableId" value="LOCAL-00055" />
+      <option name="project" value="LOCAL" />
+      <updated>1593988411839</updated>
+    </task>
+    <option name="localTasksCounter" value="56" />
     <servers />
   </component>
   <component name="TodoView">
@@ -654,7 +632,6 @@
     <option name="myLimit" value="2678400000" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="minor variable fixes" />
     <MESSAGE value="import fixes" />
     <MESSAGE value="utils updates" />
     <MESSAGE value="removed circular import dependency." />
@@ -679,11 +656,12 @@
     <MESSAGE value="DataClasses update to choose random negative samples" />
     <MESSAGE value="PictureSpeakEncoderSandwich" />
     <MESSAGE value="PictureSpeakEncoderSandwich bug fixes" />
-    <option name="LAST_COMMIT_MESSAGE" value="PictureSpeakEncoderSandwich bug fixes" />
+    <MESSAGE value="ImageTransformer class along with a few helper functions in Utils.py" />
+    <option name="LAST_COMMIT_MESSAGE" value="ImageTransformer class along with a few helper functions in Utils.py" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
-      <option name="time" value="1" />
+      <option name="time" value="2" />
     </breakpoint-manager>
     <watches-manager />
   </component>
@@ -700,7 +678,9 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="735">
           <caret line="55" column="16" lean-forward="false" selection-start-line="55" selection-start-column="16" selection-end-line="55" selection-end-column="16" />
-          <folding />
+          <folding>
+            <element signature="e#19#34#0" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
@@ -710,7 +690,7 @@
           <caret line="63" column="39" lean-forward="false" selection-start-line="63" selection-start-column="39" selection-end-line="63" selection-end-column="39" />
           <folding>
             <element signature="e#19#34#0" expanded="true" />
-            <element signature="e#318#1113#0" expanded="false" />
+            <element signature="e#319#1114#0" expanded="false" />
           </folding>
         </state>
       </provider>
@@ -720,7 +700,7 @@
         <state relative-caret-position="375">
           <caret line="111" column="0" lean-forward="true" selection-start-line="111" selection-start-column="0" selection-end-line="111" selection-end-column="0" />
           <folding>
-            <element signature="e#0#12#0" expanded="true" />
+            <element signature="e#0#12#0" expanded="false" />
             <element signature="e#792#1972#0" expanded="false" />
             <element signature="e#2025#3472#0" expanded="false" />
           </folding>
@@ -764,7 +744,7 @@
         <state relative-caret-position="405">
           <caret line="33" column="21" lean-forward="true" selection-start-line="33" selection-start-column="21" selection-end-line="33" selection-end-column="21" />
           <folding>
-            <element signature="e#19#34#0" expanded="true" />
+            <element signature="e#19#34#0" expanded="false" />
           </folding>
         </state>
       </provider>
@@ -789,7 +769,9 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="735">
           <caret line="55" column="16" lean-forward="true" selection-start-line="55" selection-start-column="16" selection-end-line="55" selection-end-column="16" />
-          <folding />
+          <folding>
+            <element signature="e#19#34#0" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
@@ -798,7 +780,7 @@
         <state relative-caret-position="1590">
           <caret line="108" column="13" lean-forward="false" selection-start-line="108" selection-start-column="13" selection-end-line="108" selection-end-column="13" />
           <folding>
-            <element signature="e#0#12#0" expanded="true" />
+            <element signature="e#0#12#0" expanded="false" />
             <element signature="e#792#1972#0" expanded="false" />
             <element signature="e#2025#3472#0" expanded="false" />
           </folding>
@@ -849,7 +831,7 @@
           <caret line="106" column="0" lean-forward="true" selection-start-line="106" selection-start-column="0" selection-end-line="106" selection-end-column="0" />
           <folding>
             <element signature="e#19#34#0" expanded="true" />
-            <element signature="e#318#1113#0" expanded="false" />
+            <element signature="e#319#1114#0" expanded="false" />
           </folding>
         </state>
       </provider>
@@ -880,7 +862,9 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="135">
           <caret line="15" column="61" lean-forward="false" selection-start-line="15" selection-start-column="61" selection-end-line="15" selection-end-column="61" />
-          <folding />
+          <folding>
+            <element signature="e#19#34#0" expanded="true" />
+          </folding>
         </state>
       </provider>
     </entry>
@@ -945,33 +929,14 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/text2img/TrainVQVAE.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="735">
-          <caret line="55" column="16" lean-forward="false" selection-start-line="55" selection-start-column="16" selection-end-line="55" selection-end-column="16" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/text2img/PictureSpeak.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="375">
           <caret line="111" column="0" lean-forward="false" selection-start-line="111" selection-start-column="0" selection-end-line="111" selection-end-column="0" />
           <folding>
-            <element signature="e#0#12#0" expanded="true" />
+            <element signature="e#0#12#0" expanded="false" />
             <element signature="e#792#1972#0" expanded="false" />
             <element signature="e#2025#3472#0" expanded="false" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/text2img/Train.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="540">
-          <caret line="63" column="39" lean-forward="false" selection-start-line="63" selection-start-column="39" selection-end-line="63" selection-end-column="39" />
-          <folding>
-            <element signature="e#19#34#0" expanded="true" />
-            <element signature="e#318#1113#0" expanded="false" />
           </folding>
         </state>
       </provider>
@@ -981,6 +946,16 @@
         <state relative-caret-position="405">
           <caret line="33" column="21" lean-forward="true" selection-start-line="33" selection-start-column="21" selection-end-line="33" selection-end-column="21" />
           <folding>
+            <element signature="e#19#34#0" expanded="false" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/text2img/TrainVQVAE.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="0">
+          <caret line="0" column="18" lean-forward="true" selection-start-line="0" selection-start-column="18" selection-end-line="0" selection-end-column="18" />
+          <folding>
             <element signature="e#19#34#0" expanded="true" />
           </folding>
         </state>
@@ -988,8 +963,8 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/text2img/DataClasses.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="375">
-          <caret line="25" column="35" lean-forward="true" selection-start-line="25" selection-start-column="35" selection-end-line="25" selection-end-column="35" />
+        <state relative-caret-position="396">
+          <caret line="158" column="24" lean-forward="false" selection-start-line="158" selection-start-column="24" selection-end-line="158" selection-end-column="24" />
           <folding>
             <element signature="e#0#12#0" expanded="true" />
           </folding>
@@ -998,18 +973,40 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/text2img/Utils.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="441">
-          <caret line="38" column="30" lean-forward="false" selection-start-line="38" selection-start-column="30" selection-end-line="38" selection-end-column="30" />
+        <state relative-caret-position="426">
+          <caret line="50" column="0" lean-forward="true" selection-start-line="50" selection-start-column="0" selection-end-line="50" selection-end-column="0" />
           <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/text2img/Train.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="240">
+          <caret line="52" column="26" lean-forward="true" selection-start-line="52" selection-start-column="26" selection-end-line="52" selection-end-column="26" />
+          <folding>
+            <element signature="e#19#34#0" expanded="true" />
+            <element signature="e#319#1114#0" expanded="false" />
+          </folding>
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/text2img/ImageTransformer.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-269">
-          <caret line="17" column="25" lean-forward="true" selection-start-line="17" selection-start-column="25" selection-end-line="17" selection-end-column="25" />
+        <state relative-caret-position="990">
+          <caret line="66" column="16" lean-forward="false" selection-start-line="66" selection-start-column="16" selection-end-line="66" selection-end-column="16" />
           <folding>
             <element signature="e#0#12#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/text2img/TrainImgTrn.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="426">
+          <caret line="68" column="48" lean-forward="true" selection-start-line="68" selection-start-column="48" selection-end-line="68" selection-end-column="48" />
+          <folding>
+            <element signature="e#19#34#0" expanded="true" />
+            <element signature="e#289#925#0" expanded="false" />
           </folding>
         </state>
       </provider>

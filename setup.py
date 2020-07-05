@@ -5,7 +5,7 @@ with open("README.md", "r") as fh:
 
 setuptools.setup(
     name="text2img", # Replace with your own username
-    version="0.1.6",
+    version="0.1.7",
     author="Satyajit Kumar",
     author_email="ammesatyajit@gmail.com",
     description="Test2img, a package to convert text to images",

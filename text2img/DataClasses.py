@@ -9,7 +9,7 @@ import spacy
 spacy_en = spacy.load('en')
 
 from text2img.VQVAE import VQ_VAE
-from text2img.Utils import tokenize_en
+from text2img.Utils import *
 
 transform = transforms.Compose([
     transforms.Resize(size=(128,128)),
@@ -99,6 +99,18 @@ class ImageEncodedClass(data.Dataset):
         return self.img_model.encode(x.cuda().unsqueeze(0))[0].detach().to('cpu')
 
 
+class ImageRawClass(data.Dataset):
+    def __init__(self, flist):
+        self.emb_list = flist
+
+    def __getitem__(self, index):
+        (img, neg) = self.emb_list[index]
+        return img2seq(img), img2seq(neg)
+
+    def __len__(self):
+        return self.emb_list.__len__()
+
+
 class ImgsWithText(data.Dataset):
     def __init__(self, textset, imgset):
         self.textset = textset
@@ -139,3 +151,21 @@ def get_data_VQVAE(idx, img_path, batch_size):
     data_loader = data.DataLoader(imgset, batch_size=batch_size, shuffle=True)
 
     return imgset, data_loader
+
+
+def get_img_trn_data(idx, text_path, img_path, img_model, batch_size, en_vocab):
+    with lz4.open(text_path + '/textset{}.lz4'.format(idx), "rb") as f:
+        textset = pickle.load(f)
+    textset = TextEmbVec(textset, en_vocab)
+    print('textset done')
+
+    with lz4.open(img_path + '/imgset{}.lz4'.format(idx), "rb") as f:
+        imgset = pickle.load(f)
+    imgset = ImageRawClass(imgset)
+    print('imgset done')
+
+    comb_set = ImgsWithText(textset, imgset)
+    data_loader = data.DataLoader(comb_set, batch_size=batch_size, shuffle=True)
+    print('loader done')
+
+    return textset, imgset, data_loader

@@ -19,14 +19,16 @@ class PositionalEncoding(nn.Module):
         x = x + self.pe[:x.size(0), :]
         return self.dropout(x)
 
+
 class ImageTransformer(nn.Module):
-    def __init__(self, vocab_size, hid_dim, out_dim, pad_idx=1, num_layers=6):
+    def __init__(self, vocab_size, hid_dim, out_dim=255, pad_idx=1, num_layers=6):
         super(ImageTransformer, self).__init__()
 
         self.pad_idx = pad_idx
         self.heads = hid_dim // 64
 
         self.encoding = nn.Embedding(vocab_size, hid_dim)
+        self.decoding = nn.Embedding(out_dim, hid_dim)
         self.pos_encoder = PositionalEncoding(hid_dim)
 
         self.encoder_layer = nn.TransformerEncoderLayer(hid_dim, self.heads)
@@ -52,9 +54,8 @@ class ImageTransformer(nn.Module):
         return enc_dec
 
     def _decode(self, enc_dec, trg):
-        trg_mask = self._pad_mask(trg)
         square_mask = self._trg_square_mask(trg.shape[0])
-        out = self.decoder(trg, enc_dec, trg_mask, self.src_mask, square_mask)
+        out = self.decoder(trg, enc_dec, None, self.src_mask, square_mask)
 
         return out
 
@@ -62,8 +63,8 @@ class ImageTransformer(nn.Module):
         src = src.transpose(0, 1)
         trg = trg.transpose(0, 1)
 
-        src = self.encoding(src)
-        src = self.pos_encoder(src)
+        src, trg = self.encoding(src), self.decoding(trg)
+        src, trg = self.pos_encoder(src), self.pos_encoder(trg)
 
         return src, trg
 
