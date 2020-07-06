@@ -16,7 +16,7 @@ class PositionalEncoding(nn.Module):
         self.register_buffer('pe', pe)
 
     def forward(self, x):
-        x = x + self.pe[:x.size(0), :]
+        x = x + self.pe[:x.shape[0], :]
         return self.dropout(x)
 
 
@@ -42,6 +42,7 @@ class ImageTransformer(nn.Module):
     def forward(self, src, trg):
         src, trg = self._preProcess(src, trg)
         enc_dec = self._encode(src)
+        print(enc_dec.shape)
         out = self._decode(enc_dec, trg)
         out = self._postProcess(out)
 
@@ -65,8 +66,10 @@ class ImageTransformer(nn.Module):
 
         src = self.encoding(src)
         trg = self.decoding(trg)
+        print(src.shape, trg.shape)
         src = self.pos_encoder(src)
         trg = self.pos_encoder(trg)
+        print(src.shape, trg.shape)
 
         return src, trg
 

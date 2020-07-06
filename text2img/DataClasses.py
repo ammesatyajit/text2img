@@ -12,7 +12,7 @@ from text2img.VQVAE import VQ_VAE
 from text2img.Utils import *
 
 transform = transforms.Compose([
-    transforms.Resize(size=(128,128)),
+    transforms.Resize(size=(32, 32)),
     transforms.ToTensor(),
     transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
 ])
