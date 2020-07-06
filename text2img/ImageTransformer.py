@@ -65,6 +65,7 @@ class ImageTransformer(nn.Module):
 
         src = self.encoding(src)
         trg = self.decoding(trg)
+        torch.cuda.empty_cache()
         src = self.pos_encoder(src)
         trg = self.pos_encoder(trg)
 
