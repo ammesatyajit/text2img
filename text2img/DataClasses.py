@@ -11,8 +11,10 @@ spacy_en = spacy.load('en')
 from text2img.VQVAE import VQ_VAE
 from text2img.Utils import *
 
+size = 32
+
 transform = transforms.Compose([
-    transforms.Resize(size=(32, 32)),
+    transforms.Resize(size=(size, size)),
     transforms.ToTensor(),
     transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
 ])
@@ -105,7 +107,7 @@ class ImageRawClass(data.Dataset):
 
     def __getitem__(self, index):
         (img, neg) = self.emb_list[index]
-        return img2seq(img), img2seq(neg)
+        return img2seq(img, size), img2seq(neg, size)
 
     def __len__(self):
         return self.emb_list.__len__()

@@ -27,8 +27,8 @@ def trim_pad(x):
     return x
 
 
-def img2seq(img):
-    return torch.LongTensor(((img + 1) * 255 / 2).long()).view(-1, 49152)
+def img2seq(img, size):
+    return torch.LongTensor(((img + 1) * 255 / 2).long()).view(3 * size ** 2)
 
 
 def seq2img(longtensor):
