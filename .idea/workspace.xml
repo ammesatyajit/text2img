@@ -3,7 +3,7 @@
   <component name="ChangeListManager">
     <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" afterPath="$PROJECT_DIR$/.idea/workspace.xml" />
-      <change beforePath="$PROJECT_DIR$/text2img/DataClasses.py" afterPath="$PROJECT_DIR$/text2img/DataClasses.py" />
+      <change beforePath="$PROJECT_DIR$/text2img/ImageTransformer.py" afterPath="$PROJECT_DIR$/text2img/ImageTransformer.py" />
     </list>
     <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
     <option name="TRACKING_ENABLED" value="true" />
@@ -24,10 +24,10 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="DataClasses.py" pinned="false" current-in-tab="true">
+      <file leaf-file-name="DataClasses.py" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/text2img/DataClasses.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="351">
+            <state relative-caret-position="425">
               <caret line="155" column="47" lean-forward="false" selection-start-line="155" selection-start-column="47" selection-end-line="155" selection-end-column="47" />
               <folding>
                 <element signature="e#0#12#0" expanded="true" />
@@ -49,11 +49,11 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="ImageTransformer.py" pinned="false" current-in-tab="false">
+      <file leaf-file-name="ImageTransformer.py" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/text2img/ImageTransformer.py">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="990">
-              <caret line="66" column="16" lean-forward="false" selection-start-line="66" selection-start-column="16" selection-end-line="66" selection-end-column="16" />
+            <state relative-caret-position="389">
+              <caret line="67" column="12" lean-forward="false" selection-start-line="67" selection-start-column="12" selection-end-line="67" selection-end-column="12" />
               <folding>
                 <element signature="e#0#12#0" expanded="true" />
               </folding>
@@ -133,10 +133,10 @@
         <option value="$PROJECT_DIR$/text2img/PictureSpeak.py" />
         <option value="$PROJECT_DIR$/text2img/Utils.py" />
         <option value="$PROJECT_DIR$/text2img/Train.py" />
-        <option value="$PROJECT_DIR$/text2img/ImageTransformer.py" />
         <option value="$PROJECT_DIR$/text2img/TrainImgTrn.py" />
         <option value="$PROJECT_DIR$/setup.py" />
         <option value="$PROJECT_DIR$/text2img/DataClasses.py" />
+        <option value="$PROJECT_DIR$/text2img/ImageTransformer.py" />
       </list>
     </option>
   </component>
@@ -245,13 +245,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
-    </task>
-    <task id="LOCAL-00008" summary="fix VQVAE class">
-      <created>1593022104449</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
-      <option name="project" value="LOCAL" />
-      <updated>1593022104449</updated>
     </task>
     <task id="LOCAL-00009" summary="fix VQVAE class">
       <created>1593022555420</created>
@@ -589,7 +582,14 @@
       <option name="project" value="LOCAL" />
       <updated>1593992507384</updated>
     </task>
-    <option name="localTasksCounter" value="57" />
+    <task id="LOCAL-00057" summary="ImageTransformer training bug fixes">
+      <created>1593993509607</created>
+      <option name="number" value="00057" />
+      <option name="presentableId" value="LOCAL-00057" />
+      <option name="project" value="LOCAL" />
+      <updated>1593993509607</updated>
+    </task>
+    <option name="localTasksCounter" value="58" />
     <servers />
   </component>
   <component name="TodoView">
@@ -628,7 +628,6 @@
     <option name="myLimit" value="2678400000" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="utils updates" />
     <MESSAGE value="removed circular import dependency." />
     <MESSAGE value="added VQ_VAE imports" />
     <MESSAGE value="get_data_for_train function file change" />
@@ -653,7 +652,8 @@
     <MESSAGE value="PictureSpeakEncoderSandwich bug fixes" />
     <MESSAGE value="ImageTransformer class along with a few helper functions in Utils.py" />
     <MESSAGE value="ImageTransformer training file" />
-    <option name="LAST_COMMIT_MESSAGE" value="ImageTransformer training file" />
+    <MESSAGE value="ImageTransformer training bug fixes" />
+    <option name="LAST_COMMIT_MESSAGE" value="ImageTransformer training bug fixes" />
   </component>
   <component name="XDebuggerManager">
     <breakpoint-manager>
@@ -976,16 +976,6 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/text2img/ImageTransformer.py">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="990">
-          <caret line="66" column="16" lean-forward="false" selection-start-line="66" selection-start-column="16" selection-end-line="66" selection-end-column="16" />
-          <folding>
-            <element signature="e#0#12#0" expanded="true" />
-          </folding>
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/text2img/TrainImgTrn.py">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="426">
@@ -1007,8 +997,18 @@
     </entry>
     <entry file="file://$PROJECT_DIR$/text2img/DataClasses.py">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="351">
+        <state relative-caret-position="425">
           <caret line="155" column="47" lean-forward="false" selection-start-line="155" selection-start-column="47" selection-end-line="155" selection-end-column="47" />
+          <folding>
+            <element signature="e#0#12#0" expanded="true" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/text2img/ImageTransformer.py">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="389">
+          <caret line="67" column="12" lean-forward="false" selection-start-line="67" selection-start-column="12" selection-end-line="67" selection-end-column="12" />
           <folding>
             <element signature="e#0#12#0" expanded="true" />
           </folding>

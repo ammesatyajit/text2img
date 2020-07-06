@@ -63,8 +63,10 @@ class ImageTransformer(nn.Module):
         src = src.transpose(0, 1)
         trg = trg.transpose(0, 1)
 
-        src, trg = self.encoding(src), self.decoding(trg)
-        src, trg = self.pos_encoder(src), self.pos_encoder(trg)
+        src = self.encoding(src)
+        trg = self.decoding(trg)
+        src = self.pos_encoder(src)
+        trg = self.pos_encoder(trg)
 
         return src, trg
 
