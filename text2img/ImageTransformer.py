@@ -41,6 +41,7 @@ class ImageTransformer(nn.Module):
         self.fc_out = nn.Linear(hid_dim, out_dim)
 
     def forward(self, src, trg):
+        self.src_mask = self._pad_mask(src)
         src, trg = self._preProcess(src, trg)
         print(src.shape, trg.shape)
         enc_dec = self._encode(src)
@@ -51,7 +52,6 @@ class ImageTransformer(nn.Module):
         return out
 
     def _encode(self, src):
-        self.src_mask = self._pad_mask(src)
         print(src.shape, self.src_mask)
         enc_dec = self.encoder(src, src_key_padding_mask=self.src_mask)
 
