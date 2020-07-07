@@ -44,7 +44,7 @@ class ImageTransformer(nn.Module):
         src, trg = self._preProcess(src, trg)
         print(src.shape, trg.shape)
         enc_dec = self._encode(src)
-        print(enc_dec.shape)
+        print(enc_dec.qshape)
         out = self._decode(enc_dec, trg)
         out = self._postProcess(out)
 
@@ -65,6 +65,7 @@ class ImageTransformer(nn.Module):
     def _preProcess(self, src, trg):
         src = src.transpose(0, 1)
         trg = trg.transpose(0, 1)
+        print(max(trg))
 
         src = self.encoding(src)
         trg = self.decoding(trg)
