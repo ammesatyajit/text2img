@@ -65,7 +65,7 @@ class ImageTransformer(nn.Module):
     def _preProcess(self, src, trg):
         src = src.transpose(0, 1)
         trg = trg.transpose(0, 1)
-        print(max(trg))
+        print(torch.max(trg))
 
         src = self.encoding(src)
         trg = self.decoding(trg)
