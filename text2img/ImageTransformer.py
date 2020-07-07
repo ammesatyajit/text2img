@@ -2,6 +2,7 @@ import torch
 from torch import nn
 import math
 
+
 class PositionalEncoding(nn.Module):
     def __init__(self, d_model, dropout=0.1, max_len=50000):
         super(PositionalEncoding, self).__init__()
@@ -41,6 +42,7 @@ class ImageTransformer(nn.Module):
 
     def forward(self, src, trg):
         src, trg = self._preProcess(src, trg)
+        print(src.shape, trg.shape)
         enc_dec = self._encode(src)
         print(enc_dec.shape)
         out = self._decode(enc_dec, trg)
@@ -66,10 +68,8 @@ class ImageTransformer(nn.Module):
 
         src = self.encoding(src)
         trg = self.decoding(trg)
-        print(src.shape, trg.shape)
         src = self.pos_encoder(src)
         trg = self.pos_encoder(trg)
-        print(src.shape, trg.shape)
 
         return src, trg
 
