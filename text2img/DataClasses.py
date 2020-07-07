@@ -13,9 +13,10 @@ from text2img.Utils import *
 
 size = 32
 
-size_down = transforms.Compose(transforms.ToPILImage(),
+size_down = transforms.Compose([transforms.ToPILImage(),
                                transforms.Resize(size),
-                               transforms.ToTensor())
+                               transforms.ToTensor(),
+                               transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
 
 
 class TextEmb(data.Dataset):
