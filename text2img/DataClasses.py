@@ -13,11 +13,10 @@ from text2img.Utils import *
 
 size = 32
 
-transform = transforms.Compose([
-    transforms.Resize(size=(size, size)),
-    transforms.ToTensor(),
-    transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))
-])
+size_down = transforms.Compose(transforms.ToPILImage(),
+                               transforms.Resize(size),
+                               transforms.ToTensor())
+
 
 class TextEmb(data.Dataset):
     def __init__(self, flist):
@@ -107,7 +106,7 @@ class ImageRawClass(data.Dataset):
 
     def __getitem__(self, index):
         (img, neg) = self.emb_list[index]
-        return img2seq(img, size), img2seq(neg, size)
+        return img2seq(size_down(img), size), img2seq(size_down(neg), size)
 
     def __len__(self):
         return self.emb_list.__len__()
