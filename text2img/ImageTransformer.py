@@ -55,15 +55,17 @@ class ImageTransformer(nn.Module):
         return enc_dec
 
     def _decode(self, enc_dec, trg):
-        square_mask = self._trg_square_mask(trg.shape[0])
-        out = self.decoder(trg, enc_dec, None, self.src_mask, square_mask)
+        out = self.decoder(trg, enc_dec, None, self.src_mask, self.square_mask)
 
         return out
 
     def _preProcess(self, src, trg):
         src = src.transpose(0, 1)
         trg = trg.transpose(0, 1)
+
         self.src_mask = self._pad_mask(src)
+        self.square_mask = self._trg_square_mask(trg.shape[0])
+
         src = self.encoding(src)
         trg = self.decoding(trg)
         src = self.pos_encoder(src)
