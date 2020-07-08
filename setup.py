@@ -16,7 +16,6 @@ setuptools.setup(
     install_requires=[
         'lz4',
         'torch>=1.5.1',
-        'skimage',
         'spacy',
         'pickle'
     ],
