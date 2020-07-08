@@ -43,8 +43,8 @@ class ImageTransformer(nn.Module):
     def forward(self, src, trg):
         src, trg = self._preProcess(src, trg)
         enc_dec = self._encode(src)
-        print(enc_dec.shape)
         out = self._decode(enc_dec, trg)
+        print(out.shape)
         out = self._postProcess(out)
 
         return out

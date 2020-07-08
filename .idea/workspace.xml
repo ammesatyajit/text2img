@@ -110,13 +110,6 @@
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
     </task>
-    <task id="LOCAL-00025" summary="data classes bug fixes">
-      <created>1593038697301</created>
-      <option name="number" value="00025" />
-      <option name="presentableId" value="LOCAL-00025" />
-      <option name="project" value="LOCAL" />
-      <updated>1593038697301</updated>
-    </task>
     <task id="LOCAL-00026" summary="PictureSpeak bug fixes">
       <created>1593041912243</created>
       <option name="number" value="00026" />
@@ -453,7 +446,14 @@
       <option name="project" value="LOCAL" />
       <updated>1594163897029</updated>
     </task>
-    <option name="localTasksCounter" value="74" />
+    <task id="LOCAL-00074" summary="Image Transformer bug fixes">
+      <created>1594164545867</created>
+      <option name="number" value="00074" />
+      <option name="presentableId" value="LOCAL-00074" />
+      <option name="project" value="LOCAL" />
+      <updated>1594164545867</updated>
+    </task>
+    <option name="localTasksCounter" value="75" />
     <servers />
   </component>
   <component name="TodoView">
@@ -505,18 +505,18 @@
     <option name="LAST_COMMIT_MESSAGE" value="Image Transformer bug fixes" />
   </component>
   <component name="WindowStateProjectService">
-    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594163896868">
+    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594164545674">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594163896868" />
+    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594164545674" />
     <state x="221" y="77" key="SettingsEditor" timestamp="1594160351380">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="221" y="77" key="SettingsEditor/0.23.1440.831@0.23.1440.831" timestamp="1594160351380" />
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594163899254">
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594164546929">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594163899254" />
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594164546929" />
   </component>
   <component name="masterDetails">
     <states>
