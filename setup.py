@@ -14,8 +14,7 @@ setuptools.setup(
     url="https://github.com/ammesatyajit/text2img",
     packages=setuptools.find_packages(),
     install_requires=[
-        'lz4',
-        'torch>=1.5.1'
+        'lz4'
     ],
     classifiers=[
         "Programming Language :: Python :: 3",
