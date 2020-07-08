@@ -15,6 +15,7 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
     for batch_idx, ((sent, _), (img, _)) in enumerate(dataloader):
         optimizer.zero_grad()
 
+        sent = sent.to(device)
         img = img.to(device)
         batch = trim_pad(sent.to(device))
 
