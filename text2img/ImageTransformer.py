@@ -55,7 +55,7 @@ class ImageTransformer(nn.Module):
         return enc_dec
 
     def _decode(self, enc_dec, trg):
-        out = self.decoder(trg, enc_dec, None, self.src_mask, self.square_mask)
+        out = self.decoder(trg, enc_dec, memory_key_padding_mask=self.src_mask, tgt_mask=self.square_mask)
 
         return out
 
