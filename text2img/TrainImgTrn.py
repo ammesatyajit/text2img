@@ -50,7 +50,7 @@ def train(device, hidden, output, vocab_path, saved_ckpt, text_path, img_path, n
     vocab_size = len(en_vocab.vocab.itos)
 
     # Instantiate text2img
-    model = ImageTransformer(vocab_size, hidden, output).to(device)
+    model = ImageTransformer(device, vocab_size, hidden, output).to(device)
     if saved_ckpt:
         model.load_state_dict(torch.load(saved_ckpt))
     else:

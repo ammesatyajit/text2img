@@ -22,11 +22,12 @@ class PositionalEncoding(nn.Module):
 
 
 class ImageTransformer(nn.Module):
-    def __init__(self, vocab_size, hid_dim, out_dim=255, pad_idx=1, num_layers=6):
+    def __init__(self, device, vocab_size, hid_dim, out_dim=255, pad_idx=1, num_layers=6):
         super(ImageTransformer, self).__init__()
 
         self.pad_idx = pad_idx
         self.heads = hid_dim // 64
+        self.device = device
 
         self.encoding = nn.Embedding(vocab_size, hid_dim)
         self.decoding = nn.Embedding(out_dim, hid_dim)
@@ -85,4 +86,4 @@ class ImageTransformer(nn.Module):
     def _trg_square_mask(self, seq_len):
         mask = torch.triu(torch.ones(seq_len, seq_len), 1)
         mask = mask.masked_fill(mask == 1, float('-inf'))
-        return mask
+        return mask.to(self.device)
