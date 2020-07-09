@@ -22,7 +22,7 @@ class PositionalEncoding(nn.Module):
 
 
 class ImageTransformer(nn.Module):
-    def __init__(self, device, vocab_size, hid_dim, out_dim=255, pad_idx=1, num_layers=6):
+    def __init__(self, device, vocab_size, hid_dim, out_dim=256, pad_idx=1, num_layers=6):
         super(ImageTransformer, self).__init__()
 
         self.pad_idx = pad_idx
