@@ -20,7 +20,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="bug fixes for transformer">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/text2img/DataClasses.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/DataClasses.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/text2img/ImageTransformer.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/ImageTransformer.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/text2img/TrainImgTrn.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/TrainImgTrn.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/text2img/Utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/Utils.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,13 +38,6 @@
         <option value="Python Script" />
       </list>
     </option>
-  </component>
-  <component name="FindInProjectRecents">
-    <findStrings>
-      <find>args.</find>
-      <find>decay</find>
-      <find>add_</find>
-    </findStrings>
   </component>
   <component name="Git.Settings">
     <option name="UPDATE_TYPE" value="MERGE" />
@@ -108,13 +105,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
-    </task>
-    <task id="LOCAL-00035" summary="train_vqvae done">
-      <created>1593146402545</created>
-      <option name="number" value="00035" />
-      <option name="presentableId" value="LOCAL-00035" />
-      <option name="project" value="LOCAL" />
-      <updated>1593146402545</updated>
     </task>
     <task id="LOCAL-00036" summary="train_vqvae done">
       <created>1593146435151</created>
@@ -452,7 +442,14 @@
       <option name="project" value="LOCAL" />
       <updated>1594258888157</updated>
     </task>
-    <option name="localTasksCounter" value="84" />
+    <task id="LOCAL-00084" summary="bug fixes for transformer">
+      <created>1594258956122</created>
+      <option name="number" value="00084" />
+      <option name="presentableId" value="LOCAL-00084" />
+      <option name="project" value="LOCAL" />
+      <updated>1594258956122</updated>
+    </task>
+    <option name="localTasksCounter" value="85" />
     <servers />
   </component>
   <component name="TodoView">
@@ -474,6 +471,7 @@
         </entry>
       </map>
     </option>
+    <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="train lr add" />
@@ -508,18 +506,18 @@
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.831@0.23.1440.831" timestamp="1594248264423" />
-    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594258887968">
+    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594258955952">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594258887968" />
+    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594258955952" />
     <state x="221" y="77" key="SettingsEditor" timestamp="1594160351380">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="221" y="77" key="SettingsEditor/0.23.1440.831@0.23.1440.831" timestamp="1594160351380" />
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594258889201">
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594258957001">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594258889201" />
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594258957001" />
     <state x="508" y="359" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1594248284771">
       <screen x="0" y="23" width="1440" height="831" />
     </state>

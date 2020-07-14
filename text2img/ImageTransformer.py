@@ -1,6 +1,139 @@
 import torch
 from torch import nn
+import torch.nn.functional as F
 import math
+import numpy as np
+
+
+class MultiHeadLocalAttn(nn.Module):
+    def __init__(self, hid_dim, num_heads, block_len, attn_type='1d'):
+        super().__init__()
+        self.kd = hid_dim
+        self.vd = hid_dim
+        self.hid_dim = hid_dim
+        self.num_heads = num_heads
+        self.block_len = block_len
+        self.attn_type = attn_type
+        self.q_dense = nn.Linear(self.hid_dim, self.kd, bias=False)
+        self.k_dense = nn.Linear(self.hid_dim, self.kd, bias=False)
+        self.v_dense = nn.Linear(self.hid_dim, self.vd, bias=False)
+        self.output_dense = nn.Linear(self.vd, self.hid_dim, bias=False)
+        assert self.kd % self.num_heads == 0
+        assert self.vd % self.num_heads == 0
+
+    def dot_product_attention(self, q, k, v, bias=None):
+        logits = torch.einsum("...kd,...qd->...qk", k, q)
+        if bias is not None:
+            logits += bias
+        weights = F.softmax(logits, dim=-1)
+        return weights @ v
+
+    def forward(self, trg):
+        q = self.q_dense(trg)
+        k = self.k_dense(trg)
+        v = self.v_dense(trg)
+
+        # Split to shape [batch_size, num_heads, len, depth / num_heads]
+        q = q.view(q.shape[:-1] + (self.num_heads, self.kd // self.num_heads)).permute([0, 2, 1, 3])
+        k = k.view(k.shape[:-1] + (self.num_heads, self.kd // self.num_heads)).permute([0, 2, 1, 3])
+        v = v.view(v.shape[:-1] + (self.num_heads, self.vd // self.num_heads)).permute([0, 2, 1, 3])
+        q *= (self.kd // self.num_heads) ** (-0.5)
+
+        if self.attn_type == "1d":
+            len = trg.shape[1]
+            blen = self.block_length
+            pad = (0, 0, 0, (-len) % self.block_length) # Append to multiple of block length
+            q = F.pad(q, pad)
+            k = F.pad(k, pad)
+            v = F.pad(v, pad)
+
+            bias = -1e9 * torch.triu(torch.ones(blen, blen), 1).to(trg.device)
+            first_output = self.dot_product_attention(
+                q[:,:,:blen,:], k[:,:,:blen,:], v[:,:,:blen,:], bias=bias)
+
+            if q.shape[2] > blen:
+                q = q.view(q.shape[0], q.shape[1], -1, blen, q.shape[3])
+                k = k.view(k.shape[0], k.shape[1], -1, blen, k.shape[3])
+                v = v.view(v.shape[0], v.shape[1], -1, blen, v.shape[3])
+                local_k = torch.cat([k[:,:,:-1], k[:,:,1:]], 3) # [batch, nheads, (nblocks - 1), blen * 2, depth]
+                local_v = torch.cat([v[:,:,:-1], v[:,:,1:]], 3)
+                tail_q = q[:,:,1:]
+                bias = -1e9 * torch.triu(torch.ones(blen, 2 * blen), blen + 1).to(trg.device)
+                tail_output = self.dot_product_attention(tail_q, local_k, local_v, bias=bias)
+                tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
+                result = torch.cat([first_output, tail_output], 2)
+                result = result[:,:,:trg.shape[1],:]
+            else:
+                result = first_output[:,:,:trg.shape[1],:]
+
+        result = result.permute([0, 2, 1, 3]).contiguous()
+        result = result.view(result.shape[0:2] + (-1,))
+        result = self.output_dense(result)
+        return result
+
+
+class EncDecAttn(nn.Module):
+    def __init__(self, hid_dim, num_heads, block_len, attn_type='1d'):
+        super().__init__()
+        self.kd = hid_dim
+        self.vd = hid_dim
+        self.hid_dim = hid_dim
+        self.num_heads = num_heads
+        self.block_len = block_len
+        self.attn_type = attn_type
+        self.q_dense = nn.Linear(self.hid_dim, self.kd, bias=False)
+        self.k_dense = nn.Linear(self.hid_dim, self.kd, bias=False)
+        self.v_dense = nn.Linear(self.hid_dim, self.vd, bias=False)
+        self.output_dense = nn.Linear(self.vd, self.hid_dim, bias=False)
+        assert self.kd % self.num_heads == 0
+        assert self.vd % self.num_heads == 0
+
+    def dot_product_attention(self, q, k, v, bias=None):
+        logits = torch.einsum("...kd,...qd->...qk", k, q)
+        if bias is not None:
+            logits += bias
+        weights = F.softmax(logits, dim=-1)
+        return weights @ v
+
+    def forward(self, trg, enc_dec, memory_mask):
+        # trg = [batch_size, trg_len, hid_dim]
+        # enc_dec = [batch_size, src_len, hid_dim]
+        # memory mask = [batch_size, src_len]
+
+        memory_mask = 1 - memory_mask.unsqueeze(1).to(trg.device)
+
+        q = self.q_dense(trg)
+        k = self.k_dense(enc_dec)
+        v = self.v_dense(enc_dec)
+
+        # Split to shape [batch_size, num_heads, len, depth / num_heads]
+        q = q.view(q.shape[:-1] + (self.num_heads, self.kd // self.num_heads)).permute([0, 2, 1, 3])
+        k = k.view(k.shape[:-1] + (self.num_heads, self.kd // self.num_heads)).permute([0, 2, 1, 3])
+        v = v.view(v.shape[:-1] + (self.num_heads, self.vd // self.num_heads)).permute([0, 2, 1, 3])
+        q *= (self.kd // self.num_heads) ** (-0.5)
+
+        if self.attn_type == "1d":
+            len = trg.shape[1]
+            blen = self.block_length
+            pad = (0, 0, 0, (-len) % self.block_length) # Append to multiple of block length
+            q = F.pad(q, pad)
+            bias = -1e9 * memory_mask
+            first_output = self.dot_product_attention(q[:,:,:blen,:], k, v, bias=bias)
+
+            if q.shape[2] > blen:
+                q = q.view(q.shape[0], q.shape[1], -1, blen, q.shape[3])
+                tail_q = q[:,:,1:]
+                tail_output = self.dot_product_attention(tail_q, k, v, bias=bias)
+                tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
+                result = torch.cat([first_output, tail_output], 2)
+                result = result[:,:,:trg.shape[1],:]
+            else:
+                result = first_output[:,:,:trg.shape[1],:]
+
+        result = result.permute([0, 2, 1, 3]).contiguous()
+        result = result.view(result.shape[0:2] + (-1,))
+        result = self.output_dense(result)
+        return result
 
 
 class PositionalEncoding(nn.Module):
@@ -21,61 +154,112 @@ class PositionalEncoding(nn.Module):
         return self.dropout(x)
 
 
+class DecoderLayer(nn.Module):
+    def __init__(self, hid_dim, num_heads, query_block_len, pf_dim):
+        super().__init__()
+        self.local_self_attn = MultiHeadLocalAttn(hid_dim, num_heads, query_block_len)
+        self.enc_dec_attn = EncDecAttn(hid_dim, num_heads, query_block_len)
+        self.dropout = nn.Dropout()
+        self.self_attn_norm = nn.LayerNorm(hid_dim)
+        self.encdec_attn_norm = nn.LayerNorm(hid_dim)
+        self.feed_forward_norm = nn.LayerNorm(hid_dim)
+        self.ffn = nn.Sequential(nn.Linear(hid_dim, pf_dim),
+                                 nn.ReLU(),
+                                 nn.Linear(pf_dim, hid_dim))
+
+    def forward(self, trg, enc_dec, memory_mask):
+        _trg = self.local_self_attn(trg)
+        trg = self.self_attn_norm(trg + self.dropout(_trg))
+
+        _trg = self.enc_dec_attn(trg, enc_dec, memory_mask)
+        trg = self.encdec_attn_norm(trg + self.dropout(_trg))
+
+        _trg = self.ffn(trg)
+        trg = self.feed_forward_norm(trg + self.dropout(_trg))
+
+        return trg
+
+
+class Decoder(nn.Module):
+    def __init__(self, num_layers, hid_dim, num_heads, query_block_len, pf_dim):
+        super().__init__()
+        self.layers = nn.ModuleList(
+            [DecoderLayer(hid_dim, num_heads, query_block_len, pf_dim) for _ in range(num_layers)])
+
+    def forward(self, trg, enc_dec, memory_mask):
+        for layer in self.layers:
+            trg = layer(trg, enc_dec, memory_mask)
+
+        return trg
+
+
 class ImageTransformer(nn.Module):
-    def __init__(self, device, vocab_size, hid_dim, out_dim=256, pad_idx=1, num_layers=6):
-        super(ImageTransformer, self).__init__()
+    def __init__(self, device, vocab_size, hid_dim, query_block_len=128, out_dim=256, pad_idx=1, num_layers=6):
+        super().__init__()
 
         self.pad_idx = pad_idx
         self.heads = hid_dim // 64
+        self.pf_dim = hid_dim * 2
         self.device = device
+        self.out_dim = out_dim
+        self.input_dropout = nn.Dropout(0.1)
 
         self.encoding = nn.Embedding(vocab_size, hid_dim)
-        self.decoding = nn.Embedding(out_dim, hid_dim)
+        self.decoding = nn.Embedding(out_dim * 3, hid_dim)
         self.pos_encoder = PositionalEncoding(hid_dim)
 
         self.encoder_layer = nn.TransformerEncoderLayer(hid_dim, self.heads)
-        self.decoder_layer = nn.TransformerDecoderLayer(hid_dim, self.heads)
-
         self.encoder = nn.TransformerEncoder(self.encoder_layer, num_layers)
-        self.decoder = nn.TransformerDecoder(self.decoder_layer, num_layers)
+
+        self.decoder = Decoder(num_layers, hid_dim, self.heads, query_block_len, self.pf_dim)
 
         self.fc_out = nn.Linear(hid_dim, out_dim)
 
     def forward(self, src, trg):
-        src, trg = self._preProcess(src, trg)
-        enc_dec = self._encode(src)
-        out = self._decode(enc_dec, trg)
+        src, trg, src_mask = self._preprocess(src, trg)
+
+        enc_dec = self._encode(src, src_mask)
+        memory_mask = src_mask.transpose(0, 1)
+        print(enc_dec.shape)
+
+        out = self._decode(enc_dec, trg, memory_mask)
         print(out.shape)
-        out = self._postProcess(out)
+
+        out = self._postprocess(out)
 
         return out
 
-    def _encode(self, src):
-        enc_dec = self.encoder(src, src_key_padding_mask=self.src_mask)
+    def _encode(self, src, src_mask):
+        enc_dec = self.encoder(src, src_key_padding_mask=src_mask).transpose(0, 1)
 
         return enc_dec
 
-    def _decode(self, enc_dec, trg):
-        out = self.decoder(trg, enc_dec, memory_key_padding_mask=self.src_mask, tgt_mask=self.square_mask)
+    def _decode(self, enc_dec, trg, memory_mask):
+        out = self.decoder(trg, enc_dec, memory_mask)
 
         return out
 
-    def _preProcess(self, src, trg):
+    def _preprocess(self, src, trg):
+        # SOURCE PREP
         src = src.transpose(0, 1)
-        trg = trg.transpose(0, 1)
-
-        self.src_mask = self._pad_mask(src)
-        self.square_mask = self._trg_square_mask(trg.shape[0])
-
+        src_mask = self._pad_mask(src)
         src = self.encoding(src)
-        trg = self.decoding(trg)
         src = self.pos_encoder(src)
-        trg = self.pos_encoder(trg)
 
-        return src, trg
+        # TARGET PREP
+        trg = trg.permute([0, 2, 3, 1]).contiguous()
+        trg = trg.view(trg.shape[0], trg.shape[1], -1)
+        channel_add = (torch.tensor([0, 1, 2]) * self.out_dim).to(self.device).repeat(trg.shape[2] // 3).view(1, 1, -1)
+        trg += channel_add
+        trg = self.decoding(trg) * (self.hid_dim ** 0.5)
+        trg = self.shift_and_pad_(trg)
+        trg = self.positional_encoding_for_image(trg)
+        trg = trg.view(trg.shape[0], -1, trg.shape[3])
+        trg = self.input_dropout(trg)
 
-    def _postProcess(self, out):
-        out = out.transpose(0, 1)
+        return src, trg, src_mask
+
+    def _postprocess(self, out):
         out = self.fc_out(out)
 
         return out
@@ -83,7 +267,33 @@ class ImageTransformer(nn.Module):
     def _pad_mask(self, inp):
         return (inp == self.pad_idx).transpose(0, 1)
 
-    def _trg_square_mask(self, seq_len):
-        mask = torch.triu(torch.ones(seq_len, seq_len), 1)
-        mask = mask.masked_fill(mask == 1, float('-inf'))
-        return mask.to(self.device)
+    def shift_and_pad_(self, trg):
+        shape = trg.shape
+        trg = trg.view(shape[0], -1, shape[3])
+        trg = trg[:,:-1,:]
+        trg = F.pad(trg, (0, 0, 1, 0))
+        trg = trg.view(shape)
+        return trg
+
+    def positional_encoding_for_image(self, trg, min_timescale=1.0, max_timescale=1.0e4):
+        num_dims = len(trg.shape) - 2 # 2 corresponds to batch and hidden_size dimensions
+        num_timescales = self.hparams.hidden_size // (num_dims * 2)
+        log_timescale_increment = np.log(max_timescale / min_timescale) / (num_timescales - 1)
+        inv_timescales = min_timescale * torch.exp((torch.arange(num_timescales).float() * -log_timescale_increment))
+        inv_timescales = inv_timescales.to(trg.device)
+        total_signal = torch.zeros_like(trg) # Only for debugging purposes
+        for dim in range(num_dims):
+            length = trg.shape[dim + 1] # add 1 to exclude batch dim
+            position = torch.arange(length).float().to(trg.device)
+            scaled_time = position.view(-1, 1) * inv_timescales.view(1, -1)
+            signal = torch.cat([torch.sin(scaled_time), torch.cos(scaled_time)], 1)
+            prepad = dim * 2 * num_timescales
+            postpad = self.hparams.hidden_size - (dim + 1) * 2 * num_timescales
+            signal = F.pad(signal, (prepad, postpad))
+            for _ in range(1 + dim):
+                signal = signal.unsqueeze(0)
+            for _ in range(num_dims - 1 - dim):
+                signal = signal.unsqueeze(-2)
+            trg += signal
+            total_signal += signal
+        return trg
