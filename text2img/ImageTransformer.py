@@ -53,6 +53,7 @@ class MultiHeadLocalAttn(nn.Module):
                 local_k = torch.cat([k[:,:,:-1], k[:,:,1:]], 3) # [batch, nheads, (nblocks - 1), blen * 2, depth]
                 local_v = torch.cat([v[:,:,:-1], v[:,:,1:]], 3)
                 tail_q = q[:,:,1:]
+                print(tail_q.shape, local_k.shape)
                 bias = -1e9 * torch.triu(torch.ones(blen, 2 * blen), blen + 1).to(trg.device)
                 tail_output = dot_product_attention(tail_q, local_k, local_v, bias=bias)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
@@ -211,11 +212,8 @@ class ImageTransformer(nn.Module):
 
     def forward(self, src, trg):
         src, trg, src_mask = self._preprocess(src, trg)
-
         enc_dec = self._encode(src, src_mask)
-
         out = self._decode(enc_dec, trg, src_mask)
-
         out = self._postprocess(out)
 
         return out
@@ -253,6 +251,7 @@ class ImageTransformer(nn.Module):
 
     def _postprocess(self, out):
         out = self.fc_out(out).view(self.shape[:3] + (-1,))
+        print(out.shape)
         out = out.view(out.shape[0], out.shape[1], out.shape[2] / 3, 3, out.shape[3])
         out = out.permute([0, 3, 1, 2, 4])
 
