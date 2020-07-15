@@ -243,6 +243,7 @@ class ImageTransformer(nn.Module):
         trg = self.decoding(trg) * (self.hid_dim ** 0.5)
         trg = self.shift_and_pad_(trg)
         trg = self.positional_encoding_for_image(trg)
+        print(trg.shape)
         self.shape = trg.shape
         trg = trg.view(trg.shape[0], -1, trg.shape[3])
         trg = self.input_dropout(trg)
