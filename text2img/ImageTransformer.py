@@ -114,7 +114,7 @@ class EncDecAttn(nn.Module):
                 k = k.unsqueeze(2).repeat(1, 1, q.shape[2]-1, 1, 1)
                 v = v.unsqueeze(2).repeat(1, 1, q.shape[2]-1, 1, 1)
                 tail_q = q[:,:,1:]
-                print(tail_q.shape, q.shape)
+                print(tail_q.shape, k.shape)
                 bias = bias.unsqueeze(2)
                 tail_output = dot_product_attention(tail_q, k, v, bias=bias)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
