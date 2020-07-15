@@ -111,7 +111,10 @@ class EncDecAttn(nn.Module):
 
             if q.shape[2] > blen:
                 q = q.view(q.shape[0], q.shape[1], -1, blen, q.shape[3])
+                k = k.unsqueeze(2)
+                v = v.unsqueeze(2)
                 tail_q = q[:,:,1:]
+                bias = bias.unsqueeze(2)
                 tail_output = dot_product_attention(tail_q, k, v, bias=bias)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
                 result = torch.cat([first_output, tail_output], 2)
