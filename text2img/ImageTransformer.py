@@ -89,6 +89,7 @@ class EncDecAttn(nn.Module):
         # memory mask = [batch_size, src_len]
 
         memory_mask = 1 - memory_mask.int().unsqueeze(1).to(trg.device)
+        memory_mask = memory_mask.unsqueeze(1)
 
         q = self.q_dense(trg)
         k = self.k_dense(enc_dec)
@@ -208,10 +209,9 @@ class ImageTransformer(nn.Module):
         src, trg, src_mask = self._preprocess(src, trg)
 
         enc_dec = self._encode(src, src_mask)
-        memory_mask = src_mask.transpose(0, 1)
         print('EncDec: {}'.format(enc_dec.shape))
 
-        out = self._decode(enc_dec, trg, memory_mask)
+        out = self._decode(enc_dec, trg, src_mask)
         print(out.shape)
 
         out = self._postprocess(out)
