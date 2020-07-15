@@ -1,3 +1,5 @@
+from text2img.Utils import dot_product_attention
+
 import torch
 from torch import nn
 import torch.nn.functional as F
@@ -21,13 +23,6 @@ class MultiHeadLocalAttn(nn.Module):
         assert self.kd % self.num_heads == 0
         assert self.vd % self.num_heads == 0
 
-    def dot_product_attention(self, q, k, v, bias=None):
-        logits = torch.einsum("...kd,...qd->...qk", k, q)
-        if bias is not None:
-            logits += bias
-        weights = F.softmax(logits, dim=-1)
-        return weights @ v
-
     def forward(self, trg):
         q = self.q_dense(trg)
         k = self.k_dense(trg)
@@ -48,7 +43,7 @@ class MultiHeadLocalAttn(nn.Module):
             v = F.pad(v, pad)
 
             bias = -1e9 * torch.triu(torch.ones(blen, blen), 1).to(trg.device)
-            first_output = self.dot_product_attention(
+            first_output = dot_product_attention(
                 q[:,:,:blen,:], k[:,:,:blen,:], v[:,:,:blen,:], bias=bias)
 
             if q.shape[2] > blen:
@@ -59,7 +54,7 @@ class MultiHeadLocalAttn(nn.Module):
                 local_v = torch.cat([v[:,:,:-1], v[:,:,1:]], 3)
                 tail_q = q[:,:,1:]
                 bias = -1e9 * torch.triu(torch.ones(blen, 2 * blen), blen + 1).to(trg.device)
-                tail_output = self.dot_product_attention(tail_q, local_k, local_v, bias=bias)
+                tail_output = dot_product_attention(tail_q, local_k, local_v, bias=bias)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
                 result = torch.cat([first_output, tail_output], 2)
                 result = result[:,:,:trg.shape[1],:]
@@ -88,13 +83,6 @@ class EncDecAttn(nn.Module):
         assert self.kd % self.num_heads == 0
         assert self.vd % self.num_heads == 0
 
-    def dot_product_attention(self, q, k, v, bias=None):
-        logits = torch.einsum("...kd,...qd->...qk", k, q)
-        if bias is not None:
-            logits += bias
-        weights = F.softmax(logits, dim=-1)
-        return weights @ v
-
     def forward(self, trg, enc_dec, memory_mask):
         # trg = [batch_size, trg_len, hid_dim]
         # enc_dec = [batch_size, src_len, hid_dim]
@@ -118,12 +106,12 @@ class EncDecAttn(nn.Module):
             pad = (0, 0, 0, (-len) % self.block_length) # Append to multiple of block length
             q = F.pad(q, pad)
             bias = -1e9 * memory_mask
-            first_output = self.dot_product_attention(q[:,:,:blen,:], k, v, bias=bias)
+            first_output = dot_product_attention(q[:,:,:blen,:], k, v, bias=bias)
 
             if q.shape[2] > blen:
                 q = q.view(q.shape[0], q.shape[1], -1, blen, q.shape[3])
                 tail_q = q[:,:,1:]
-                tail_output = self.dot_product_attention(tail_q, k, v, bias=bias)
+                tail_output = dot_product_attention(tail_q, k, v, bias=bias)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
                 result = torch.cat([first_output, tail_output], 2)
                 result = result[:,:,:trg.shape[1],:]
@@ -261,6 +249,8 @@ class ImageTransformer(nn.Module):
 
     def _postprocess(self, out):
         out = self.fc_out(out)
+        out = out.view(out.shape[0], out.shape[1], out.shape[2] / 3, 3, out.shape[3])
+        out = out.permute([0, 3, 1, 2, 4])
 
         return out
 

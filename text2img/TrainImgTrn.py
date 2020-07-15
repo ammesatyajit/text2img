@@ -35,7 +35,7 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
     print("Epoch {} Avg Loss: {}".format(epoch, avg))
 
 
-def train(device, hidden, output, num_layers, vocab_path, saved_ckpt, text_path, img_path, num_epochs,
+def train(device, hidden, output, query_blen, num_layers, vocab_path, saved_ckpt, text_path, img_path, num_epochs,
           num_iter, batch_size, lr, save_every, save_path):
     losses = []
     if num_iter > 13:
@@ -50,7 +50,12 @@ def train(device, hidden, output, num_layers, vocab_path, saved_ckpt, text_path,
     vocab_size = len(en_vocab.vocab.itos)
 
     # Instantiate text2img
-    model = ImageTransformer(device, vocab_size, hidden, output, num_layers=num_layers).to(device)
+    model = ImageTransformer(device,
+                             vocab_size=vocab_size,
+                             hid_dim=hidden,
+                             out_dim=output,
+                             query_block_len=query_blen,
+                             num_layers=num_layers).to(device)
     if saved_ckpt:
         model.load_state_dict(torch.load(saved_ckpt))
     else:

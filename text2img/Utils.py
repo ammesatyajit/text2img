@@ -34,6 +34,15 @@ def img2seq(img):
 def seq2img(longtensor):
     return (torch.FloatTensor(longtensor.view(-1, 3, 128, 128).float()) * 2/255) - 1
 
+
+def dot_product_attention(q, k, v, bias=None):
+    logits = torch.einsum("...kd,...qd->...qk", k, q)
+    if bias is not None:
+        logits += bias
+    weights = F.softmax(logits, dim=-1)
+    return weights @ v
+
+
 def img_trn_loss_fn(out, real):
     return F.cross_entropy(out.permute(0, 4, 1, 2, 3), real, reduction='none')
 
