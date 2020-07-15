@@ -88,7 +88,7 @@ class EncDecAttn(nn.Module):
         # enc_dec = [batch_size, src_len, hid_dim]
         # memory mask = [batch_size, src_len]
 
-        memory_mask = 1 - memory_mask.unsqueeze(1).to(trg.device)
+        memory_mask = 1 - memory_mask.int().unsqueeze(1).to(trg.device)
 
         q = self.q_dense(trg)
         k = self.k_dense(enc_dec)
