@@ -22,10 +22,9 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
         out = model(batch, img)
 
         loss = img_trn_loss_fn(out, img)
-        loss.backward()
         loss = loss.view(loss.shape[0], -1).sum(1)
         loss = loss.mean(0)
-        print(loss)
+        loss.backward()
         optimizer.step()
 
         total_loss += loss.item()
