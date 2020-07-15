@@ -107,7 +107,6 @@ class EncDecAttn(nn.Module):
             pad = (0, 0, 0, (-len) % self.block_len) # Append to multiple of block length
             q = F.pad(q, pad)
             bias = -1e9 * memory_mask
-            print(q[:,:,:blen,:].shape, k.shape)
             first_output = dot_product_attention(q[:,:,:blen,:], k, v, bias=bias)
 
             if q.shape[2] > blen:
@@ -115,6 +114,7 @@ class EncDecAttn(nn.Module):
                 k = k.unsqueeze(2).repeat(1, 1, q.shape[2]-1, 1, 1)
                 v = v.unsqueeze(2).repeat(1, 1, q.shape[2]-1, 1, 1)
                 tail_q = q[:,:,1:]
+                print(tail_q.shape, q.shape)
                 bias = bias.unsqueeze(2)
                 tail_output = dot_product_attention(tail_q, k, v, bias=bias)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
@@ -213,10 +213,8 @@ class ImageTransformer(nn.Module):
         src, trg, src_mask = self._preprocess(src, trg)
 
         enc_dec = self._encode(src, src_mask)
-        print('EncDec: {}'.format(enc_dec.shape))
 
         out = self._decode(enc_dec, trg, src_mask)
-        print(out.shape)
 
         out = self._postprocess(out)
 
