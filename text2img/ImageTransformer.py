@@ -247,13 +247,14 @@ class ImageTransformer(nn.Module):
         trg = self.decoding(trg) * (self.hid_dim ** 0.5)
         trg = self.shift_and_pad_(trg)
         trg = self.positional_encoding_for_image(trg)
+        self.shape = trg.shape
         trg = trg.view(trg.shape[0], -1, trg.shape[3])
         trg = self.input_dropout(trg)
 
         return src, trg, src_mask
 
     def _postprocess(self, out):
-        out = self.fc_out(out)
+        out = self.fc_out(out).view(self.shape[:3] + (-1,))
         out = out.view(out.shape[0], out.shape[1], out.shape[2] / 3, 3, out.shape[3])
         out = out.permute([0, 3, 1, 2, 4])
 
