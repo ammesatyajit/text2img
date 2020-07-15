@@ -53,7 +53,6 @@ class MultiHeadLocalAttn(nn.Module):
                 local_k = torch.cat([k[:,:,:-1], k[:,:,1:]], 3) # [batch, nheads, (nblocks - 1), blen * 2, depth]
                 local_v = torch.cat([v[:,:,:-1], v[:,:,1:]], 3)
                 tail_q = q[:,:,1:]
-                print(tail_q.shape, local_k.shape)
                 bias = -1e9 * torch.triu(torch.ones(blen, 2 * blen), blen + 1).to(trg.device)
                 tail_output = dot_product_attention(tail_q, local_k, local_v, bias=bias)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
@@ -115,7 +114,6 @@ class EncDecAttn(nn.Module):
                 k = k.unsqueeze(2).repeat(1, 1, q.shape[2]-1, 1, 1)
                 v = v.unsqueeze(2).repeat(1, 1, q.shape[2]-1, 1, 1)
                 tail_q = q[:,:,1:]
-                print(tail_q.shape, k.shape)
                 bias = bias.unsqueeze(2)
                 tail_output = dot_product_attention(tail_q, k, v, bias=bias)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
@@ -243,7 +241,6 @@ class ImageTransformer(nn.Module):
         trg = self.decoding(trg) * (self.hid_dim ** 0.5)
         trg = self.shift_and_pad_(trg)
         trg = self.positional_encoding_for_image(trg)
-        print(trg.shape)
         self.shape = trg.shape
         trg = trg.view(trg.shape[0], -1, trg.shape[3])
         trg = self.input_dropout(trg)
@@ -252,8 +249,7 @@ class ImageTransformer(nn.Module):
 
     def _postprocess(self, out):
         out = self.fc_out(out).view(self.shape[:3] + (-1,))
-        print(out.shape)
-        out = out.view(out.shape[0], out.shape[1], out.shape[2] / 3, 3, out.shape[3])
+        out = out.view(out.shape[0], out.shape[1], out.shape[2] // 3, 3, out.shape[3])
         out = out.permute([0, 3, 1, 2, 4])
 
         return out
