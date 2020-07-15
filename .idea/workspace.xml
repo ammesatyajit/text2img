@@ -22,7 +22,6 @@
     <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="1">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/text2img/ImageTransformer.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/ImageTransformer.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/text2img/Utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/Utils.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -103,13 +102,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
-    </task>
-    <task id="LOCAL-00045" summary="VQVAE Inference file done">
-      <created>1593191562586</created>
-      <option name="number" value="00045" />
-      <option name="presentableId" value="LOCAL-00045" />
-      <option name="project" value="LOCAL" />
-      <updated>1593191562586</updated>
     </task>
     <task id="LOCAL-00046" summary="Train with new VQVAE">
       <created>1593191586977</created>
@@ -447,7 +439,14 @@
       <option name="project" value="LOCAL" />
       <updated>1594780142385</updated>
     </task>
-    <option name="localTasksCounter" value="94" />
+    <task id="LOCAL-00094" summary="1">
+      <created>1594781115990</created>
+      <option name="number" value="00094" />
+      <option name="presentableId" value="LOCAL-00094" />
+      <option name="project" value="LOCAL" />
+      <updated>1594781115991</updated>
+    </task>
+    <option name="localTasksCounter" value="95" />
     <servers />
   </component>
   <component name="TodoView">
@@ -472,7 +471,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="fix VQVAE decode fn" />
     <MESSAGE value="VQVAE Train file" />
     <MESSAGE value="0.0.2 with VQVAE train" />
     <MESSAGE value="train_vqvae done" />
@@ -497,25 +495,26 @@
     <MESSAGE value="bug fixes for transformer" />
     <MESSAGE value="creation of the local self attention for image transformer" />
     <MESSAGE value="bug fixes for 1d local attn transformer" />
-    <option name="LAST_COMMIT_MESSAGE" value="bug fixes for 1d local attn transformer" />
+    <MESSAGE value="1" />
+    <option name="LAST_COMMIT_MESSAGE" value="1" />
   </component>
   <component name="WindowStateProjectService">
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1594248264423">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.831@0.23.1440.831" timestamp="1594248264423" />
-    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594780699727">
+    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594781115799">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594780699727" />
+    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594781115799" />
     <state x="221" y="77" key="SettingsEditor" timestamp="1594160351380">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="221" y="77" key="SettingsEditor/0.23.1440.831@0.23.1440.831" timestamp="1594160351380" />
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594780143291">
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594781116383">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594780143291" />
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594781116383" />
     <state x="508" y="359" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1594248284771">
       <screen x="0" y="23" width="1440" height="831" />
     </state>

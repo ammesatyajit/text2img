@@ -111,8 +111,8 @@ class EncDecAttn(nn.Module):
 
             if q.shape[2] > blen:
                 q = q.view(q.shape[0], q.shape[1], -1, blen, q.shape[3])
-                k = k.unsqueeze(2)
-                v = v.unsqueeze(2)
+                k = k.unsqueeze(2).repeat(1, 1, q.shape[2], 1, 1)
+                v = v.unsqueeze(2).repeat(1, 1, q.shape[2], 1, 1)
                 tail_q = q[:,:,1:]
                 bias = bias.unsqueeze(2)
                 tail_output = dot_product_attention(tail_q, k, v, bias=bias)
