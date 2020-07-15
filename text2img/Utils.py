@@ -38,6 +38,7 @@ def seq2img(longtensor):
 def dot_product_attention(q, k, v, bias=None):
     logits = torch.einsum("...kd,...qd->...qk", k, q)
     if bias is not None:
+        print('Logits: {}\tBias: {}'.format(logits.shape, bias.shape))
         logits += bias
     weights = F.softmax(logits, dim=-1)
     return weights @ v

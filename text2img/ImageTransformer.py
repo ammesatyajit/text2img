@@ -209,7 +209,7 @@ class ImageTransformer(nn.Module):
 
         enc_dec = self._encode(src, src_mask)
         memory_mask = src_mask.transpose(0, 1)
-        print(enc_dec.shape)
+        print('EncDec: {}'.format(enc_dec.shape))
 
         out = self._decode(enc_dec, trg, memory_mask)
         print(out.shape)
