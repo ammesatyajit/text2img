@@ -20,7 +20,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="1">
-      <change beforePath="$PROJECT_DIR$/text2img/TrainImgTrn.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/TrainImgTrn.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/setup.py" beforeDir="false" afterPath="$PROJECT_DIR$/setup.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,20 +101,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
-    </task>
-    <task id="LOCAL-00055" summary="ImageTransformer class along with a few helper functions in Utils.py">
-      <created>1593988411839</created>
-      <option name="number" value="00055" />
-      <option name="presentableId" value="LOCAL-00055" />
-      <option name="project" value="LOCAL" />
-      <updated>1593988411839</updated>
-    </task>
-    <task id="LOCAL-00056" summary="ImageTransformer training file">
-      <created>1593992507384</created>
-      <option name="number" value="00056" />
-      <option name="presentableId" value="LOCAL-00056" />
-      <option name="project" value="LOCAL" />
-      <updated>1593992507384</updated>
     </task>
     <task id="LOCAL-00057" summary="ImageTransformer training bug fixes">
       <created>1593993509607</created>
@@ -445,7 +431,21 @@
       <option name="project" value="LOCAL" />
       <updated>1594798810075</updated>
     </task>
-    <option name="localTasksCounter" value="104" />
+    <task id="LOCAL-00104" summary="bug fixes for transformer">
+      <created>1594799312936</created>
+      <option name="number" value="00104" />
+      <option name="presentableId" value="LOCAL-00104" />
+      <option name="project" value="LOCAL" />
+      <updated>1594799312936</updated>
+    </task>
+    <task id="LOCAL-00105" summary="1">
+      <created>1594799477775</created>
+      <option name="number" value="00105" />
+      <option name="presentableId" value="LOCAL-00105" />
+      <option name="project" value="LOCAL" />
+      <updated>1594799477775</updated>
+    </task>
+    <option name="localTasksCounter" value="106" />
     <servers />
   </component>
   <component name="TodoView">
@@ -491,9 +491,9 @@
     <MESSAGE value="Image Transformer preprocess fixed" />
     <MESSAGE value="Image Transformer bug fixes" />
     <MESSAGE value="addidng requirements" />
-    <MESSAGE value="bug fixes for transformer" />
     <MESSAGE value="creation of the local self attention for image transformer" />
     <MESSAGE value="bug fixes for 1d local attn transformer" />
+    <MESSAGE value="bug fixes for transformer" />
     <MESSAGE value="1" />
     <option name="LAST_COMMIT_MESSAGE" value="1" />
   </component>
@@ -502,18 +502,18 @@
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.831@0.23.1440.831" timestamp="1594248264423" />
-    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594798809869">
+    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594799477623">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594798809869" />
+    <state x="221" y="63" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594799477623" />
     <state x="221" y="77" key="SettingsEditor" timestamp="1594160351380">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="221" y="77" key="SettingsEditor/0.23.1440.831@0.23.1440.831" timestamp="1594160351380" />
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594798811075">
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594799478759">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594798811075" />
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594799478759" />
     <state x="508" y="359" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1594248284771">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
