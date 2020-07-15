@@ -268,7 +268,7 @@ class ImageTransformer(nn.Module):
 
     def positional_encoding_for_image(self, trg, min_timescale=1.0, max_timescale=1.0e4):
         num_dims = len(trg.shape) - 2 # 2 corresponds to batch and hidden_size dimensions
-        num_timescales = self.hparams.hidden_size // (num_dims * 2)
+        num_timescales = self.hid_dim // (num_dims * 2)
         log_timescale_increment = np.log(max_timescale / min_timescale) / (num_timescales - 1)
         inv_timescales = min_timescale * torch.exp((torch.arange(num_timescales).float() * -log_timescale_increment))
         inv_timescales = inv_timescales.to(trg.device)
@@ -279,7 +279,7 @@ class ImageTransformer(nn.Module):
             scaled_time = position.view(-1, 1) * inv_timescales.view(1, -1)
             signal = torch.cat([torch.sin(scaled_time), torch.cos(scaled_time)], 1)
             prepad = dim * 2 * num_timescales
-            postpad = self.hparams.hidden_size - (dim + 1) * 2 * num_timescales
+            postpad = self.hid_dim - (dim + 1) * 2 * num_timescales
             signal = F.pad(signal, (prepad, postpad))
             for _ in range(1 + dim):
                 signal = signal.unsqueeze(0)
