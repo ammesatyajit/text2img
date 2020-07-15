@@ -190,6 +190,7 @@ class ImageTransformer(nn.Module):
         self.pf_dim = hid_dim * 2
         self.device = device
         self.out_dim = out_dim
+        self.hid_dim = hid_dim
         self.input_dropout = nn.Dropout(0.1)
 
         self.encoding = nn.Embedding(vocab_size, hid_dim)
