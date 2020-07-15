@@ -37,7 +37,7 @@ class MultiHeadLocalAttn(nn.Module):
         if self.attn_type == "1d":
             len = trg.shape[1]
             blen = self.block_len
-            pad = (0, 0, 0, (-len) % self.block_length) # Append to multiple of block length
+            pad = (0, 0, 0, (-len) % self.block_len) # Append to multiple of block length
             q = F.pad(q, pad)
             k = F.pad(k, pad)
             v = F.pad(v, pad)
@@ -103,7 +103,7 @@ class EncDecAttn(nn.Module):
         if self.attn_type == "1d":
             len = trg.shape[1]
             blen = self.block_len
-            pad = (0, 0, 0, (-len) % self.block_length) # Append to multiple of block length
+            pad = (0, 0, 0, (-len) % self.block_len) # Append to multiple of block length
             q = F.pad(q, pad)
             bias = -1e9 * memory_mask
             first_output = dot_product_attention(q[:,:,:blen,:], k, v, bias=bias)
