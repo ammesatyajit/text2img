@@ -8,7 +8,7 @@ from text2img.Utils import *
 from text2img.ImageTransformer import *
 
 
-def setup_inference(device, text_path, img_path, set, hidden, output, query_blen, num_layers, saved_ckpt, vocab_path):
+def setup_inference(device, text_path, img_path, set_idx, hidden, output, query_blen, num_layers, saved_ckpt, vocab_path):
     # Get the vocab object
     en_vocab = torch.load(vocab_path)
     vocab_size = len(en_vocab.vocab.itos)
@@ -25,7 +25,7 @@ def setup_inference(device, text_path, img_path, set, hidden, output, query_blen
     print('Model loaded!')
 
     # Get Sentence and Image sets
-    textset, imgset, _ = get_img_trn_data(set, text_path, img_path, 1, en_vocab)
+    textset, imgset, _ = get_img_trn_data(set_idx, text_path, img_path, 1, en_vocab)
 
     return model, textset, imgset
 
