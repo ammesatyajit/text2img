@@ -34,9 +34,13 @@ def setup_inference(device, text_path, img_path, set_idx, hidden, output, query_
 def inference(device, model, idx, textset, imgset, save_root):
     sent = trim_pad(textset[idx][0].unsqueeze(0)).to(device)
     img = imgset[idx][0].unsqueeze(0).to(device)
+
     out = model(sent, img, sampling=True)
     gumbel_noise = -torch.log(-torch.log(torch.rand_like(out) * (1. - 2 * 1e-5) + 1e-5))
     out = torch.argmax(out + gumbel_noise, -1, keepdim=False)
     out = out.view(1, 32, 32, 3)
     out = out.permute(0, 3, 1, 2)
+
+    img = seq2img(img)
+    out = seq2img(out)
     return img, out
