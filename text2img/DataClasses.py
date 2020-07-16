@@ -1,6 +1,6 @@
 import torch
 from torch.utils import data
-from torchvision import transforms
+import torch.nn.functional as F
 
 import pickle
 import lz4.frame as lz4
@@ -11,12 +11,17 @@ spacy_en = spacy.load('en')
 from text2img.VQVAE import VQ_VAE
 from text2img.Utils import *
 
-size = 32
+def size_down(img):
+    orig_dim = len(img.shape)
+    if orig_dim == 3:
+        img = img.unsqueeze(0)
 
-size_down = transforms.Compose([transforms.ToPILImage(),
-                               transforms.Resize(size),
-                               transforms.ToTensor(),
-                               transforms.Normalize((0.5, 0.5, 0.5), (0.5, 0.5, 0.5))])
+    F.interpolate(img, scale_factor=0.25, mode='bilinear')
+
+    if orig_dim == 3:
+        img = img.squeeze(0)
+
+    return img
 
 
 class TextEmb(data.Dataset):
