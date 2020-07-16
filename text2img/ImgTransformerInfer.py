@@ -24,7 +24,7 @@ def inference(device, idx, text_path, img_path, hidden, output, query_blen, num_
     model.load_state_dict(torch.load(saved_ckpt))
 
     # Get Sentence and Image
-    textset, imgset, _ = get_img_trn_data(1, text_path, img_path, 1, vocab_path)
+    textset, imgset, _ = get_img_trn_data(1, text_path, img_path, 1, en_vocab)
     sent = trim_pad(textset[idx].unsqueeze(0)).to(device)
     img = imgset[idx].unsqueeze(0).to(device)
     out = model(sent, img)
