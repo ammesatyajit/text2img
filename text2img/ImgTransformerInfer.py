@@ -37,6 +37,4 @@ def inference(device, model, idx, textset, imgset, save_root):
 
     out = model.inference(sent)
 
-    img = seq2img(img)
-    out = seq2img(out)
     return img, out
