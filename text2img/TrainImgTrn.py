@@ -17,7 +17,7 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
 
         sent = sent.to(device)
         img = img.to(device)
-        batch = trim_pad(sent.to(device))
+        batch = trim_pad(sent)
 
         out = model(batch, img)
 
@@ -35,21 +35,7 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
     print("Epoch {} Avg Loss: {}".format(epoch, avg))
 
 
-def train(device,
-          hidden,
-          output,
-          query_blen,
-          num_layers,
-          vocab_path,
-          saved_ckpt,
-          text_path,
-          img_path,
-          num_epochs,
-          num_iter,
-          batch_size,
-          lr,
-          save_every,
-          save_path):
+def train(device, hidden, output, query_blen, num_layers, vocab_path, saved_ckpt, text_path, img_path, num_epochs, num_iter, batch_size, lr, save_every, save_path):
     losses = []
     if num_iter > 13:
         print('Number of iterations out of range. Defaulting to maximum number of iterations, 13.')
