@@ -218,7 +218,7 @@ class ImageTransformer(nn.Module):
         return out
 
     def inference(self, src):
-        img_size = 32 ** 32 * 3
+        img_size = 32 * 32 * 3
         samples = torch.zeros((1, 3)).to(self.device)
 
         for curr_infer_length in tqdm(range(img_size)):
