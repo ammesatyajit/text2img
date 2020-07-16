@@ -5,6 +5,7 @@ from torch import nn
 import torch.nn.functional as F
 import math
 import numpy as np
+from tqdm import tqdm
 
 
 class MultiHeadLocalAttn(nn.Module):
@@ -220,7 +221,7 @@ class ImageTransformer(nn.Module):
         img_size = 32 ** 32 * 3
         samples = torch.zeros((1, 3)).to(self.device)
 
-        for curr_infer_length in range(img_size):
+        for curr_infer_length in tqdm(range(img_size)):
             out = self.forward(src, samples.long(), inference=True)
             out = out.view(1, -1, out.shape[-1])[:,curr_infer_length:curr_infer_length+1,:]
             gumbel_noise = -torch.log(-torch.log(torch.rand_like(out) * (1. - 2 * 1e-5) + 1e-5))
