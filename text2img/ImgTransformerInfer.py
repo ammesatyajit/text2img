@@ -22,6 +22,7 @@ def setup_inference(device, text_path, img_path, set_idx, hidden, output, query_
                              num_layers=num_layers).to(device)
 
     model.load_state_dict(torch.load(saved_ckpt))
+    model.eval()
     print('Model loaded!')
 
     # Get Sentence and Image sets
