@@ -21,6 +21,7 @@ def size_down(img):
     if orig_dim == 3:
         img = img.squeeze(0)
 
+    print(img.shape)
     return img
 
 
