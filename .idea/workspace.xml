@@ -19,7 +19,11 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="Inference file additions" />
+    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="Fixed bug where downsampling for 32x32 images doesn't appen properly">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/text2img/DataClasses.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/DataClasses.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/text2img/Utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/Utils.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -99,27 +103,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
-    </task>
-    <task id="LOCAL-00080" summary="addidng requirements">
-      <created>1594248601420</created>
-      <option name="number" value="00080" />
-      <option name="presentableId" value="LOCAL-00080" />
-      <option name="project" value="LOCAL" />
-      <updated>1594248601420</updated>
-    </task>
-    <task id="LOCAL-00081" summary="addidng requirements">
-      <created>1594248668188</created>
-      <option name="number" value="00081" />
-      <option name="presentableId" value="LOCAL-00081" />
-      <option name="project" value="LOCAL" />
-      <updated>1594248668188</updated>
-    </task>
-    <task id="LOCAL-00082" summary="bug fixes for transformer">
-      <created>1594258562529</created>
-      <option name="number" value="00082" />
-      <option name="presentableId" value="LOCAL-00082" />
-      <option name="project" value="LOCAL" />
-      <updated>1594258562530</updated>
     </task>
     <task id="LOCAL-00083" summary="bug fixes for transformer">
       <created>1594258888157</created>
@@ -443,7 +426,28 @@
       <option name="project" value="LOCAL" />
       <updated>1594888225575</updated>
     </task>
-    <option name="localTasksCounter" value="129" />
+    <task id="LOCAL-00129" summary="Inference file additions">
+      <created>1594888448357</created>
+      <option name="number" value="00129" />
+      <option name="presentableId" value="LOCAL-00129" />
+      <option name="project" value="LOCAL" />
+      <updated>1594888448357</updated>
+    </task>
+    <task id="LOCAL-00130" summary="Inference file additions">
+      <created>1594888529327</created>
+      <option name="number" value="00130" />
+      <option name="presentableId" value="LOCAL-00130" />
+      <option name="project" value="LOCAL" />
+      <updated>1594888529327</updated>
+    </task>
+    <task id="LOCAL-00131" summary="Fixed bug where downsampling for 32x32 images doesn't appen properly">
+      <created>1594888592525</created>
+      <option name="number" value="00131" />
+      <option name="presentableId" value="LOCAL-00131" />
+      <option name="project" value="LOCAL" />
+      <updated>1594888592525</updated>
+    </task>
+    <option name="localTasksCounter" value="132" />
     <servers />
   </component>
   <component name="TodoView">
@@ -468,7 +472,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="bug fixes for TrainVQVAE" />
     <MESSAGE value="VQVAE Training can be done" />
     <MESSAGE value="VQVAE Inference file done" />
     <MESSAGE value="Train with new VQVAE" />
@@ -493,25 +496,26 @@
     <MESSAGE value="Argparser coded for Image Transformer" />
     <MESSAGE value="Inference file started" />
     <MESSAGE value="Inference file additions" />
-    <option name="LAST_COMMIT_MESSAGE" value="Inference file additions" />
+    <MESSAGE value="Fixed bug where downsampling for 32x32 images doesn't appen properly" />
+    <option name="LAST_COMMIT_MESSAGE" value="Fixed bug where downsampling for 32x32 images doesn't appen properly" />
   </component>
   <component name="WindowStateProjectService">
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1594874091537">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.831@0.23.1440.831" timestamp="1594874091537" />
-    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594888225365">
+    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594888592371">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594888225365" />
+    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594888592371" />
     <state x="221" y="77" key="SettingsEditor" timestamp="1594160351380">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="221" y="77" key="SettingsEditor/0.23.1440.831@0.23.1440.831" timestamp="1594160351380" />
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594888226860">
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594888593404">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594888226860" />
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594888593404" />
     <state x="508" y="359" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1594248284771">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
