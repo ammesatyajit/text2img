@@ -26,8 +26,8 @@ def inference(device, idx, text_path, img_path, hidden, output, query_blen, num_
 
     # Get Sentence and Image
     textset, imgset, _ = get_img_trn_data(1, text_path, img_path, 1, en_vocab)
-    sent = trim_pad(textset[idx].unsqueeze(0)).to(device)
-    img = imgset[idx].unsqueeze(0).to(device)
+    sent = trim_pad(textset[idx][0].unsqueeze(0)).to(device)
+    img = imgset[idx][0].unsqueeze(0).to(device)
     out = model(sent, img)
     loss = img_trn_loss_fn(out, img)
     print(loss)
