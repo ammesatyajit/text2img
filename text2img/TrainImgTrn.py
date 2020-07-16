@@ -22,8 +22,6 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
         out = model(batch, img)
 
         loss = img_trn_loss_fn(out, img)
-        loss = loss.view(loss.shape[0], -1).sum(1)
-        loss = loss.mean(0)
         loss.backward()
         optimizer.step()
 
@@ -37,8 +35,21 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
     print("Epoch {} Avg Loss: {}".format(epoch, avg))
 
 
-def train(device, hidden, output, query_blen, num_layers, vocab_path, saved_ckpt, text_path, img_path, num_epochs,
-          num_iter, batch_size, lr, save_every, save_path):
+def train(device,
+          hidden,
+          output,
+          query_blen,
+          num_layers,
+          vocab_path,
+          saved_ckpt,
+          text_path,
+          img_path,
+          num_epochs,
+          num_iter,
+          batch_size,
+          lr,
+          save_every,
+          save_path):
     losses = []
     if num_iter > 13:
         print('Number of iterations out of range. Defaulting to maximum number of iterations, 13.')
@@ -85,3 +96,39 @@ def train(device, hidden, output, query_blen, num_layers, vocab_path, saved_ckpt
             plt.show()
             plt.close()
         print("\nEpoch {}/{}\n########################################\n\n".format(i, num_epochs))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description="Argument Parser for Image Transformer")
+    parser.add_argument('hidden', type=int, default=512, help='Number of hidden dimensions')
+    parser.add_argument('output', type=int, default=256, help='Number of output pixels')
+    parser.add_argument('query_blen', type=int, default=128, help='Length of query block for transformer.')
+    parser.add_argument('num_layers', type=int, default=6, help='Number of layers in encoder and decoder.')
+    parser.add_argument('vocab_path', type=str, help='Path to vocab file')
+    parser.add_argument('saved_ckpt', type=str, help='Path to saved checkpoint')
+    parser.add_argument('text_path', type=str, help='Path to text folder with compressed pickle files')
+    parser.add_argument('img_path', type=str, help='Path to image folder with compressed pickle files')
+    parser.add_argument('num_epochs', type=int, help='Number of epochs to run model for.')
+    parser.add_argument('num_iter', type=int, help='Number of iterations to run model for (condition: <= 13).')
+    parser.add_argument('batch_size', type=int, default=16, help='Batch size for model.')
+    parser.add_argument('lr', type=int, help='Learning rate for model.')
+    parser.add_argument('save_every', type=int, help='Model saved at every multiple of this number (epoch-wise).')
+    parser.add_argument('save_path', type=str, help='Path to save model to.')
+
+    args = parser.parse_args()
+
+    device = initDevice()
+    train(hidden=args.hidden,
+          output=args.output,
+          query_blen=args.query_blen,
+          num_layers=args.num_layers,
+          num_epochs=args.num_epochs,
+          num_iter=args.num_iter,
+          batch_size=args.batch_size,
+          lr=args.lr,
+          save_every=args.save_every,
+          vocab_path=args.vocab_path,
+          saved_ckpt=args.saved_ckpt,
+          text_path=args.text_path,
+          img_path=args.img_path,
+          save_path=args.save_path)

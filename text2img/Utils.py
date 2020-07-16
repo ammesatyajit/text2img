@@ -45,7 +45,10 @@ def dot_product_attention(q, k, v, bias=None):
 
 
 def img_trn_loss_fn(out, real):
-    return F.cross_entropy(out.permute(0, 4, 1, 2, 3), real, reduction='none')
+    loss = F.cross_entropy(out.permute(0, 4, 1, 2, 3), real, reduction='none')
+    loss = loss.view(loss.shape[0], -1).sum(1)
+    loss = loss.mean(0)
+    return loss
 
 
 def loss_fn(anc, pos, neg, thresh=1):
