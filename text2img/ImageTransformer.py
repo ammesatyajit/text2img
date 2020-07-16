@@ -208,13 +208,30 @@ class ImageTransformer(nn.Module):
 
         self.fc_out = nn.Linear(hid_dim, out_dim)
 
-    def forward(self, src, trg, sampling=False):
-        src, trg, src_mask = self._preprocess(src, trg, sampling)
+    def forward(self, src, trg, inference=False):
+        src, trg, src_mask = self._preprocess(src, trg, inference)
         enc_dec = self._encode(src, src_mask)
         out = self._decode(enc_dec, trg, src_mask)
-        out = self._postprocess(out, sampling)
+        out = self._postprocess(out, inference)
 
         return out
+
+    def inference(self, src):
+        img_size = 32 ** 32 * 3
+        samples = torch.zeros((1, 3)).to(self.device)
+
+        for curr_infer_length in range(img_size):
+            out = self.forward(src, samples, inference=True)
+            out = out.view(1, -1, out.shape[-1])[:,curr_infer_length:curr_infer_length+1,:]
+            gumbel_noise = -torch.log(-torch.log(torch.rand_like(out) * (1. - 2 * 1e-5) + 1e-5))
+            x = torch.argmax(out + gumbel_noise, -1, keepdim=False)
+            if curr_infer_length == 0:
+                samples = x
+            else:
+                samples = torch.cat([samples, x], 1)
+        samples = samples.view(1, 32, 32, 3)
+        samples = samples.permute(0, 3, 1, 2)
+        return samples
 
     def _encode(self, src, src_mask):
         enc_dec = self.encoder(src, src_key_padding_mask=src_mask).transpose(0, 1)
@@ -226,7 +243,7 @@ class ImageTransformer(nn.Module):
 
         return out
 
-    def _preprocess(self, src, trg, sampling):
+    def _preprocess(self, src, trg, inference):
         # SOURCE PREP
         src = src.transpose(0, 1)
         src_mask = self._pad_mask(src)
@@ -234,8 +251,16 @@ class ImageTransformer(nn.Module):
         src = self.pos_encoder(src)
 
         # TARGET PREP
-        trg = trg.permute([0, 2, 3, 1]).contiguous()
-        trg = trg.view(trg.shape[0], trg.shape[1], -1)
+        if inference:
+            curr_infer_length = trg.shape[1]
+            row_size = 32 * 3
+            nrows = curr_infer_length // row_size + 1
+            trg = F.pad(trg, (0, nrows * row_size - curr_infer_length))
+            trg = trg.view(trg.shape[0], -1, row_size)
+        else:
+            trg = trg.permute([0, 2, 3, 1]).contiguous()
+            trg = trg.view(trg.shape[0], trg.shape[1], -1)
+
         channel_add = (torch.tensor([0, 1, 2]) * self.out_dim).to(self.device).repeat(trg.shape[2] // 3).view(1, 1, -1)
         trg += channel_add
         trg = self.decoding(trg) * (self.hid_dim ** 0.5)
@@ -247,10 +272,10 @@ class ImageTransformer(nn.Module):
 
         return src, trg, src_mask
 
-    def _postprocess(self, out, sampling):
+    def _postprocess(self, out, inference):
         out = self.fc_out(out).view(self.shape[:3] + (-1,))
 
-        if not sampling:
+        if not inference:
             out = out.view(out.shape[0], out.shape[1], out.shape[2] // 3, 3, out.shape[3])
             out = out.permute([0, 3, 1, 2, 4])
 
