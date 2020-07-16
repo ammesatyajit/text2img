@@ -39,4 +39,4 @@ def inference(device, model, idx, textset, imgset, save_root):
     out = torch.argmax(out + gumbel_noise, -1, keepdim=False)
     out = out.view(1, 32, 32, 3)
     out = out.permute(0, 3, 1, 2)
-    print(torch.mean((out-img).float()))
+    return img, out
