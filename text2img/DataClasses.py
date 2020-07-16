@@ -16,12 +16,11 @@ def size_down(img):
     if orig_dim == 3:
         img = img.unsqueeze(0)
 
-    F.interpolate(img, scale_factor=0.25, mode='bilinear')
+    img = F.interpolate(img, scale_factor=0.25, mode='bilinear')
 
     if orig_dim == 3:
         img = img.squeeze(0)
 
-    print(img.shape)
     return img
 
 
