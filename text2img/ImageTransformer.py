@@ -208,11 +208,11 @@ class ImageTransformer(nn.Module):
 
         self.fc_out = nn.Linear(hid_dim, out_dim)
 
-    def forward(self, src, trg):
-        src, trg, src_mask = self._preprocess(src, trg)
+    def forward(self, src, trg, sampling=False):
+        src, trg, src_mask = self._preprocess(src, trg, sampling)
         enc_dec = self._encode(src, src_mask)
         out = self._decode(enc_dec, trg, src_mask)
-        out = self._postprocess(out)
+        out = self._postprocess(out, sampling)
 
         return out
 
@@ -226,7 +226,7 @@ class ImageTransformer(nn.Module):
 
         return out
 
-    def _preprocess(self, src, trg):
+    def _preprocess(self, src, trg, sampling):
         # SOURCE PREP
         src = src.transpose(0, 1)
         src_mask = self._pad_mask(src)
@@ -247,10 +247,12 @@ class ImageTransformer(nn.Module):
 
         return src, trg, src_mask
 
-    def _postprocess(self, out):
+    def _postprocess(self, out, sampling):
         out = self.fc_out(out).view(self.shape[:3] + (-1,))
-        out = out.view(out.shape[0], out.shape[1], out.shape[2] // 3, 3, out.shape[3])
-        out = out.permute([0, 3, 1, 2, 4])
+
+        if not sampling:
+            out = out.view(out.shape[0], out.shape[1], out.shape[2] // 3, 3, out.shape[3])
+            out = out.permute([0, 3, 1, 2, 4])
 
         return out
 
