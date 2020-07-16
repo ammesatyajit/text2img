@@ -13,11 +13,10 @@ from text2img.Utils import *
 
 def size_down(img):
     orig_dim = len(img.shape)
+
     if orig_dim == 3:
         img = img.unsqueeze(0)
-
     img = F.interpolate(img, scale_factor=0.25, mode='bilinear')
-
     if orig_dim == 3:
         img = img.squeeze(0)
 
