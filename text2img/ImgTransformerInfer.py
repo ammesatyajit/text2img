@@ -36,4 +36,4 @@ def inference(device, model, idx, textset, imgset, save_root):
     img = imgset[idx][0].unsqueeze(0).to(device)
     out = model(sent, img)
     loss = img_trn_loss_fn(out, img)
-    print(loss)
+    print(out)
