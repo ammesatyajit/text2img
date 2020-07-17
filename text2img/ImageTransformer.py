@@ -36,9 +36,9 @@ class MultiHeadLocalAttn(nn.Module):
         q *= (self.kd // self.num_heads) ** (-0.5)
 
         if self.attn_type == "1d":
-            len = trg.shape[1]
+            px_count = trg.shape[1]
             blen = self.block_len
-            pad = (0, 0, 0, (-len) % self.block_len) # Append to multiple of block length
+            pad = (0, 0, 0, (-px_count) % self.block_len) # Append to multiple of block length
             q = F.pad(q, pad)
             k = F.pad(k, pad)
             v = F.pad(v, pad)
@@ -89,8 +89,7 @@ class EncDecAttn(nn.Module):
         # enc_dec = [batch_size, src_len, hid_dim]
         # memory mask = [batch_size, src_len]
 
-        memory_mask = 1 - memory_mask.int().unsqueeze(1).to(trg.device)
-        memory_mask = memory_mask.unsqueeze(1)
+        memory_mask = memory_mask.int().unsqueeze(1).unsqueeze(1).to(trg.device)
 
         q = self.q_dense(trg)
         k = self.k_dense(enc_dec)
@@ -103,9 +102,9 @@ class EncDecAttn(nn.Module):
         q *= (self.kd // self.num_heads) ** (-0.5)
 
         if self.attn_type == "1d":
-            len = trg.shape[1]
+            px_count = trg.shape[1]
             blen = self.block_len
-            pad = (0, 0, 0, (-len) % self.block_len) # Append to multiple of block length
+            pad = (0, 0, 0, (-px_count) % self.block_len) # Append to multiple of block length
             q = F.pad(q, pad)
             bias = -1e9 * memory_mask
             first_output = dot_product_attention(q[:,:,:blen,:], k, v, bias=bias)
@@ -164,8 +163,8 @@ class DecoderLayer(nn.Module):
         _trg = self.local_self_attn(trg)
         trg = self.self_attn_norm(trg + self.dropout(_trg))
 
-        # _trg = self.enc_dec_attn(trg, enc_dec, memory_mask)
-        # trg = self.encdec_attn_norm(trg + self.dropout(_trg))
+        _trg = self.enc_dec_attn(trg, enc_dec, memory_mask)
+        trg = self.encdec_attn_norm(trg + self.dropout(_trg))
 
         _trg = self.ffn(trg)
         trg = self.feed_forward_norm(trg + self.dropout(_trg))
