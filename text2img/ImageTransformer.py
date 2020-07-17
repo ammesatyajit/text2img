@@ -284,7 +284,7 @@ class ImageTransformer(nn.Module):
 
         return trg
 
-    def _postprocess(self, out, inference):
+    def _postprocess(self, out, inference=False):
         out = self.fc_out(out).view(self.shape[:3] + (-1,))
 
         if not inference:
