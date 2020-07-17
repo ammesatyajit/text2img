@@ -19,9 +19,10 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="change to 128x128">
-      <change beforePath="$PROJECT_DIR$/text2img/DataClasses.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/DataClasses.py" afterDir="false" />
+    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="change to 64x64">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/text2img/ImageTransformer.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/ImageTransformer.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/text2img/TrainImgTrn.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/TrainImgTrn.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/text2img/Utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/Utils.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -103,20 +104,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
-    </task>
-    <task id="LOCAL-00096" summary="1">
-      <created>1594786665119</created>
-      <option name="number" value="00096" />
-      <option name="presentableId" value="LOCAL-00096" />
-      <option name="project" value="LOCAL" />
-      <updated>1594786665120</updated>
-    </task>
-    <task id="LOCAL-00097" summary="1">
-      <created>1594787160857</created>
-      <option name="number" value="00097" />
-      <option name="presentableId" value="LOCAL-00097" />
-      <option name="project" value="LOCAL" />
-      <updated>1594787160857</updated>
     </task>
     <task id="LOCAL-00098" summary="1">
       <created>1594787387147</created>
@@ -447,7 +434,21 @@
       <option name="project" value="LOCAL" />
       <updated>1595026506317</updated>
     </task>
-    <option name="localTasksCounter" value="145" />
+    <task id="LOCAL-00145" summary="change to 128x128">
+      <created>1595026977770</created>
+      <option name="number" value="00145" />
+      <option name="presentableId" value="LOCAL-00145" />
+      <option name="project" value="LOCAL" />
+      <updated>1595026977770</updated>
+    </task>
+    <task id="LOCAL-00146" summary="change to 64x64">
+      <created>1595026997138</created>
+      <option name="number" value="00146" />
+      <option name="presentableId" value="LOCAL-00146" />
+      <option name="project" value="LOCAL" />
+      <updated>1595026997138</updated>
+    </task>
+    <option name="localTasksCounter" value="147" />
     <servers />
   </component>
   <component name="TodoView">
@@ -472,7 +473,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="PictureSpeakEncoderSandwich bug fixes" />
     <MESSAGE value="ImageTransformer class along with a few helper functions in Utils.py" />
     <MESSAGE value="ImageTransformer training file" />
     <MESSAGE value="ImageTransformer training bug fixes" />
@@ -497,25 +497,26 @@
     <MESSAGE value="Pad token attention fixed" />
     <MESSAGE value="small bug fixes" />
     <MESSAGE value="change to 128x128" />
-    <option name="LAST_COMMIT_MESSAGE" value="change to 128x128" />
+    <MESSAGE value="change to 64x64" />
+    <option name="LAST_COMMIT_MESSAGE" value="change to 64x64" />
   </component>
   <component name="WindowStateProjectService">
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1594874091537">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.831@0.23.1440.831" timestamp="1594874091537" />
-    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2" timestamp="1595026506123">
+    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2" timestamp="1595026996974">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1595026506123" />
+    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1595026996974" />
     <state x="221" y="77" key="SettingsEditor" timestamp="1594160351380">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="221" y="77" key="SettingsEditor/0.23.1440.831@0.23.1440.831" timestamp="1594160351380" />
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1595026507316">
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1595026998011">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1595026507316" />
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1595026998011" />
     <state x="508" y="359" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1594248284771">
       <screen x="0" y="23" width="1440" height="831" />
     </state>

@@ -35,7 +35,7 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
     print("Epoch {} Avg Loss: {}".format(epoch, avg))
 
 
-def train(device, hidden, output, query_blen, num_layers, vocab_path, saved_ckpt, text_path, img_path, num_epochs, num_iter, batch_size, lr, save_every, save_path):
+def train(device, hidden, output, query_blen, img_size, num_layers, vocab_path, saved_ckpt, text_path, img_path, num_epochs, num_iter, batch_size, lr, save_every, save_path):
     losses = []
     if num_iter > 13:
         print('Number of iterations out of range. Defaulting to maximum number of iterations, 13.')
@@ -54,6 +54,7 @@ def train(device, hidden, output, query_blen, num_layers, vocab_path, saved_ckpt
                              hid_dim=hidden,
                              out_dim=output,
                              query_block_len=query_blen,
+                             img_size=img_size,
                              num_layers=num_layers).to(device)
     if saved_ckpt:
         model.load_state_dict(torch.load(saved_ckpt))
@@ -90,6 +91,7 @@ if __name__ == "__main__":
     parser.add_argument('output', type=int, default=256, help='Number of output pixels')
     parser.add_argument('query_blen', type=int, default=128, help='Length of query block for transformer.')
     parser.add_argument('num_layers', type=int, default=6, help='Number of layers in encoder and decoder.')
+    parser.add_argument('img_size', type=int, help='Row dimension of image.')
     parser.add_argument('vocab_path', type=str, help='Path to vocab file')
     parser.add_argument('saved_ckpt', type=str, help='Path to saved checkpoint')
     parser.add_argument('text_path', type=str, help='Path to text folder with compressed pickle files')
@@ -108,6 +110,7 @@ if __name__ == "__main__":
           output=args.output,
           query_blen=args.query_blen,
           num_layers=args.num_layers,
+          img_size=args.img_size,
           num_epochs=args.num_epochs,
           num_iter=args.num_iter,
           batch_size=args.batch_size,
