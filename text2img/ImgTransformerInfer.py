@@ -37,4 +37,6 @@ def inference(device, model, idx, textset, imgset, save_root):
 
     out = model(sent, img)
 
+    gumbel_noise = -torch.log(-torch.log(torch.rand_like(out) * (1. - 2 * 1e-5) + 1e-5))
+    out = torch.argmax(out + gumbel_noise, -1, keepdim=False)
     return img, out
