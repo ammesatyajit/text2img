@@ -19,10 +19,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="Fixed bug where downsampling for 32x32 images doesn't appen properly">
+    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="Small little bug fixes">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/text2img/DataClasses.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/DataClasses.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/text2img/Utils.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/Utils.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -103,13 +101,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
-    </task>
-    <task id="LOCAL-00083" summary="bug fixes for transformer">
-      <created>1594258888157</created>
-      <option name="number" value="00083" />
-      <option name="presentableId" value="LOCAL-00083" />
-      <option name="project" value="LOCAL" />
-      <updated>1594258888157</updated>
     </task>
     <task id="LOCAL-00084" summary="bug fixes for transformer">
       <created>1594258956122</created>
@@ -447,7 +438,14 @@
       <option name="project" value="LOCAL" />
       <updated>1594888592525</updated>
     </task>
-    <option name="localTasksCounter" value="132" />
+    <task id="LOCAL-00132" summary="Small little bug fixes">
+      <created>1594928123875</created>
+      <option name="number" value="00132" />
+      <option name="presentableId" value="LOCAL-00132" />
+      <option name="project" value="LOCAL" />
+      <updated>1594928123875</updated>
+    </task>
+    <option name="localTasksCounter" value="133" />
     <servers />
   </component>
   <component name="TodoView">
@@ -472,7 +470,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="VQVAE Training can be done" />
     <MESSAGE value="VQVAE Inference file done" />
     <MESSAGE value="Train with new VQVAE" />
     <MESSAGE value="Train with new VQVAE bug fixes" />
@@ -497,25 +494,26 @@
     <MESSAGE value="Inference file started" />
     <MESSAGE value="Inference file additions" />
     <MESSAGE value="Fixed bug where downsampling for 32x32 images doesn't appen properly" />
-    <option name="LAST_COMMIT_MESSAGE" value="Fixed bug where downsampling for 32x32 images doesn't appen properly" />
+    <MESSAGE value="Small little bug fixes" />
+    <option name="LAST_COMMIT_MESSAGE" value="Small little bug fixes" />
   </component>
   <component name="WindowStateProjectService">
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1594874091537">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.831@0.23.1440.831" timestamp="1594874091537" />
-    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594888592371">
+    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594928123654">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594888592371" />
+    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594928123654" />
     <state x="221" y="77" key="SettingsEditor" timestamp="1594160351380">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="221" y="77" key="SettingsEditor/0.23.1440.831@0.23.1440.831" timestamp="1594160351380" />
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594888593404">
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594928124903">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594888593404" />
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594928124903" />
     <state x="508" y="359" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1594248284771">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
