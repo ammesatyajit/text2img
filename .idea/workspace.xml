@@ -19,7 +19,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="Testing with no trg self attention">
+    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="Testing with no encdec attention. (Most probably problem is with encdec attention)">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/text2img/ImgTransformerInfer.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/ImgTransformerInfer.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -101,20 +102,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
-    </task>
-    <task id="LOCAL-00086" summary="bug fixes for 1d local attn transformer">
-      <created>1594774450409</created>
-      <option name="number" value="00086" />
-      <option name="presentableId" value="LOCAL-00086" />
-      <option name="project" value="LOCAL" />
-      <updated>1594774450409</updated>
-    </task>
-    <task id="LOCAL-00087" summary="bug fixes for 1d local attn transformer">
-      <created>1594778179630</created>
-      <option name="number" value="00087" />
-      <option name="presentableId" value="LOCAL-00087" />
-      <option name="project" value="LOCAL" />
-      <updated>1594778179630</updated>
     </task>
     <task id="LOCAL-00088" summary="bug fixes for 1d local attn transformer">
       <created>1594778303748</created>
@@ -445,7 +432,21 @@
       <option name="project" value="LOCAL" />
       <updated>1594947657660</updated>
     </task>
-    <option name="localTasksCounter" value="135" />
+    <task id="LOCAL-00135" summary="Testing with no trg self attention">
+      <created>1594949764859</created>
+      <option name="number" value="00135" />
+      <option name="presentableId" value="LOCAL-00135" />
+      <option name="project" value="LOCAL" />
+      <updated>1594949764859</updated>
+    </task>
+    <task id="LOCAL-00136" summary="Testing with no encdec attention. (Most probably problem is with encdec attention)">
+      <created>1594949950524</created>
+      <option name="number" value="00136" />
+      <option name="presentableId" value="LOCAL-00136" />
+      <option name="project" value="LOCAL" />
+      <updated>1594949950524</updated>
+    </task>
+    <option name="localTasksCounter" value="137" />
     <servers />
   </component>
   <component name="TodoView">
@@ -470,7 +471,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="Train with new VQVAE" />
     <MESSAGE value="Train with new VQVAE bug fixes" />
     <MESSAGE value="DataClasses update to choose random negative samples" />
     <MESSAGE value="PictureSpeakEncoderSandwich" />
@@ -495,25 +495,26 @@
     <MESSAGE value="Fixed bug where downsampling for 32x32 images doesn't appen properly" />
     <MESSAGE value="Small little bug fixes" />
     <MESSAGE value="Testing with no trg self attention" />
-    <option name="LAST_COMMIT_MESSAGE" value="Testing with no trg self attention" />
+    <MESSAGE value="Testing with no encdec attention. (Most probably problem is with encdec attention)" />
+    <option name="LAST_COMMIT_MESSAGE" value="Testing with no encdec attention. (Most probably problem is with encdec attention)" />
   </component>
   <component name="WindowStateProjectService">
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1594874091537">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.831@0.23.1440.831" timestamp="1594874091537" />
-    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594947657510">
+    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2" timestamp="1594949950377">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594947657510" />
+    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1594949950377" />
     <state x="221" y="77" key="SettingsEditor" timestamp="1594160351380">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="221" y="77" key="SettingsEditor/0.23.1440.831@0.23.1440.831" timestamp="1594160351380" />
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594947658499">
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1594949951499">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594947658499" />
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1594949951499" />
     <state x="508" y="359" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1594248284771">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
