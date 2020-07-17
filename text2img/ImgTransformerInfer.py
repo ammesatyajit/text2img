@@ -35,6 +35,6 @@ def inference(device, model, idx, textset, imgset, save_root):
     sent = trim_pad(textset[idx][0].unsqueeze(0)).to(device)
     img = imgset[idx][0].unsqueeze(0).to(device)
 
-    out = model.inference(sent)
+    out = model(sent, img)
 
     return img, out
