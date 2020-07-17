@@ -35,8 +35,10 @@ def inference(device, model, idx, textset, imgset, save_root):
     sent = trim_pad(textset[idx][0].unsqueeze(0)).to(device)
     img = imgset[idx][0].unsqueeze(0).to(device)
 
-    out = model.inference(sent)
+    # out = model.inference(sent)
 
-    # gumbel_noise = -torch.log(-torch.log(torch.rand_like(out) * (1. - 2 * 1e-5) + 1e-5))
-    # out = torch.argmax(out + gumbel_noise, -1, keepdim=False)
+    out = model(sent, img)
+    gumbel_noise = -torch.log(-torch.log(torch.rand_like(out) * (1. - 2 * 1e-5) + 1e-5))
+    out = torch.argmax(out + gumbel_noise, -1, keepdim=False)
+
     return img, out
