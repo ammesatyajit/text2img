@@ -161,11 +161,11 @@ class DecoderLayer(nn.Module):
                                  nn.Linear(pf_dim, hid_dim))
 
     def forward(self, trg, enc_dec, memory_mask):
-        # _trg = self.local_self_attn(trg)
-        # trg = self.self_attn_norm(trg + self.dropout(_trg))
+        _trg = self.local_self_attn(trg)
+        trg = self.self_attn_norm(trg + self.dropout(_trg))
 
-        _trg = self.enc_dec_attn(trg, enc_dec, memory_mask)
-        trg = self.encdec_attn_norm(trg + self.dropout(_trg))
+        # _trg = self.enc_dec_attn(trg, enc_dec, memory_mask)
+        # trg = self.encdec_attn_norm(trg + self.dropout(_trg))
 
         _trg = self.ffn(trg)
         trg = self.feed_forward_norm(trg + self.dropout(_trg))
