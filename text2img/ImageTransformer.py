@@ -260,7 +260,7 @@ class ImageTransformer(nn.Module):
 
         return src, src_mask
 
-    def _preprocess_trg(self, trg, inference):
+    def _preprocess_trg(self, trg, inference=False):
         # TARGET PREP
         if inference:
             curr_infer_length = trg.shape[1]
