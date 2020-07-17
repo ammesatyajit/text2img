@@ -218,7 +218,7 @@ class ImageTransformer(nn.Module):
         return out
 
     def inference(self, src):
-        img_size = 128 * 128 * 3
+        img_size = 32 * 32 * 3
         samples = torch.zeros((1, 3)).to(self.device)
 
         src, src_mask = self._preprocess_src(src)
@@ -236,7 +236,7 @@ class ImageTransformer(nn.Module):
                 samples = x
             else:
                 samples = torch.cat([samples, x], 1)
-        samples = samples.view(1, 128, 128, 3)
+        samples = samples.view(1, 32, 32, 3)
         samples = samples.permute(0, 3, 1, 2)
         return samples
 
@@ -264,7 +264,7 @@ class ImageTransformer(nn.Module):
         # TARGET PREP
         if inference:
             curr_infer_length = trg.shape[1]
-            row_size = 128 * 3
+            row_size = 32 * 3
             nrows = curr_infer_length // row_size + 1
             trg = F.pad(trg, (0, nrows * row_size - curr_infer_length))
             trg = trg.view(trg.shape[0], -1, row_size)
