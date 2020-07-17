@@ -186,12 +186,11 @@ class Decoder(nn.Module):
 
 
 class ImageTransformer(nn.Module):
-    def __init__(self, device, vocab_size, hid_dim, img_size, query_block_len=128, out_dim=256, pad_idx=1, num_layers=6):
+    def __init__(self, device, vocab_size, hid_dim, query_block_len=128, out_dim=256, pad_idx=1, num_layers=6):
         super().__init__()
 
         self.pad_idx = pad_idx
-        self.img_size = img_size
-        self.heads = hid_dim // self.img_size
+        self.heads = hid_dim // 64
         self.pf_dim = hid_dim * 2
         self.device = device
         self.out_dim = out_dim
@@ -219,7 +218,7 @@ class ImageTransformer(nn.Module):
         return out
 
     def inference(self, src):
-        img_size = self.img_size * self.img_size * 3
+        img_size = 64 * 64 * 3
         samples = torch.zeros((1, 3)).to(self.device)
 
         src, src_mask = self._preprocess_src(src)
@@ -237,7 +236,7 @@ class ImageTransformer(nn.Module):
                 samples = x
             else:
                 samples = torch.cat([samples, x], 1)
-        samples = samples.view(1, self.img_size, self.img_size, 3)
+        samples = samples.view(1, 64, 64, 3)
         samples = samples.permute(0, 3, 1, 2)
         return samples
 
@@ -265,7 +264,7 @@ class ImageTransformer(nn.Module):
         # TARGET PREP
         if inference:
             curr_infer_length = trg.shape[1]
-            row_size = self.img_size * 3
+            row_size = 64 * 3
             nrows = curr_infer_length // row_size + 1
             trg = F.pad(trg, (0, nrows * row_size - curr_infer_length))
             trg = trg.view(trg.shape[0], -1, row_size)
