@@ -19,8 +19,9 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="Pad token attention fixed">
-      <change beforePath="$PROJECT_DIR$/text2img/ImgTransformerInfer.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/ImgTransformerInfer.py" afterDir="false" />
+    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="small bug fixes">
+      <change beforePath="$PROJECT_DIR$/text2img/DataClasses.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/DataClasses.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/text2img/ImageTransformer.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/ImageTransformer.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,34 +102,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
-    </task>
-    <task id="LOCAL-00091" summary="bug fixes for 1d local attn transformer">
-      <created>1594778969054</created>
-      <option name="number" value="00091" />
-      <option name="presentableId" value="LOCAL-00091" />
-      <option name="project" value="LOCAL" />
-      <updated>1594778969054</updated>
-    </task>
-    <task id="LOCAL-00092" summary="bug fixes for 1d local attn transformer">
-      <created>1594779662880</created>
-      <option name="number" value="00092" />
-      <option name="presentableId" value="LOCAL-00092" />
-      <option name="project" value="LOCAL" />
-      <updated>1594779662880</updated>
-    </task>
-    <task id="LOCAL-00093" summary="bug fixes for 1d local attn transformer">
-      <created>1594780142385</created>
-      <option name="number" value="00093" />
-      <option name="presentableId" value="LOCAL-00093" />
-      <option name="project" value="LOCAL" />
-      <updated>1594780142385</updated>
-    </task>
-    <task id="LOCAL-00094" summary="1">
-      <created>1594781115990</created>
-      <option name="number" value="00094" />
-      <option name="presentableId" value="LOCAL-00094" />
-      <option name="project" value="LOCAL" />
-      <updated>1594781115991</updated>
     </task>
     <task id="LOCAL-00095" summary="1">
       <created>1594786368648</created>
@@ -445,7 +418,35 @@
       <option name="project" value="LOCAL" />
       <updated>1595023195048</updated>
     </task>
-    <option name="localTasksCounter" value="140" />
+    <task id="LOCAL-00140" summary="Pad token attention fixed">
+      <created>1595024348011</created>
+      <option name="number" value="00140" />
+      <option name="presentableId" value="LOCAL-00140" />
+      <option name="project" value="LOCAL" />
+      <updated>1595024348011</updated>
+    </task>
+    <task id="LOCAL-00141" summary="Pad token attention fixed">
+      <created>1595024426688</created>
+      <option name="number" value="00141" />
+      <option name="presentableId" value="LOCAL-00141" />
+      <option name="project" value="LOCAL" />
+      <updated>1595024426688</updated>
+    </task>
+    <task id="LOCAL-00142" summary="small bug fixes">
+      <created>1595024502890</created>
+      <option name="number" value="00142" />
+      <option name="presentableId" value="LOCAL-00142" />
+      <option name="project" value="LOCAL" />
+      <updated>1595024502890</updated>
+    </task>
+    <task id="LOCAL-00143" summary="small bug fixes">
+      <created>1595024561530</created>
+      <option name="number" value="00143" />
+      <option name="presentableId" value="LOCAL-00143" />
+      <option name="project" value="LOCAL" />
+      <updated>1595024561530</updated>
+    </task>
+    <option name="localTasksCounter" value="144" />
     <servers />
   </component>
   <component name="TodoView">
@@ -470,7 +471,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="DataClasses update to choose random negative samples" />
     <MESSAGE value="PictureSpeakEncoderSandwich" />
     <MESSAGE value="PictureSpeakEncoderSandwich bug fixes" />
     <MESSAGE value="ImageTransformer class along with a few helper functions in Utils.py" />
@@ -495,25 +495,26 @@
     <MESSAGE value="Testing with no trg self attention" />
     <MESSAGE value="Testing with no encdec attention. (Most probably problem is with encdec attention)" />
     <MESSAGE value="Pad token attention fixed" />
-    <option name="LAST_COMMIT_MESSAGE" value="Pad token attention fixed" />
+    <MESSAGE value="small bug fixes" />
+    <option name="LAST_COMMIT_MESSAGE" value="small bug fixes" />
   </component>
   <component name="WindowStateProjectService">
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1594874091537">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.831@0.23.1440.831" timestamp="1594874091537" />
-    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2" timestamp="1595023194848">
+    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2" timestamp="1595024561371">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1595023194848" />
+    <state x="508" y="264" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1595024561371" />
     <state x="221" y="77" key="SettingsEditor" timestamp="1594160351380">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="221" y="77" key="SettingsEditor/0.23.1440.831@0.23.1440.831" timestamp="1594160351380" />
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1595023195849">
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1595024562224">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1595023195849" />
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1595024562224" />
     <state x="508" y="359" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1594248284771">
       <screen x="0" y="23" width="1440" height="831" />
     </state>

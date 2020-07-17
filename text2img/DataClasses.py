@@ -100,7 +100,7 @@ class ImageRawClass(data.Dataset):
 
     def __getitem__(self, index):
         (img, neg) = self.emb_list[index]
-        return img2seq(size_down(img)), img2seq(size_down(neg))
+        return img2seq(img), img2seq(neg)
 
     def __len__(self):
         return self.emb_list.__len__()
