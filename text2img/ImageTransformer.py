@@ -208,11 +208,12 @@ class ImageTransformer(nn.Module):
 
         self.fc_out = nn.Linear(hid_dim, out_dim)
 
-    def forward(self, src, trg, inference=False):
-        src, trg, src_mask = self._preprocess(src, trg, inference)
+    def forward(self, src, trg):
+        src, src_mask = self._preprocess_src(src)
+        trg = self._preprocess_trg(trg)
         enc_dec = self._encode(src, src_mask)
         out = self._decode(enc_dec, trg, src_mask)
-        out = self._postprocess(out, inference)
+        out = self._postprocess(out)
 
         return out
 
@@ -220,8 +221,14 @@ class ImageTransformer(nn.Module):
         img_size = 32 * 32 * 3
         samples = torch.zeros((1, 3)).to(self.device)
 
+        src, src_mask = self._preprocess_src(src)
+        enc_dec = self._encode(src, src_mask)
+
         for curr_infer_length in tqdm(range(img_size)):
-            out = self.forward(src, samples.long(), inference=True)
+            trg = self._preprocess_trg(samples.long(), inference=True)
+            out = self._decode(enc_dec, trg, src_mask)
+            out = self._postprocess(out, inference=True)
+
             out = out.view(1, -1, out.shape[-1])[:,curr_infer_length:curr_infer_length+1,:]
             gumbel_noise = -torch.log(-torch.log(torch.rand_like(out) * (1. - 2 * 1e-5) + 1e-5))
             x = torch.argmax(out + gumbel_noise, -1, keepdim=False)
@@ -243,13 +250,17 @@ class ImageTransformer(nn.Module):
 
         return out
 
-    def _preprocess(self, src, trg, inference):
+    def _preprocess_src(self, src):
         # SOURCE PREP
         src = src.transpose(0, 1)
         src_mask = self._pad_mask(src)
         src = self.encoding(src)
         src = self.pos_encoder(src)
 
+
+        return src, src_mask
+
+    def _preprocess_trg(self, trg, inference):
         # TARGET PREP
         if inference:
             curr_infer_length = trg.shape[1]
@@ -270,7 +281,7 @@ class ImageTransformer(nn.Module):
         trg = trg.view(trg.shape[0], -1, trg.shape[3])
         trg = self.input_dropout(trg)
 
-        return src, trg, src_mask
+        return trg
 
     def _postprocess(self, out, inference):
         out = self.fc_out(out).view(self.shape[:3] + (-1,))
