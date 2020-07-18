@@ -19,7 +19,7 @@ def train_one_iter(device, model, dataloader, optimizer, epoch, iteration, loss_
         img = img.to(device)
         batch = trim_pad(sent)
 
-        out, _ = model(batch, img)
+        out = model(batch, img)
 
         loss = img_trn_loss_fn(out, img)
         loss.backward()

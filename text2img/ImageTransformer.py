@@ -215,7 +215,7 @@ class ImageTransformer(nn.Module):
         out = self._decode(enc_dec, trg, src_mask)
         out = self._postprocess(out)
 
-        return out, enc_dec
+        return out
 
     def inference(self, src):
         img_size = 32 * 32 * 3
@@ -225,7 +225,8 @@ class ImageTransformer(nn.Module):
         enc_dec = self._encode(src, src_mask)
 
         for curr_infer_length in tqdm(range(img_size)):
-            trg = self._preprocess_trg(samples.long(), inference=True)
+            trg = self._preprocess_trg_infer(samples.long())
+            print("\n\nTarget with infer length {}:".format(trg))
             out = self._decode(enc_dec, trg, src_mask)
             out = self._postprocess(out, inference=True)
 
@@ -238,7 +239,7 @@ class ImageTransformer(nn.Module):
                 samples = torch.cat([samples, x], 1)
         samples = samples.view(1, 32, 32, 3)
         samples = samples.permute(0, 3, 1, 2)
-        return samples, enc_dec
+        return samples
 
     def _encode(self, src, src_mask):
         enc_dec = self.encoder(src, src_key_padding_mask=src_mask).transpose(0, 1)
@@ -259,17 +260,28 @@ class ImageTransformer(nn.Module):
 
         return src, src_mask
 
-    def _preprocess_trg(self, trg, inference=False):
+    def _preprocess_trg(self, trg):
         # TARGET PREP
-        if inference:
-            curr_infer_length = trg.shape[1]
-            row_size = 32 * 3
-            nrows = curr_infer_length // row_size + 1
-            trg = F.pad(trg, (0, nrows * row_size - curr_infer_length))
-            trg = trg.view(trg.shape[0], -1, row_size)
-        else:
-            trg = trg.permute([0, 2, 3, 1]).contiguous()
-            trg = trg.view(trg.shape[0], trg.shape[1], -1)
+        trg = trg.permute([0, 2, 3, 1]).contiguous()
+        trg = trg.view(trg.shape[0], trg.shape[1], -1)
+
+        channel_add = (torch.tensor([0, 1, 2]) * self.out_dim).to(self.device).repeat(trg.shape[2] // 3).view(1, 1, -1)
+        trg += channel_add
+        trg = self.decoding(trg) * (self.hid_dim ** 0.5)
+        trg = self.shift_and_pad_(trg)
+        trg = self.positional_encoding_for_image(trg)
+        self.shape = trg.shape
+        trg = trg.view(trg.shape[0], -1, trg.shape[3])
+        trg = self.input_dropout(trg)
+
+        return trg
+
+    def _preprocess_trg_infer(self, trg):
+        curr_infer_length = trg.shape[1]
+        row_size = 32 * 3
+        nrows = curr_infer_length // row_size + 1
+        trg = F.pad(trg, (0, nrows * row_size - curr_infer_length))
+        trg = trg.view(trg.shape[0], -1, row_size)
 
         channel_add = (torch.tensor([0, 1, 2]) * self.out_dim).to(self.device).repeat(trg.shape[2] // 3).view(1, 1, -1)
         trg += channel_add
