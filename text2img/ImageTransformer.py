@@ -215,7 +215,7 @@ class ImageTransformer(nn.Module):
         out = self._decode(enc_dec, trg, src_mask)
         out = self._postprocess(out)
 
-        return out
+        return out, enc_dec
 
     def inference(self, src):
         img_size = 32 * 32 * 3
@@ -238,7 +238,7 @@ class ImageTransformer(nn.Module):
                 samples = torch.cat([samples, x], 1)
         samples = samples.view(1, 32, 32, 3)
         samples = samples.permute(0, 3, 1, 2)
-        return samples
+        return samples, enc_dec
 
     def _encode(self, src, src_mask):
         enc_dec = self.encoder(src, src_key_padding_mask=src_mask).transpose(0, 1)
@@ -256,7 +256,6 @@ class ImageTransformer(nn.Module):
         src_mask = self._pad_mask(src)
         src = self.encoding(src)
         src = self.pos_encoder(src)
-
 
         return src, src_mask
 
