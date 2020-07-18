@@ -226,7 +226,6 @@ class ImageTransformer(nn.Module):
 
         for curr_infer_length in tqdm(range(img_size)):
             trg = self._preprocess_trg_infer(samples.long())
-            print("\n\nTarget with infer length {}:".format(trg))
             out = self._decode(enc_dec, trg, src_mask)
             out = self._postprocess(out, inference=True)
 
@@ -285,6 +284,7 @@ class ImageTransformer(nn.Module):
 
         channel_add = (torch.tensor([0, 1, 2]) * self.out_dim).to(self.device).repeat(trg.shape[2] // 3).view(1, 1, -1)
         trg += channel_add
+        print("\n\nCurr infer len is {}\n{}".format(curr_infer_length, trg))
         trg = self.decoding(trg) * (self.hid_dim ** 0.5)
         trg = self.shift_and_pad_(trg)
         trg = self.positional_encoding_for_image(trg)
