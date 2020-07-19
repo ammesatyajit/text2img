@@ -86,13 +86,12 @@ def sent2indices(device, sentence, field):
     return torch.LongTensor(sentence).unsqueeze(0).to(device)
 
 
-def display_attention(attention, n_heads=8, n_rows=4, n_cols=2):
-    assert n_rows * n_cols == n_heads
+def display_attention(attention, n_heads):
 
     fig = plt.figure(figsize=(15, 25))
 
     for i in range(n_heads):
-        ax = fig.add_subplot(n_rows, n_cols, i + 1)
+        ax = fig.add_subplot(n_heads, 1, i + 1)
 
         _attention = attention.squeeze(0)[i].cpu().detach().numpy()
 
