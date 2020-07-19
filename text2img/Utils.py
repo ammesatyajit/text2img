@@ -2,6 +2,8 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 import spacy
+import matplotlib.pyplot as plt
+import matplotlib.ticker as ticker
 spacy_en = spacy.load('en')
 
 
@@ -82,3 +84,24 @@ def sent2indices(device, sentence, field):
     sentence = [field.vocab.stoi[i] for i in sentence]
 
     return torch.LongTensor(sentence).unsqueeze(0).to(device)
+
+
+def display_attention(attention, n_heads=8, n_rows=4, n_cols=2):
+    assert n_rows * n_cols == n_heads
+
+    fig = plt.figure(figsize=(15, 25))
+
+    for i in range(n_heads):
+        ax = fig.add_subplot(n_rows, n_cols, i + 1)
+
+        _attention = attention.squeeze(0)[i].cpu().detach().numpy()
+
+        cax = ax.matshow(_attention, cmap='bone')
+
+        ax.tick_params(labelsize=12, color='w')
+
+        ax.xaxis.set_major_locator(ticker.MultipleLocator(32))
+        ax.yaxis.set_major_locator(ticker.MultipleLocator(32))
+
+    plt.show()
+    plt.close()
