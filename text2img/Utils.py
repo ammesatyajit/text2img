@@ -53,7 +53,7 @@ def dot_product_attention(q, k, v, bias=None):
         # print('Logits: {}\tBias: {}'.format(logits.shape, bias.shape))
         logits += bias
     weights = F.softmax(logits, dim=-1)
-    return weights @ v
+    return weights @ v, weights
 
 
 def img_trn_loss_fn(out, real):

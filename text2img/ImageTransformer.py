@@ -44,8 +44,9 @@ class MultiHeadLocalAttn(nn.Module):
             v = F.pad(v, pad)
 
             bias = -1e9 * torch.triu(torch.ones(blen, blen), 1).to(trg.device)
-            first_output = dot_product_attention(
+            first_output, attn_first = dot_product_attention(
                 q[:,:,:blen,:], k[:,:,:blen,:], v[:,:,:blen,:], bias=bias)
+            print(attn_first)
 
             if q.shape[2] > blen:
                 q = q.view(q.shape[0], q.shape[1], -1, blen, q.shape[3])
@@ -55,7 +56,8 @@ class MultiHeadLocalAttn(nn.Module):
                 local_v = torch.cat([v[:,:,:-1], v[:,:,1:]], 3)
                 tail_q = q[:,:,1:]
                 bias = -1e9 * torch.triu(torch.ones(blen, 2 * blen), blen + 1).to(trg.device)
-                tail_output = dot_product_attention(tail_q, local_k, local_v, bias=bias)
+                tail_output, attn_tail = dot_product_attention(tail_q, local_k, local_v, bias=bias)
+                print(attn_tail)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
                 result = torch.cat([first_output, tail_output], 2)
                 result = result[:,:,:trg.shape[1],:]
@@ -107,7 +109,8 @@ class EncDecAttn(nn.Module):
             pad = (0, 0, 0, (-px_count) % self.block_len) # Append to multiple of block length
             q = F.pad(q, pad)
             bias = -1e9 * memory_mask
-            first_output = dot_product_attention(q[:,:,:blen,:], k, v, bias=bias)
+            first_output, attn_first = dot_product_attention(q[:,:,:blen,:], k, v, bias=bias)
+            print(attn_first)
 
             if q.shape[2] > blen:
                 q = q.view(q.shape[0], q.shape[1], -1, blen, q.shape[3])
@@ -115,7 +118,8 @@ class EncDecAttn(nn.Module):
                 v = v.unsqueeze(2).repeat(1, 1, q.shape[2]-1, 1, 1)
                 tail_q = q[:,:,1:]
                 bias = bias.unsqueeze(2)
-                tail_output = dot_product_attention(tail_q, k, v, bias=bias)
+                tail_output, attn_tail = dot_product_attention(tail_q, k, v, bias=bias)
+                print(attn_tail)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
                 result = torch.cat([first_output, tail_output], 2)
                 result = result[:,:,:trg.shape[1],:]
