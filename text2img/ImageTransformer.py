@@ -57,6 +57,7 @@ class MultiHeadLocalAttn(nn.Module):
                 tail_q = q[:,:,1:]
                 bias = -1e9 * torch.triu(torch.ones(blen, 2 * blen), blen + 1).to(trg.device)
                 tail_output, attn_tail = dot_product_attention(tail_q, local_k, local_v, bias=bias)
+                attn_tail = attn_tail.view(attn_tail.shape[0], attn_tail.shape[1], -1, attn_tail.shape[4])
                 display_attention(attn_tail, self.num_heads)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
                 result = torch.cat([first_output, tail_output], 2)
