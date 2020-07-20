@@ -46,6 +46,7 @@ class MultiHeadLocalAttn(nn.Module):
             bias = -1e9 * torch.triu(torch.ones(blen, blen), 1).to(trg.device)
             first_output, attn_first = dot_product_attention(
                 q[:,:,:blen,:], k[:,:,:blen,:], v[:,:,:blen,:], bias=bias)
+            display_attention(bias, 1)
             display_attention(attn_first, self.num_heads)
 
             if q.shape[2] > blen:
@@ -58,6 +59,7 @@ class MultiHeadLocalAttn(nn.Module):
                 bias = -1e9 * torch.triu(torch.ones(blen, 2 * blen), blen + 1).to(trg.device)
                 tail_output, attn_tail = dot_product_attention(tail_q, local_k, local_v, bias=bias)
                 attn_tail = attn_tail[:, 0]
+                display_attention(bias, 1)
                 display_attention(attn_tail, self.num_heads)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
                 result = torch.cat([first_output, tail_output], 2)
@@ -111,8 +113,6 @@ class EncDecAttn(nn.Module):
             q = F.pad(q, pad)
             bias = -1e9 * memory_mask
             first_output, attn_first = dot_product_attention(q[:,:,:blen,:], k, v, bias=bias)
-            display_attention(bias, 1)
-            display_attention(attn_first, self.num_heads)
 
             if q.shape[2] > blen:
                 q = q.view(q.shape[0], q.shape[1], -1, blen, q.shape[3])
@@ -122,8 +122,6 @@ class EncDecAttn(nn.Module):
                 bias = bias.unsqueeze(2)
                 tail_output, attn_tail = dot_product_attention(tail_q, k, v, bias=bias)
                 attn_tail = attn_tail[:, 0]
-                display_attention(bias, 1)
-                display_attention(attn_tail, self.num_heads)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
                 result = torch.cat([first_output, tail_output], 2)
                 result = result[:,:,:trg.shape[1],:]

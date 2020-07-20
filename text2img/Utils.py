@@ -89,18 +89,16 @@ def sent2indices(device, sentence, field):
 def display_attention(attention, n_heads):
 
     fig = plt.figure(figsize=(15, 25))
+    ax = fig.add_subplot(n_heads, 1, 1)
 
-    for i in range(n_heads):
-        ax = fig.add_subplot(n_heads, 1, i + 1)
+    _attention = attention.squeeze(0)[0].cpu().detach().numpy()
 
-        _attention = attention.squeeze(0)[i].cpu().detach().numpy()
+    cax = ax.matshow(_attention, cmap='bone')
 
-        cax = ax.matshow(_attention, cmap='bone')
+    ax.tick_params(labelsize=12, color='w')
 
-        ax.tick_params(labelsize=12, color='w')
-
-        ax.xaxis.set_major_locator(ticker.MultipleLocator(32))
-        ax.yaxis.set_major_locator(ticker.MultipleLocator(32))
+    ax.xaxis.set_major_locator(ticker.MultipleLocator(32))
+    ax.yaxis.set_major_locator(ticker.MultipleLocator(32))
 
     plt.show()
     plt.close()
