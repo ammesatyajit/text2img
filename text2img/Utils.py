@@ -102,3 +102,20 @@ def display_attention(attention, n_heads):
 
     plt.show()
     plt.close()
+
+
+def display_mask(mask):
+    fig = plt.figure(figsize=(15, 25))
+    ax = fig.add_subplot(1, 1, 1)
+
+    _mask = mask.cpu().detach().numpy()
+
+    cax = ax.matshow(_mask, cmap='bone')
+
+    ax.tick_params(labelsize=12, color='w')
+
+    ax.xaxis.set_major_locator(ticker.MultipleLocator(32))
+    ax.yaxis.set_major_locator(ticker.MultipleLocator(32))
+
+    plt.show()
+    plt.close()
