@@ -89,7 +89,7 @@ def sent2indices(device, sentence, field):
 def display_attention(attention):
 
     fig = plt.figure(figsize=(15, 25))
-    ax = fig.add_subplot(1, 5, 1)
+    ax = fig.add_subplot(1, 3, 1)
 
     _attention = attention.squeeze(0)[0].cpu().detach().numpy()
 
