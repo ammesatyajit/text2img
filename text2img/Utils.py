@@ -51,6 +51,7 @@ def seq2img(longtensor):
 
 def dot_product_attention(q, k, v, bias=None):
     logits = torch.einsum("...kd,...qd->...qk", k, q)
+    display_attention(logits)
     if bias is not None:
         # print('Logits: {}\tBias: {}'.format(logits.shape, bias.shape))
         logits += bias
@@ -86,10 +87,10 @@ def sent2indices(device, sentence, field):
     return torch.LongTensor(sentence).unsqueeze(0).to(device)
 
 
-def display_attention(attention, n_heads):
+def display_attention(attention):
 
     fig = plt.figure(figsize=(15, 25))
-    ax = fig.add_subplot(n_heads, 1, 1)
+    ax = fig.add_subplot(1, 1, 1)
 
     _attention = attention.squeeze(0)[0].cpu().detach().numpy()
 
