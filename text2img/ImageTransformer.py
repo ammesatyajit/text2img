@@ -283,6 +283,7 @@ class ImageTransformer(nn.Module):
         nrows = curr_infer_length // row_size + 1
         trg = F.pad(trg, (0, nrows * row_size - curr_infer_length))
         trg = trg.view(trg.shape[0], -1, row_size)
+        print(trg)
 
         channel_add = (torch.tensor([0, 1, 2]) * self.out_dim).to(self.device).repeat(trg.shape[2] // 3).view(1, 1, -1)
         trg += channel_add
