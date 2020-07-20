@@ -54,7 +54,6 @@ def dot_product_attention(q, k, v, bias=None):
     if bias is not None:
         # print('Logits: {}\tBias: {}'.format(logits.shape, bias.shape))
         logits += bias
-        display_attention(logits)
     weights = F.softmax(logits, dim=-1)
     return weights @ v, weights
 
