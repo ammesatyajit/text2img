@@ -221,7 +221,7 @@ class ImageTransformer(nn.Module):
 
     def inference(self, src):
         img_size = 32 * 32 * 3
-        samples = torch.tensor([255, 255, 255]).view(1, 3).to(self.device)
+        samples = torch.tensor([79, 229, 229]).view(1, 3).to(self.device)
 
         src, src_mask = self._preprocess_src(src)
         enc_dec = self._encode(src, src_mask)
@@ -234,7 +234,6 @@ class ImageTransformer(nn.Module):
             out = out.view(1, -1, out.shape[-1])[:,curr_infer_length:curr_infer_length+1,:]
             gumbel_noise = -torch.log(-torch.log(torch.rand_like(out) * (1. - 2 * 1e-5) + 1e-5))
             x = torch.argmax(out + gumbel_noise, -1, keepdim=False)
-            print(x)
             if curr_infer_length == 0:
                 samples = x
             else:
