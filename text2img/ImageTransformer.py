@@ -221,7 +221,7 @@ class ImageTransformer(nn.Module):
 
     def inference(self, src):
         img_size = 32 * 32 * 3
-        samples = torch.tensor([79, 229, 229]).view(1, 3).to(self.device)
+        samples = torch.tensor([255, 255, 255]).view(1, 3).to(self.device)
 
         src, src_mask = self._preprocess_src(src)
         enc_dec = self._encode(src, src_mask)
