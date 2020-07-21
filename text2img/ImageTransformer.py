@@ -162,7 +162,9 @@ class DecoderLayer(nn.Module):
                                  nn.Linear(pf_dim, hid_dim))
 
     def forward(self, trg, enc_dec, memory_mask):
+        print(trg)
         _trg = self.local_self_attn(trg)
+        print(_trg)
         trg = self.self_attn_norm(trg + self.dropout(_trg))
 
         _trg = self.enc_dec_attn(trg, enc_dec, memory_mask)
@@ -221,7 +223,7 @@ class ImageTransformer(nn.Module):
 
     def inference(self, src):
         img_size = 32 * 32 * 3
-        samples = torch.tensor([79, 229, 229]).view(1, 3).to(self.device)
+        samples = torch.tensor([0, 0, 0]).view(1, 3).to(self.device)
 
         src, src_mask = self._preprocess_src(src)
         enc_dec = self._encode(src, src_mask)
