@@ -234,8 +234,7 @@ class ImageTransformer(nn.Module):
             out = self._postprocess(out, inference=True)
 
             out = out.view(1, -1, out.shape[-1])[:,curr_infer_length:curr_infer_length+1,:]
-            gumbel_noise = -torch.log(-torch.log(torch.rand_like(out) * (1. - 2 * 1e-5) + 1e-5))
-            x = torch.argmax(out + gumbel_noise, -1, keepdim=False)
+            x = torch.argmax(out, -1, keepdim=False)
             if curr_infer_length == 0:
                 samples = x
             else:
