@@ -35,10 +35,11 @@ def inference(device, model, idx, textset, imgset, seq):
     sent = trim_pad(textset[idx][0].unsqueeze(0)).to(device)
     img = imgset[idx][0].unsqueeze(0).to(device)
 
-    if seq == True:
+    if seq:
         out = model.inference(sent)
     else:
         out = model(sent, img)
+        out = torch.softmax(out, -1)
         out = torch.argmax(out, -1, keepdim=False)
 
     return img, out
