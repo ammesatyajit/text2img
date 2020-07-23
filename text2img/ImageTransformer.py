@@ -173,7 +173,7 @@ class DecoderLayer(nn.Module):
 
         _trg = self.ffn(trg)
         trg = self.feed_forward_norm(trg + self.dropout(_trg))
-        print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach())
+        print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach(), '\n')
 
         return trg
 
