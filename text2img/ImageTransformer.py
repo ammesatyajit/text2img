@@ -234,7 +234,7 @@ class ImageTransformer(nn.Module):
             out = self._postprocess(out, inference=True)
 
             out = out.view(1, -1, out.shape[-1])[:,curr_infer_length:curr_infer_length+1,:]
-            x = torch.argmax(out, -1, keepdim=False)
+            x = torch.argmax(torch.softmax(out, -1), -1, keepdim=False)
             if curr_infer_length == 0:
                 samples = x
             else:

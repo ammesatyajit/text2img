@@ -39,7 +39,6 @@ def inference(device, model, idx, textset, imgset, seq):
         out = model.inference(sent)
     else:
         out = model(sent, img)
-        out = torch.softmax(out, -1)
-        out = torch.argmax(out, -1, keepdim=False)
+        out = torch.argmax(torch.softmax(out, -1), -1, keepdim=False)
 
     return img, out
