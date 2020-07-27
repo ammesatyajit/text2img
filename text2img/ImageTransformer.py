@@ -33,6 +33,8 @@ class MultiHeadLocalAttn(nn.Module):
         v = v.view(v.shape[:-1] + (self.num_heads, self.vd // self.num_heads)).permute([0, 2, 1, 3])
         q *= (self.kd // self.num_heads) ** (-0.5)
 
+        i = 0
+
         if self.attn_type == "1d":
             px_count = trg.shape[1]
             blen = self.block_len
@@ -41,7 +43,7 @@ class MultiHeadLocalAttn(nn.Module):
             k = F.pad(k, pad)
             v = F.pad(v, pad)
 
-            bias = -1e9 * torch.triu(torch.ones(blen, blen), 1).to(trg.device)
+            bias = -1e9 * torch.triu(torch.ones(blen, blen), i).to(trg.device)
             first_output, attn_first = dot_product_attention(
                 q[:,:,:blen,:], k[:,:,:blen,:], v[:,:,:blen,:], bias=bias)
             # display_attention(attn_first)
@@ -53,7 +55,7 @@ class MultiHeadLocalAttn(nn.Module):
                 local_k = torch.cat([k[:,:,:-1], k[:,:,1:]], 3) # [batch, nheads, (nblocks - 1), blen * 2, depth]
                 local_v = torch.cat([v[:,:,:-1], v[:,:,1:]], 3)
                 tail_q = q[:,:,1:]
-                bias = -1e9 * torch.triu(torch.ones(blen, 2 * blen), blen + 1).to(trg.device)
+                bias = -1e9 * torch.triu(torch.ones(blen, 2 * blen), blen + i).to(trg.device)
                 tail_output, attn_tail = dot_product_attention(tail_q, local_k, local_v, bias=bias)
                 attn_tail = attn_tail[:, 0]
                 # display_attention(attn_tail)
