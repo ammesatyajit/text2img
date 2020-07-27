@@ -33,7 +33,7 @@ class MultiHeadLocalAttn(nn.Module):
         v = v.view(v.shape[:-1] + (self.num_heads, self.vd // self.num_heads)).permute([0, 2, 1, 3])
         q *= (self.kd // self.num_heads) ** (-0.5)
 
-        i = -5
+        i = -1
 
         if self.attn_type == "1d":
             px_count = trg.shape[1]
@@ -46,7 +46,7 @@ class MultiHeadLocalAttn(nn.Module):
             bias = -1e9 * torch.triu(torch.ones(blen, blen), i).to(trg.device)
             first_output, attn_first = dot_product_attention(
                 q[:,:,:blen,:], k[:,:,:blen,:], v[:,:,:blen,:], bias=bias)
-            # display_attention(attn_first)
+            display_attention(attn_first)
 
             if q.shape[2] > blen:
                 q = q.view(q.shape[0], q.shape[1], -1, blen, q.shape[3])
@@ -58,7 +58,7 @@ class MultiHeadLocalAttn(nn.Module):
                 bias = -1e9 * torch.triu(torch.ones(blen, 2 * blen), blen + i).to(trg.device)
                 tail_output, attn_tail = dot_product_attention(tail_q, local_k, local_v, bias=bias)
                 attn_tail = attn_tail[:, 0]
-                # display_attention(attn_tail)
+                display_attention(attn_tail)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
                 result = torch.cat([first_output, tail_output], 2)
                 result = result[:,:,:trg.shape[1],:]
@@ -164,18 +164,18 @@ class DecoderLayer(nn.Module):
                                  nn.Linear(pf_dim, hid_dim))
 
     def forward(self, trg, enc_dec, memory_mask):
-        print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach())
+        # print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach())
         _trg = self.local_self_attn(trg)
         trg = self.self_attn_norm(trg + self.dropout(_trg))
-        print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach())
+        # print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach())
 
         _trg = self.enc_dec_attn(trg, enc_dec, memory_mask)
         trg = self.encdec_attn_norm(trg + self.dropout(_trg))
-        print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach())
+        # print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach())
 
         _trg = self.ffn(trg)
         trg = self.feed_forward_norm(trg + self.dropout(_trg))
-        print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach(), '\n')
+        # print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach(), '\n')
 
         return trg
 
