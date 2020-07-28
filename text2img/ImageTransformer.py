@@ -34,7 +34,7 @@ class MultiHeadLocalAttn(nn.Module):
         q *= (self.kd // self.num_heads) ** (-0.5)
 
         i = -64
-        j = -128
+        j = i-64
 
         if self.attn_type == "1d":
             px_count = trg.shape[1]
