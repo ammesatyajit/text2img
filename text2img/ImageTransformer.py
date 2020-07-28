@@ -168,7 +168,7 @@ class DecoderLayer(nn.Module):
         # print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach())
         _trg = self.local_self_attn(trg)
         print(trg, '\n\n', _trg)
-        trg = self.self_attn_norm(trg + self.dropout(_trg))
+        trg = self.self_attn_norm(trg)
         # print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach())
 
         _trg = self.enc_dec_attn(trg, enc_dec, memory_mask)
