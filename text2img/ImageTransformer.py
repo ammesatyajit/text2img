@@ -179,8 +179,6 @@ class DecoderLayer(nn.Module):
         trg = self.feed_forward_norm(trg + self.dropout(_trg))
         # print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach(), '\n')
 
-        print(arg_softmax(before).view(96, 32), '\n\n', arg_softmax(trg).view(96, 32))
-
         return trg
 
 
@@ -278,7 +276,8 @@ class ImageTransformer(nn.Module):
         channel_add = (torch.tensor([0, 1, 2]) * self.out_dim).to(self.device).repeat(trg.shape[2] // 3).view(1, 1, -1)
         trg += channel_add
         trg = self.decoding(trg) * (self.hid_dim ** 0.5)
-        trg = self.shift_and_pad_(trg)
+        for _ in range(3):
+            trg = self.shift_and_pad_(trg)
         trg = self.positional_encoding_for_image(trg)
         self.shape = trg.shape
         trg = trg.view(trg.shape[0], -1, trg.shape[3])
