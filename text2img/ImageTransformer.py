@@ -33,8 +33,8 @@ class MultiHeadLocalAttn(nn.Module):
         v = v.view(v.shape[:-1] + (self.num_heads, self.vd // self.num_heads)).permute([0, 2, 1, 3])
         q *= (self.kd // self.num_heads) ** (-0.5)
 
-        i = 1
-        j = i
+        i = -64
+        j = i-64
 
         if self.attn_type == "1d":
             px_count = trg.shape[1]
@@ -165,6 +165,7 @@ class DecoderLayer(nn.Module):
                                  nn.Linear(pf_dim, hid_dim))
 
     def forward(self, trg, enc_dec, memory_mask):
+        before = trg
         # print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach())
         _trg = self.local_self_attn(trg)
         trg = self.self_attn_norm(trg + self.dropout(_trg))
@@ -177,6 +178,8 @@ class DecoderLayer(nn.Module):
         _trg = self.ffn(trg)
         trg = self.feed_forward_norm(trg + self.dropout(_trg))
         # print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach(), '\n')
+
+        print(before, '\n\n', trg)
 
         return trg
 
