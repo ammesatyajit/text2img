@@ -179,7 +179,7 @@ class DecoderLayer(nn.Module):
         trg = self.feed_forward_norm(trg + self.dropout(_trg))
         # print('SOS:', trg[0][0][:6].detach(), '\n1st token:', trg[0][1][:6].detach(), '\n')
 
-        print(before, '\n\n', trg)
+        print(torch.softmax(before, -1), '\n\n', torch.softmax(trg, -1))
 
         return trg
 
