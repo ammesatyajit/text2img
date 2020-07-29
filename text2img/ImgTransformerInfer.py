@@ -34,13 +34,13 @@ def setup_inference(device, text_path, img_path, set_idx, hidden, output, query_
 def inference(device, model, idx, textset, imgset, seq):
     sent = trim_pad(textset[idx][0].unsqueeze(0)).to(device)
     img = imgset[idx][0].unsqueeze(0).to(device)
-    loss = None
 
     if seq:
         out = model.inference(sent)
     else:
         out = model(sent, img)
         loss = img_trn_loss_fn(out, img)
+        print(loss)
         out = torch.argmax(torch.softmax(out, -1), -1, keepdim=False)
 
-    return img, out, loss
+    return img, out
