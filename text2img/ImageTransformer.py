@@ -33,8 +33,8 @@ class MultiHeadLocalAttn(nn.Module):
         v = v.view(v.shape[:-1] + (self.num_heads, self.vd // self.num_heads)).permute([0, 2, 1, 3])
         q *= (self.kd // self.num_heads) ** (-0.5)
 
-        i = -64
-        j = i-64
+        i = 1
+        j = i
 
         if self.attn_type == "1d":
             px_count = trg.shape[1]
