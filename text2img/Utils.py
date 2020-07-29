@@ -119,3 +119,7 @@ def display_mask(mask):
 
     plt.show()
     plt.close()
+
+
+def arg_softmax(inp):
+    return torch.argmax(torch.softmax(inp, -1), -1)
