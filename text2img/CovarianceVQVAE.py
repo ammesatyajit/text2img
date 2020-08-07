@@ -17,6 +17,6 @@ def cov_vqvae(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, d
     print('data loaded')
 
     for i in range(len(imgset)):
-        img = imgset[0][i].unsqueeze(0).to(device)
+        img = imgset[i][0].unsqueeze(0).to(device)
         quant_t, _, _, _, _ = img_model.encode(img)
         print(quant_t.shape)
