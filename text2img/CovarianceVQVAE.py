@@ -30,4 +30,4 @@ def cov_vqvae(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, d
         covariance_total += cov
 
     covariance_total /= len(imgset)
-    print('\n\n\nCOVARIANCE:\n{}'.format(covariance_total))
+    return covariance_total
