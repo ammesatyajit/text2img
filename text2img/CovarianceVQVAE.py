@@ -24,8 +24,7 @@ def cov_vqvae(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, d
         img = imgset[i][0].unsqueeze(0).to(device)
         quant_t, _, _, _, _ = img_model.encode(img)
         quant_t = quant_t.view(16, 1024)
-        if i == 0: print(quant_t)
-        quant_t = quant_t.numpy()
+        quant_t = quant_t.to('cpu').numpy()
         cov = np.cov(quant_t)
         covariance_total += cov
 
