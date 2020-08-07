@@ -19,10 +19,8 @@
     <select />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="experiments">
-      <change afterPath="$PROJECT_DIR$/text2img/CovarianceVQVAE.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/text2img/ImageTransformer.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/ImageTransformer.py" afterDir="false" />
+    <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="starting on vae covariance measuring">
+      <change beforePath="$PROJECT_DIR$/text2img/CovarianceVQVAE.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/CovarianceVQVAE.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -103,13 +101,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
-    </task>
-    <task id="LOCAL-00191" summary="experiments">
-      <created>1595539336259</created>
-      <option name="number" value="00191" />
-      <option name="presentableId" value="LOCAL-00191" />
-      <option name="project" value="LOCAL" />
-      <updated>1595539336259</updated>
     </task>
     <task id="LOCAL-00192" summary="experiments">
       <created>1595539398901</created>
@@ -447,7 +438,14 @@
       <option name="project" value="LOCAL" />
       <updated>1596004408254</updated>
     </task>
-    <option name="localTasksCounter" value="240" />
+    <task id="LOCAL-00240" summary="starting on vae covariance measuring">
+      <created>1596787110961</created>
+      <option name="number" value="00240" />
+      <option name="presentableId" value="LOCAL-00240" />
+      <option name="project" value="LOCAL" />
+      <updated>1596787110961</updated>
+    </task>
+    <option name="localTasksCounter" value="241" />
     <servers />
   </component>
   <component name="TodoView">
@@ -482,7 +480,6 @@
     <option name="oldMeFiltersMigrated" value="true" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="ImageTransformer class along with a few helper functions in Utils.py" />
     <MESSAGE value="ImageTransformer training file" />
     <MESSAGE value="ImageTransformer training bug fixes" />
     <MESSAGE value="ImageTransformer training bug fixes: 32 x 32 instead of 128 x 128" />
@@ -507,7 +504,8 @@
     <MESSAGE value="reverted totally" />
     <MESSAGE value="eperiments" />
     <MESSAGE value="experiments" />
-    <option name="LAST_COMMIT_MESSAGE" value="experiments" />
+    <MESSAGE value="starting on vae covariance measuring" />
+    <option name="LAST_COMMIT_MESSAGE" value="starting on vae covariance measuring" />
   </component>
   <component name="WindowStateProjectService">
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog" timestamp="1595985198508">

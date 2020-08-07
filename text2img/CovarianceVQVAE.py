@@ -12,9 +12,11 @@ def cov_vqvae(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, d
         img_model.apply(init_weights)
         print('new weights.')
 
+    print('model loaded')
+
     imgset, _ = get_data_VQVAE(0, img_path, 1)
 
     for i in range(len(imgset)):
-        img = imgset[i].unsqueeze(0).to(device)
+        img = imgset[0][i].unsqueeze(0).to(device)
         quant_t, _, _, _, _ = img_model.encode(img)
         print(quant_t.shape)
