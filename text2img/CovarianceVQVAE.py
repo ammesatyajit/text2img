@@ -19,16 +19,15 @@ def cov_vqvae(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, d
     imgset, _ = get_data_VQVAE(0, img_path, 1)
     print('data loaded')
 
-    covariance_total = np.zeros([16, 16])
+    corrcoef_total = np.zeros([16, 16])
 
     for i in tqdm(range(len(imgset))):
         img = imgset[i][0].unsqueeze(0).to(device)
         quant_t, _, _, _, _ = img_model.encode(img)
         quant_t = quant_t.view(16, 1024).detach()
         quant_t = quant_t.to('cpu').numpy()
-        cov = np.cov(quant_t)
         corrcoef = np.corrcoef(quant_t)
-        covariance_total += (cov / corrcoef)
+        corrcoef_total += corrcoef
 
-    covariance_total /= len(imgset)
-    return covariance_total
+    corrcoef_total /= len(imgset)
+    return corrcoef_total
