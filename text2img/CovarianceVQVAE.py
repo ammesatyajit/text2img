@@ -1,0 +1,20 @@
+from text2img.DataClasses import *
+from text2img.Utils import *
+from text2img.VQVAE import VQ_VAE
+
+
+def cov_vqvae(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, decay, saved_ckpt, img_path):
+    # VQVAE Init
+    img_model = VQ_VAE(channel=channel, n_res_block=n_res_block, n_res_channel=n_res_channel, embed_dim=embed_dim, n_embed=n_embed, decay=decay).to(device)
+    if saved_ckpt:
+        img_model.load_state_dict(torch.load(saved_ckpt))
+    else:
+        img_model.apply(init_weights)
+        print('new weights.')
+
+    imgset, _ = get_data_VQVAE(0, img_path, 1)
+
+    for i in range(len(imgset)):
+        img = imgset[i].unsqueeze(0).to(device)
+        quant_t, _, _, _, _ = img_model.encode(img)
+        print(quant_t.shape)
