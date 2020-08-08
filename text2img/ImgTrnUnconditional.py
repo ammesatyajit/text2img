@@ -159,16 +159,16 @@ class ImageTransformerUnc(nn.Module):
         X = X.view(shape)
         return X
 
-    def add_timing_signal(self, X, min_timescale=1.0, max_timescale=1.0e4):
-        num_dims = len(X.shape) - 2 # 2 corresponds to batch and hidden_size dimensions
+    def add_timing_signal(self, trg, min_timescale=1.0, max_timescale=1.0e4):
+        num_dims = len(trg.shape) - 2 # 2 corresponds to batch and hidden_size dimensions
         num_timescales = self.hid_dim // (num_dims * 2)
         log_timescale_increment = np.log(max_timescale / min_timescale) / (num_timescales - 1)
         inv_timescales = min_timescale * torch.exp((torch.arange(num_timescales).float() * -log_timescale_increment))
-        inv_timescales = inv_timescales.to(X.device)
-        total_signal = torch.zeros_like(X) # Only for debugging purposes
+        inv_timescales = inv_timescales.to(trg.device)
+        total_signal = torch.zeros_like(trg) # Only for debugging purposes
         for dim in range(num_dims):
-            length = X.shape[dim + 1] # add 1 to exclude batch dim
-            position = torch.arange(length).float().to(X.device)
+            length = trg.shape[dim + 1] # add 1 to exclude batch dim
+            position = torch.arange(length).float().to(trg.device)
             scaled_time = position.view(-1, 1) * inv_timescales.view(1, -1)
             signal = torch.cat([torch.sin(scaled_time), torch.cos(scaled_time)], 1)
             prepad = dim * 2 * num_timescales
@@ -178,6 +178,6 @@ class ImageTransformerUnc(nn.Module):
                 signal = signal.unsqueeze(0)
             for _ in range(num_dims - 1 - dim):
                 signal = signal.unsqueeze(-2)
-            X += signal
+            trg += signal
             total_signal += signal
-        return X
+        return trg
