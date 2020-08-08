@@ -26,7 +26,7 @@ def cov_vqvae(device, channel, n_res_block, n_res_channel, embed_dim, n_embed, d
         quant_t, _, _, _, _ = img_model.encode(img)
         quant_t = quant_t.view(16, 1024).detach()
         quant_t = quant_t.to('cpu').numpy()
-        corrcoef = np.corrcoef(quant_t)
+        corrcoef = np.abs(np.corrcoef(quant_t))
         corrcoef_total += corrcoef
 
     corrcoef_total /= len(imgset)
