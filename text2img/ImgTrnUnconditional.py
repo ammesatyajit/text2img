@@ -93,6 +93,7 @@ class ImageTransformerUnc(nn.Module):
         super().__init__()
         heads = hid_dim // 64
         pf_dim = hid_dim * 2
+        self.out_dim = out_dim
         self.hid_dim = hid_dim
         self.layers = nn.ModuleList([DecoderLayer(hid_dim, heads, query_block_len, pf_dim) for _ in range(num_layers)])
         self.input_dropout = nn.Dropout(0.1)
@@ -113,8 +114,8 @@ class ImageTransformerUnc(nn.Module):
 
         # Inputs -> embeddings
         # Convert to indexes, and use separate embeddings for different channels
-        X = (X * (32 - 1)).long()
-        channel_addition = (torch.tensor([0, 1, 2]) * 32).to(X.device).repeat(X.shape[2] // 3).view(1, 1, -1)
+        X = (X * (self.out_dim - 1)).long()
+        channel_addition = (torch.tensor([0, 1, 2]) * self.out_dim).to(X.device).repeat(X.shape[2] // 3).view(1, 1, -1)
         X += channel_addition
         X = self.embeds(X) * (self.hid_dim ** 0.5)
 
