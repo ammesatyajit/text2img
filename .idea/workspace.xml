@@ -20,7 +20,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="666064ec-6a9f-4f90-b469-565cf19bd1df" name="Default" comment="starting on vae covariance measuring">
-      <change beforePath="$PROJECT_DIR$/text2img/CovarianceVQVAE.py" beforeDir="false" afterPath="$PROJECT_DIR$/text2img/CovarianceVQVAE.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/text2img/ImgTrnUnconditional.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/text2img/TrainImgUnc.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -101,20 +103,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
-    </task>
-    <task id="LOCAL-00203" summary="experiments">
-      <created>1595545900831</created>
-      <option name="number" value="00203" />
-      <option name="presentableId" value="LOCAL-00203" />
-      <option name="project" value="LOCAL" />
-      <updated>1595545900831</updated>
-    </task>
-    <task id="LOCAL-00204" summary="experiments">
-      <created>1595547335947</created>
-      <option name="number" value="00204" />
-      <option name="presentableId" value="LOCAL-00204" />
-      <option name="project" value="LOCAL" />
-      <updated>1595547335947</updated>
     </task>
     <task id="LOCAL-00205" summary="experiments">
       <created>1595547447725</created>
@@ -445,7 +433,21 @@
       <option name="project" value="LOCAL" />
       <updated>1596788612374</updated>
     </task>
-    <option name="localTasksCounter" value="252" />
+    <task id="LOCAL-00252" summary="starting on vae covariance measuring">
+      <created>1596790958107</created>
+      <option name="number" value="00252" />
+      <option name="presentableId" value="LOCAL-00252" />
+      <option name="project" value="LOCAL" />
+      <updated>1596790958107</updated>
+    </task>
+    <task id="LOCAL-00253" summary="starting on vae covariance measuring">
+      <created>1596791103703</created>
+      <option name="number" value="00253" />
+      <option name="presentableId" value="LOCAL-00253" />
+      <option name="project" value="LOCAL" />
+      <updated>1596791103703</updated>
+    </task>
+    <option name="localTasksCounter" value="254" />
     <servers />
   </component>
   <component name="TodoView">
@@ -512,18 +514,18 @@
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.831@0.23.1440.831" timestamp="1595985198508" />
-    <state x="467" y="87" width="846" height="590" key="CommitChangelistDialog2" timestamp="1596788612213">
+    <state x="467" y="87" width="846" height="590" key="CommitChangelistDialog2" timestamp="1596791103547">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="467" y="87" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1596788612213" />
+    <state x="467" y="87" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1596791103547" />
     <state x="221" y="77" key="SettingsEditor" timestamp="1594160351380">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="221" y="77" key="SettingsEditor/0.23.1440.831@0.23.1440.831" timestamp="1594160351380" />
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1596788613262">
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1596791104554">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1596788613262" />
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1596791104554" />
     <state x="508" y="359" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1594248284771">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
