@@ -89,7 +89,7 @@ class DecoderLayer(nn.Module):
 
 
 class ImageTransformerUnc(nn.Module):
-    def __init__(self, hid_dim, query_block_len=128, out_dim=256, num_layers=6):
+    def __init__(self, hid_dim, query_block_len=128, out_dim=256, num_layers=4):
         super().__init__()
         heads = hid_dim // 64
         pf_dim = hid_dim * 2
