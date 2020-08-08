@@ -43,7 +43,7 @@ class Attn(nn.Module):
             k = F.pad(k, pad)
             v = F.pad(v, pad)
 
-            bias = -1e9 * torch.triu(torch.ones(blen, blen), i).to(trg.device)
+            bias = -1e9 * torch.triu(torch.ones(blen, blen), i).to('cuda')
             first_output, attn_first = dot_product_attention(
                 q[:,:,:blen,:], k[:,:,:blen,:], v[:,:,:blen,:], bias=bias)
 
@@ -54,7 +54,7 @@ class Attn(nn.Module):
                 local_k = torch.cat([k[:,:,:-1], k[:,:,1:]], 3) # [batch, nheads, (nblocks - 1), blen * 2, depth]
                 local_v = torch.cat([v[:,:,:-1], v[:,:,1:]], 3)
                 tail_q = q[:,:,1:]
-                bias = -1e9 * torch.triu(torch.ones(blen, 2 * blen), blen + j).to(trg.device)
+                bias = -1e9 * torch.triu(torch.ones(blen, 2 * blen), blen + j).to('cuda')
                 tail_output, attn_tail = dot_product_attention(tail_q, local_k, local_v, bias=bias)
                 tail_output = tail_output.view(tail_output.shape[0], tail_output.shape[1], -1, tail_output.shape[4])
                 result = torch.cat([first_output, tail_output], 2)
@@ -114,7 +114,7 @@ class ImageTransformerUnc(nn.Module):
         # Inputs -> embeddings
         # Convert to indexes, and use separate embeddings for different channels
         X = (X * (32 - 1)).long()
-        channel_addition = (torch.tensor([0, 1, 2]) * 32).to(X.device).repeat(X.shape[2] // 3).view(1, 1, -1)
+        channel_addition = (torch.tensor([0, 1, 2]) * 32).t'cuda'.repeat(X.shape[2] // 3).view(1, 1, -1)
         X += channel_addition
         X = self.embeds(X) * (self.hid_dim ** 0.5)
 
@@ -164,11 +164,11 @@ class ImageTransformerUnc(nn.Module):
         num_timescales = self.hid_dim // (num_dims * 2)
         log_timescale_increment = np.log(max_timescale / min_timescale) / (num_timescales - 1)
         inv_timescales = min_timescale * torch.exp((torch.arange(num_timescales).float() * -log_timescale_increment))
-        inv_timescales = inv_timescales.to(trg.device)
+        inv_timescales = inv_timescales.to('cuda')
         total_signal = torch.zeros_like(trg) # Only for debugging purposes
         for dim in range(num_dims):
             length = trg.shape[dim + 1] # add 1 to exclude batch dim
-            position = torch.arange(length).float().to(trg.device)
+            position = torch.arange(length).float().to('cuda')
             scaled_time = position.view(-1, 1) * inv_timescales.view(1, -1)
             signal = torch.cat([torch.sin(scaled_time), torch.cos(scaled_time)], 1)
             prepad = dim * 2 * num_timescales
