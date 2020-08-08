@@ -117,8 +117,8 @@ class ImageTransformerUnc(nn.Module):
         X = (X * (self.out_dim - 1)).long()
         channel_addition = (torch.tensor([0, 1, 2]) * self.out_dim).to(X.device).repeat(X.shape[2] // 3).view(1, 1, -1)
         X += channel_addition
+        print(torch.max(X))
         X = self.embeds(X) * (self.hid_dim ** 0.5)
-
         X = self.shift_and_pad_(X)
         X = self.add_timing_signal(X)
         shape = X.shape
