@@ -96,7 +96,7 @@ class ImageTransformerUnc(nn.Module):
         self.hid_dim = hid_dim
         self.layers = nn.ModuleList([DecoderLayer(hid_dim, heads, query_block_len, pf_dim) for _ in range(num_layers)])
         self.input_dropout = nn.Dropout(0.1)
-        self.embeds = nn.Embedding(32 * 3, hid_dim)
+        self.embeds = nn.Embedding(out_dim * 3, hid_dim)
         self.output_dense = nn.Linear(hid_dim, out_dim, bias=True)
 
     def forward(self, X, sampling=False):
