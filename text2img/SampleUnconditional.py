@@ -15,6 +15,6 @@ def inference(device, hidden, saved_ckpt):
 
     model.eval()
 
-    out = model.sample(1, device)
+    out = model.sample(16, device)
 
     return out
