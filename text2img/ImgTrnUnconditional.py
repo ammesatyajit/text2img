@@ -119,6 +119,7 @@ class ImageTransformerUnc(nn.Module):
         X = self.embeds(X) * (self.hid_dim ** 0.5)
 
         X = self.shift_and_pad_(X)
+        print(X.device)
         X = self.add_timing_signal(X)
         shape = X.shape
         X = X.view(shape[0], -1, shape[3])
