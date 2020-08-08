@@ -100,13 +100,6 @@
       <option name="presentableId" value="Default" />
       <updated>1592971768063</updated>
     </task>
-    <task id="LOCAL-00228" summary="experiments">
-      <created>1595983486809</created>
-      <option name="number" value="00228" />
-      <option name="presentableId" value="LOCAL-00228" />
-      <option name="project" value="LOCAL" />
-      <updated>1595983486809</updated>
-    </task>
     <task id="LOCAL-00229" summary="experiments">
       <created>1595983581118</created>
       <option name="number" value="00229" />
@@ -443,7 +436,14 @@
       <option name="project" value="LOCAL" />
       <updated>1596928080869</updated>
     </task>
-    <option name="localTasksCounter" value="277" />
+    <task id="LOCAL-00277" summary="Making unconditional Image Transformer">
+      <created>1596928699806</created>
+      <option name="number" value="00277" />
+      <option name="presentableId" value="LOCAL-00277" />
+      <option name="project" value="LOCAL" />
+      <updated>1596928699806</updated>
+    </task>
+    <option name="localTasksCounter" value="278" />
     <servers />
   </component>
   <component name="TodoView">
@@ -510,18 +510,18 @@
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="184" y="100" key="#com.intellij.execution.impl.EditConfigurationsDialog/0.23.1440.831@0.23.1440.831" timestamp="1595985198508" />
-    <state x="467" y="87" width="846" height="590" key="CommitChangelistDialog2" timestamp="1596928080698">
+    <state x="467" y="87" width="846" height="590" key="CommitChangelistDialog2" timestamp="1596928699527">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="467" y="87" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1596928080698" />
+    <state x="467" y="87" width="846" height="590" key="CommitChangelistDialog2/0.23.1440.831@0.23.1440.831" timestamp="1596928699527" />
     <state x="221" y="77" key="SettingsEditor" timestamp="1594160351380">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
     <state x="221" y="77" key="SettingsEditor/0.23.1440.831@0.23.1440.831" timestamp="1594160351380" />
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1596928081832">
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2" timestamp="1596928700739">
       <screen x="0" y="23" width="1440" height="831" />
     </state>
-    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1596928081832" />
+    <state x="320" y="178" key="Vcs.Push.Dialog.v2/0.23.1440.831@0.23.1440.831" timestamp="1596928700739" />
     <state x="508" y="359" key="com.intellij.openapi.vcs.update.UpdateOrStatusOptionsDialogupdate-v2" timestamp="1594248284771">
       <screen x="0" y="23" width="1440" height="831" />
     </state>

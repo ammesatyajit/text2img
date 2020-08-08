@@ -15,7 +15,7 @@ def inference(device, hidden, saved_ckpt):
 
     model.eval()
 
-    out, no_arg = model.sample(16, device)
+    out, no_arg = model.sample(1, device)
     print(no_arg[0].shape)
 
     return out
