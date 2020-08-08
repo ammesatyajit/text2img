@@ -140,26 +140,23 @@ class ImageTransformerUnc(nn.Module):
             gumbel_noise = -torch.log(-torch.log(torch.rand_like(logits) * (1. - 2 * 1e-5) + 1e-5))
             vec = logits.float() + gumbel_noise
             sel = torch.argmax(vec, -1, keepdim=False).long()
-        return sel, vec
+        return sel
 
     def sample(self, n, device, argmax=False):
         total_len = (32 ** 2)
         total_len *= 3
         samples = torch.zeros((n, 3)).to(device).long()
-        no_arg = None
         for curr_infer_length in tqdm(range(total_len)):
             outputs = self.forward(samples, sampling=True)
             outputs = outputs.view(n, -1, outputs.shape[-1])[:,curr_infer_length:curr_infer_length+1,:]
-            x, vec = self.sample_from_cat(outputs, argmax=argmax)
+            x = self.sample_from_cat(outputs, argmax=argmax)
             if curr_infer_length == 0:
                 samples = x
-                no_arg = vec
             else:
                 samples = torch.cat([samples, x], 1)
-                no_arg = torch.cat([no_arg, vec], 1)
         samples = samples.view(n, 32, 32, 3)
         samples = samples.permute(0, 3, 1, 2)
-        return samples.float() / 255., no_arg
+        return samples.float() / 255.
 
     def shift_and_pad_(self, X):
         # Shift inputs over by 1 and pad
