@@ -114,7 +114,6 @@ class ImageTransformerUnc(nn.Module):
 
         # Inputs -> embeddings
         # Convert to indexes, and use separate embeddings for different channels
-        X = (X * (self.out_dim - 1)).long()
         channel_addition = (torch.tensor([0, 1, 2]) * self.out_dim).to(X.device).repeat(X.shape[2] // 3).view(1, 1, -1)
         X += channel_addition
         print(torch.max(X))
