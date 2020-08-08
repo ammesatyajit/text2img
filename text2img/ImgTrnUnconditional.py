@@ -114,7 +114,7 @@ class ImageTransformerUnc(nn.Module):
         # Inputs -> embeddings
         # Convert to indexes, and use separate embeddings for different channels
         X = (X * (32 - 1)).long()
-        channel_addition = (torch.tensor([0, 1, 2]) * 32).t'cuda'.repeat(X.shape[2] // 3).view(1, 1, -1)
+        channel_addition = (torch.tensor([0, 1, 2]) * 32).to('cuda').repeat(X.shape[2] // 3).view(1, 1, -1)
         X += channel_addition
         X = self.embeds(X) * (self.hid_dim ** 0.5)
 
