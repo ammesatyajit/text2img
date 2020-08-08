@@ -4,6 +4,7 @@ from text2img.DataClasses import *
 from text2img.Utils import *
 from text2img.ImgTrnUnconditional import *
 
+
 def inference(device, hidden, saved_ckpt):
     model = ImageTransformerUnc(hid_dim=hidden).to(device)
     if saved_ckpt:
