@@ -151,12 +151,12 @@ class ImageTransformerUnc(nn.Module):
             outputs = self.forward(samples, sampling=True)
             outputs = outputs.view(n, -1, outputs.shape[-1])[:,curr_infer_length:curr_infer_length+1,:]
             x, vec = self.sample_from_cat(outputs, argmax=argmax)
-            if curr_infer_length == total_len - 1:
-                no_arg = vec
             if curr_infer_length == 0:
                 samples = x
+                no_arg = vec
             else:
                 samples = torch.cat([samples, x], 1)
+                no_arg = torch.cat([no_arg, vec], 1)
         samples = samples.view(n, 32, 32, 3)
         samples = samples.permute(0, 3, 1, 2)
         return samples.float() / 255., no_arg
