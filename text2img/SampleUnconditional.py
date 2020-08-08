@@ -30,5 +30,5 @@ def corrcoef_unc(device, hidden, saved_ckpt, img_path):
     model.eval()
 
     imgset, _ = get_data_unc_img_trn(0, img_path, 1)
-    out = model(imgset[0][0].unsqueeze(0))
+    out = model(imgset[0][0].unsqueeze(0).cuda())
     print(out.shape)
