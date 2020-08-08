@@ -164,3 +164,14 @@ def get_img_trn_data(idx, text_path, img_path, batch_size, en_vocab):
     print('loader done')
 
     return textset, imgset, data_loader
+
+
+def get_data_unc_img_trn(idx, img_path, batch_size):
+    with lz4.open(img_path + '/imgset{}.lz4'.format(idx), "rb") as f:
+        imgset = pickle.load(f)
+    imgset = ImageRawClass(imgset)
+    print('imgset done')
+
+    data_loader = data.DataLoader(imgset, batch_size=batch_size, shuffle=True)
+
+    return imgset, data_loader

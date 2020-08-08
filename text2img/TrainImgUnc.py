@@ -53,7 +53,7 @@ def train(device, hidden, saved_ckpt, img_path, num_epochs, num_iter, batch_size
         # Iteration loop
         for j in range(num_iter):
             # Getting the Dataloader
-            _, dataloader = get_data_VQVAE(j, img_path, batch_size)
+            _, dataloader = get_data_unc_img_trn(j, img_path, batch_size)
 
             # Training
             train_one_iter(device, model, dataloader, model_optim, i, j, losses)
