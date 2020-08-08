@@ -133,6 +133,14 @@ class ImageTransformerUnc(nn.Module):
 
         return X
 
+    def sample_from_cat(self, logits, argmax=False):
+        if argmax:
+            sel = torch.argmax(logits, -1, keepdim=False)
+        else:
+            gumbel_noise = -torch.log(-torch.log(torch.rand_like(logits) * (1. - 2 * 1e-5) + 1e-5))
+            sel = torch.argmax(logits.float() + gumbel_noise, -1, keepdim=False).long()
+        return sel
+
     def sample(self, n, device, argmax=False):
         total_len = (32 ** 2)
         total_len *= 3
@@ -147,7 +155,7 @@ class ImageTransformerUnc(nn.Module):
                 samples = torch.cat([samples, x], 1)
         samples = samples.view(n, 32, 32, 3)
         samples = samples.permute(0, 3, 1, 2)
-        return samples
+        return samples.float() / 255.
 
     def shift_and_pad_(self, X):
         # Shift inputs over by 1 and pad
