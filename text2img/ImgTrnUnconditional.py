@@ -144,7 +144,7 @@ class ImageTransformerUnc(nn.Module):
     def sample(self, n, device, argmax=False):
         total_len = (32 ** 2)
         total_len *= 3
-        samples = torch.zeros((n, 3)).to(device)
+        samples = torch.zeros((n, 3)).to(device).long()
         for curr_infer_length in tqdm(range(total_len)):
             outputs = self.forward(samples, sampling=True)
             outputs = outputs.view(n, -1, outputs.shape[-1])[:,curr_infer_length:curr_infer_length+1,:]
