@@ -15,6 +15,19 @@ def inference(device, hidden, saved_ckpt):
 
     model.eval()
 
-    out = model.sample(16, device)
+    out, no_arg = model.sample(64, device)
+    print(no_arg.shape)
 
     return out
+
+
+def corrcoef_unc(device, hidden, saved_ckpt):
+    model = ImageTransformerUnc(hid_dim=hidden).to(device)
+    if saved_ckpt:
+        model.load_state_dict(torch.load(saved_ckpt))
+    else:
+        model.apply(init_weights)
+        print('new weights.')
+
+    model.eval()
+
